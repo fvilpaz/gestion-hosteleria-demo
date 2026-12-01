@@ -6,7 +6,12 @@
 | 2 | El candado en lo que no está disponible y el aviso del plano cerrado | Sonnet | ✅ |
 | 3 | El plano funcionando: dibujar, datos de mesa y guardar | Sonnet | ✅ |
 | 4 | Las 24 horas y el aviso | Sonnet | ✅ |
-| 5 | Crear y editar eventos y sus partes, con su plano | **Opus** | 🔲 |
+| 5 | Crear y editar eventos y sus partes, con su plano (Eventos se pinta desde datos, fechas relativas a hoy) | **Opus** | 🔲 |
+| 5a | Datos de ejemplo exportados y la lista de eventos pintada desde ellos | Opus | ✅ |
+| 5b | Ficha del evento: bloques, rangos y camareros, plano de cualquier bloque | Opus | 🔲 |
+| 5c | Nuevo evento, editar y papelera (enviar, restaurar, borrar del todo) | Opus | 🔲 |
+| 5d | Escaleta y montaje: bloques, servicios, equipo, montaje listo y avisos | Opus | 🔲 |
+| 5e | Panel: próximos días, zonas y contadores con lo creado | Opus | 🔲 |
 | 6 | Resumen y exportación: se entra, y al ejecutar sale el candado | Sonnet | 🔲 |
 | 7 | Revisión final (tablet y móvil), portada 1200×800 y publicación | **Opus** | 🔲 |
 

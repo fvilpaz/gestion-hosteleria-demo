@@ -1,5 +1,14 @@
 # SESSIONS — gestion-hosteleria-demo (lo último arriba)
 
+## 1-dic-2026 — 5a: Eventos desde datos (Opus)
+**Decidido (Nando, «me quedo con todos tus consejos»):** Eventos se pinta en el navegador desde datos, con fechas
+relativas a hoy; papelera como la app; el panel incluye lo creado. Paso 5 en 5a–5e (~1.000 líneas, el doble de lo
+estimado). Portada `preview.png` en rojo granate (también en `_imagenes-proyectos`).
+**Hecho:** `capture.py` exporta `static/demo-data.js` (días desde hoy) y marca cada pantalla (`data-demo-view`);
+`assets/events.js` pinta la lista de próximos y pasados. Control: el día de generar, 11 de 11 filas iguales a Django; 10
+días después, las mismas filas 10 días más tarde. 17/17; pasos 1–4 y salto repetidos sin fallos.
+**Siguiente:** 5b, la ficha del evento.
+
 ## 1-dic-2026 — paso 4: las 24 horas y el aviso (Sonnet)
 **Hecho:** `assets/store.js`, almacén común con plazo de 24 h desde el primer cambio; el generador pone él y el aviso
 «Esto es una demo: lo que crees se borrará en 24 h» en las 96 pantallas (única diferencia en lo generado). 31/31

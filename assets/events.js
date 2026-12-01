@@ -1,0 +1,134 @@
+// Eventos en la demo: el navegador los pinta desde datos con el mismo HTML que la app (events/templates/events/*).
+// Los ejemplos vienen de static/demo-data.js con las fechas como «días desde hoy»; lo que cambie el visitante vive en
+// assets/store.js (una copia completa de la lista, que caduca a las 24 h).
+window.DemoEvents = (function () {
+  "use strict";
+  var D = window.DEMO_DATA;
+  if (!D || !window.DemoStore) { return null; }
+  var MONTHS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+  var STATUS = { quote: "Presupuesto", confirmed: "Confirmado", cancelled: "Cancelado" };
+
+  // ── Fechas (siempre «YYYY-MM-DD» en la hora de quien mira) ──
+  function iso(date) {
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
+  }
+  function today() { return iso(new Date()); }
+  function inDays(n) { var d = new Date(); return iso(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)); }
+  function shortDate(value) {  // como el filtro date:"d M Y" de Django en castellano: «03 Dic 2026»
+    var p = value.split("-");
+    return p[2] + " " + MONTHS[Number(p[1]) - 1] + " " + p[0];
+  }
+
+  // ── Catálogos ──
+  function byId(list) { var map = {}; list.forEach(function (item) { map[item.id] = item; }); return map; }
+  var types = byId(D.event_types), partTypes = byId(D.part_types), spaces = byId(D.spaces);
+
+  // ── Los eventos: los del visitante o, si no ha cambiado nada, los ejemplos con fechas de hoy ──
+  function samples() {
+    return D.events.map(function (event) {
+      var copy = JSON.parse(JSON.stringify(event));
+      copy.parts.forEach(function (part) {
+        part.date = inDays(part.day);
+        delete part.day;
+        delete part.plans;  // el dibujo de cada plano lo lleva assets/plan.js
+      });
+      return copy;
+    });
+  }
+  function all() {
+    var saved = window.DemoStore.read().events;
+    return Array.isArray(saved) ? saved : samples();
+  }
+  function active() { return all().filter(function (event) { return !event.deleted; }); }
+
+  // Lo que la app calcula para la lista (EventListView)
+  function partsInOrder(event) {
+    return event.parts.slice().sort(function (a, b) {
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : a.start < b.start ? -1 : a.start > b.start ? 1 : 0;
+    });
+  }
+  function unique(values) { return values.filter(function (v, i) { return values.indexOf(v) === i; }); }
+  function summary(event) {
+    var parts = partsInOrder(event);
+    return {
+      event: event,
+      firstDate: parts.length ? parts[0].date : null,
+      guests: parts.reduce(function (max, part) { return Math.max(max, part.guests); }, 0),
+      spaces: unique(parts.map(function (part) { return spaces[part.space].name; })),
+      concepts: unique(parts.map(function (part) { return partTypes[part.part_type].name; })),
+    };
+  }
+  function listing(past) {
+    var now = today(), rows = active().map(summary);
+    if (past) {
+      rows = rows.filter(function (r) { return r.firstDate && r.firstDate < now; });
+      return rows.sort(function (a, b) { return a.firstDate < b.firstDate ? 1 : a.firstDate > b.firstDate ? -1 : 0; });
+    }
+    rows = rows.filter(function (r) { return !r.firstDate || r.firstDate >= now; });
+    // Como PostgreSQL: los que no tienen escaleta, al final
+    return rows.sort(function (a, b) {
+      if (a.firstDate === b.firstDate) { return 0; }
+      if (!a.firstDate) { return 1; }
+      if (!b.firstDate) { return -1; }
+      return a.firstDate < b.firstDate ? -1 : 1;
+    });
+  }
+
+  // ── Pintar (sin innerHTML: el texto del visitante siempre como texto) ──
+  function h(tag, attrs, children) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (name) {
+      if (attrs[name] !== null && attrs[name] !== undefined) { node.setAttribute(name, attrs[name]); }
+    });
+    (children || []).forEach(function (child) {
+      if (child !== null && child !== undefined) { node.append(child); }
+    });
+    return node;
+  }
+  function icon(name) { return h("i", { "class": "ti ti-" + name, "aria-hidden": "true" }); }
+  function truncate(text, size) {  // como truncatechars de Django
+    return text.length > size ? text.slice(0, size - 1) + "…" : text;
+  }
+  function detailUrl(event) { return "events-" + event.id + ".html"; }
+
+  function listRow(row) {
+    var event = row.event, type = types[event.event_type], name = event.client_name, url = detailUrl(event);
+    var typeCell = [h("span", { "class": "type-badge", "data-tint": type.color }, [type.name])];
+    if (event.status !== "confirmed") {
+      typeCell.push(" ", h("span", { "class": "status-badge " + event.status }, [STATUS[event.status]]));
+    }
+    return h("tr", { "data-href": url, "class": event.status === "cancelled" ? "cancelled" : null }, [
+      h("td", {}, [row.firstDate ? shortDate(row.firstDate) : h("span", { "class": "muted" }, ["sin escaleta"])]),
+      h("td", {}, [h("a", { href: url }, [name])]),
+      h("td", {}, typeCell),
+      h("td", {}, [row.spaces.join(", ") || "—"]),
+      h("td", {}, [row.concepts.join(", ") || "—"]),
+      h("td", {}, [row.guests ? String(row.guests) : "—"]),
+      h("td", { "class": "wrap notes" }, [truncate(event.notes, 60) || "—"]),
+      h("td", { "class": "actions-cell" }, [
+        h("a", { "class": "icon-button", href: url, title: "Ver ficha", "aria-label": "Ver ficha · " + name }, [icon("eye")]),
+        h("a", { "class": "icon-button", href: "#", title: "Editar", "aria-label": "Editar · " + name, "data-locked": "" },
+          [icon("pencil")]),
+        h("form", { method: "post", "class": "inline-form", "data-demo-action": "events/" + event.id + "/trash/" }, [
+          h("input", { type: "hidden", name: "csrfmiddlewaretoken", value: "" }),
+          h("button", { type: "submit", "class": "icon-button danger-ghost", title: "A la papelera (se puede restaurar)",
+                        "aria-label": "A la papelera · " + name }, [icon("trash")]),
+        ]),
+      ]),
+    ]);
+  }
+  function renderList(past) {
+    var body = document.querySelector(".events-page table.data-table tbody");
+    if (!body) { return; }
+    var rows = listing(past).map(listRow);
+    if (!rows.length) { rows = [h("tr", {}, [h("td", { colspan: "8", "class": "empty" }, ["No hay eventos."])])]; }
+    body.replaceChildren.apply(body, rows);
+    if (window.App) { window.App.paint(body); }
+  }
+
+  var view = document.body.dataset.demoView;
+  if (view === "events") { renderList(document.body.dataset.demoPast === "1"); }
+
+  return { all: all, active: active, listing: listing, today: today, inDays: inDays };
+})();

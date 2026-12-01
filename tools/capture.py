@@ -51,6 +51,8 @@ FOOTER = """<footer class="demo-footer no-print">
 <script src="assets/demo.js"></script>
 """
 
+VIEWS = [(r"/", "index"), (r"/events/", "events"), (r"/events/\d+/", "event"), (r"/events/\d+/parts/", "parts"),
+         (r"/plans/parts/\d+/", "plan")]
 NOTICE = """
 <p class="demo-notice no-print" role="note">Esto es una demo: lo que crees se borrará en 24 h</p>"""
 
@@ -93,6 +95,11 @@ class Rewriter(HTMLParser):
 
     def tag(self, tag, attrs, end):
         new = dict(attrs)
+        if tag == "body":  # qué pantalla es: assets/events.js decide con esto qué pinta
+            path, _sep, query = self.current.partition("?")
+            new["data-demo-view"] = next((name for pattern, name in VIEWS if re.fullmatch(pattern, path)), "")
+            if "past=1" in query:
+                new["data-demo-past"] = "1"
         if tag == "header" and new.get("class") == "topbar":
             self.topbar = True
         if tag == "script" and new.get("src", "").endswith("/floorplans/editor.js"):
@@ -138,6 +145,8 @@ class Rewriter(HTMLParser):
         if tag == "body":
             self.out.append(FOOTER)
         self.out.append(f"</{tag}>")
+        if tag == "main":  # con la página ya leída y ANTES que el plano (plan.js y editor.js van después)
+            self.out.append('\n<script src="static/demo-data.js"></script>\n<script src="assets/events.js"></script>')
         if tag == "header" and self.topbar:  # el aviso de las 24 h, justo debajo de la barra de arriba
             self.out.append(NOTICE)
             self.topbar = False
@@ -176,6 +185,70 @@ def copy_static():
                     shutil.copyfile(font, copy)
 
 
+def export_data():
+    """Los datos de ejemplo para que el navegador pinte Eventos (assets/events.js). Las fechas van como días desde
+    hoy: el navegador las pone cerca del día en que se mira, no del día en que se generó la demo."""
+    import json
+
+    from django.utils import timezone
+
+    from events.models import Event, EventType, PartType, ServiceType, SetupType, SpaceCapacity
+    from floorplans.views import plan_data
+    from scheduling.models import Shift
+    from spaces.models import Space
+    from staff.models import Employee
+
+    today = timezone.localdate()
+    offset = lambda day: (day - today).days  # noqa: E731
+    hhmm = lambda t: t.strftime("%H:%M") if t else ""  # noqa: E731
+    events = []
+    for event in Event.objects.order_by("created_at", "pk"):
+        parts = []
+        for part in event.parts.order_by("date", "start_time", "pk"):
+            parts.append({
+                "id": part.pk, "part_type": part.part_type_id, "day": offset(part.date),
+                "start": hhmm(part.start_time), "end": hhmm(part.end_time), "space": part.space_id,
+                "guests": part.guests, "setup_type": part.setup_type_id, "setup_ready": part.setup_ready,
+                **{name: getattr(part, name) for name in ("furniture_notes", "setup", "av_notes", "fb_notes", "menu_notes",
+                                                          "dietary_notes", "housekeeping_notes", "setup_minutes",
+                                                          "breakdown_minutes")},
+                "stations": [{"id": s.pk, "name": s.name, "position": s.position} for s in part.stations.all()],
+                "staff": [{"id": m.pk, "employee": m.employee_id, "external_name": m.external_name, "role": m.role,
+                           "station": m.station_id} for m in part.staff.order_by("pk")],
+                "services": [{"id": s.pk, "service_type": s.service_type_id, "time": hhmm(s.time), "details": s.details}
+                             for s in part.services.all()],
+                "plans": [{"id": plan.pk, "name": plan.name, "position": plan.position, **plan_data(plan)}
+                          for plan in part.floor_plans.all()],
+            })
+        events.append({
+            "id": event.pk, "deleted": event.deleted_at is not None, "parts": parts,
+            **{name: getattr(event, name) for name in ("client_name", "client_phone", "client_email", "status", "notes",
+                                                       "manager", "reference", "project_manager")},
+            "event_type": event.event_type_id,
+        })
+    data = {
+        "events": events,
+        "event_types": [{"id": t.pk, "name": t.local_name, "color": t.color} for t in EventType.objects.all()],
+        "part_types": [{"id": t.pk, "name": t.local_name} for t in PartType.objects.all()],
+        "setup_types": [{"id": t.pk, "name": t.local_name, "label": str(t), "description": t.local_description}
+                        for t in SetupType.objects.all()],
+        "service_types": [{"id": t.pk, "label": str(t), "category": t.category} for t in ServiceType.objects.all()],
+        "spaces": [{"id": s.pk, "name": s.name, "color": s.color, "location": s.local_location, "active": s.active,
+                    "position": s.position} for s in Space.objects.all()],
+        "capacities": [{"space": c.space_id, "setup_type": c.setup_type_id, "max": c.max_guests}
+                       for c in SpaceCapacity.objects.all()],
+        "employees": [{"id": e.pk, "name": str(e), "first_name": e.first_name, "role": str(e.role), "active": e.active}
+                      for e in Employee.objects.select_related("role")],
+        "days_off": [{"employee": s.employee_id, "day": offset(s.date), "status": s.status.local_name}
+                     for s in Shift.objects.filter(status__counts_as_work=False).select_related("status")],
+    }
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    (OUT / "static" / "demo-data.js").write_text(
+        "// Generado por tools/capture.py: datos INVENTADOS. Fechas en días desde hoy («day»).\n"
+        f"window.DEMO_DATA = {text};\n", encoding="utf-8")
+    return len(events)
+
+
 def main():
     user = get_user_model().objects.create_superuser("demo", password=None, first_name="Demo")
     client = Client()
@@ -197,13 +270,14 @@ def main():
             raise SystemExit(f"{name}: queda una ruta absoluta: {leftover.group()}")
         if 'id="plan-editor"' in html and "assets/plan.js" not in html:
             raise SystemExit(f"{name}: tiene plano pero no se ha puesto assets/plan.js")
-        if html.count('class="demo-notice') != 1 or "assets/store.js" not in html:
+        if html.count('class="demo-notice') != 1 or "assets/store.js" not in html or "assets/events.js" not in html:
             raise SystemExit(f"{name}: le falta el aviso de las 24 h o assets/store.js")
         (OUT / name).write_text(html, encoding="utf-8")
         pages += 1
     (OUT / "static" / "theme.css").write_bytes(client.get("/theme.css").content)
     copy_static()
-    print(f"Generadas {pages} pantallas y {len(assets) + 1} estáticos (más las fuentes).")
+    exported = export_data()
+    print(f"Generadas {pages} pantallas y {len(assets) + 1} estáticos (más las fuentes); {exported} eventos en datos.")
 
 
 main()

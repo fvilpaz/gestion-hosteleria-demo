@@ -9,7 +9,7 @@
 | 5 | Crear y editar eventos y sus partes, con su plano (Eventos se pinta desde datos, fechas relativas a hoy) | **Opus** | 🔲 |
 | 5a | Datos de ejemplo exportados y la lista de eventos pintada desde ellos | Opus | ✅ |
 | 5b | Ficha del evento: bloques, rangos y camareros, plano de cualquier bloque | Opus | ✅ |
-| 5c | Nuevo evento, editar y papelera (enviar, restaurar, borrar del todo) | Opus | 🔲 |
+| 5c | Nuevo evento, editar y papelera (enviar, restaurar, borrar del todo) | Opus | ✅ |
 | 5d | Escaleta y montaje: bloques, servicios, equipo, montaje listo y avisos | Opus | 🔲 |
 | 5e | Panel: próximos días, zonas y contadores con lo creado | Opus | 🔲 |
 | 6 | Resumen y exportación: se entra, y al ejecutar sale el candado | Sonnet | 🔲 |
@@ -21,7 +21,7 @@
 - **Con el dedo, el doble toque no abre «Nombre»** (con ratón sí). Pasaba igual antes del arreglo. Visto solo con táctil
   simulado; el botón «Nombre» sí está. Anotado en la app para probarlo en una tablet de verdad.
 - ✅ (1-dic) Un **bloque sin plano** se porta como en la app: «Plano 1» sin «Renombrar» hasta que se dibuja algo.
-- **Candado provisional:** hasta sus pasos, también lo enseñan nuevo, editar y papelera de eventos y «montaje listo» (5c, 5d),
+- **Candado provisional:** hasta sus pasos, también lo enseñan «montaje listo» (5d),
   «Escaleta y montaje» de un evento creado por el visitante (5d),
   y resumen y «Editar mesas» (6).
 - **Exportar aún funciona:** en «Vista previa», imagen, PDF e imprimir ejecutan de verdad; el candado llega en el paso 6.

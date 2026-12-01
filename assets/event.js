@@ -151,7 +151,7 @@
     main.querySelector(":scope > .section-header").replaceWith(h("div", { "class": "section-header" }, [
       h("span", { "class": "section-header-title" }, title),
       h("div", { "class": "actions no-print" }, [
-        h("a", { "class": "button secondary", href: "#", "data-locked": "" }, [icon("pencil"), " Editar"]),
+        h("a", { "class": "button secondary", href: "event-edit.html?id=" + event.id }, [icon("pencil"), " Editar"]),
         h("a", partsLink, [icon("list-details"), " Escaleta y montaje"]),
         postForm({ "class": "inline-form", "data-demo-action": "events/" + event.id + "/trash/" }, [
           h("button", { type: "submit", "class": "secondary danger-text" }, [icon("trash"), " Eliminar"])], true),

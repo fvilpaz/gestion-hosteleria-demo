@@ -1,5 +1,16 @@
 # SESSIONS — gestion-hosteleria-demo (lo último arriba)
 
+## 1-dic-2026 — 5c: nuevo evento, editar y papelera (Opus)
+**Decidido (Nando, al irse a comer):** hacer 5c, 5d y 5e con Opus y subir cada uno al terminarlo.
+**Hecho:** `assets/manage.js`: nuevo evento y editar con las comprobaciones y los mensajes de la app (obligatorio,
+largo, teléfono, correo, tipo y estado); papelera desde la lista y la ficha, restaurar y borrar del todo (con sus planos);
+los avisos de la app («Evento restaurado.») en `sessionStorage` (`ghd_flash`), una sola vez. El generador saca
+«Nuevo evento», la papelera y las plantillas de editar y borrar del todo; para las dos últimas manda un evento a la
+papelera un momento en su instalación desechable. Control: las 11 pantallas de editar, la papelera con uno dentro (con
+su hora) y «Borrar del todo», iguales a Django. 29/29; las anteriores repetidas (las que esperaban candado en editar,
+nuevo y papelera, cambiadas a comprobar que funcionan).
+**Siguiente:** 5d, escaleta y montaje.
+
 ## 1-dic-2026 — 5b: la ficha y el plano de cualquier bloque (Opus)
 **Publicada** la demo (con el «súbelo» de Nando, estado 1–4 + 5a): repo público y GitHub Pages; la portada ya sirve
 para freeCodeCamp.

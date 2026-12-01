@@ -1,0 +1,188 @@
+<!doctype html>
+
+<html lang="es" data-site-theme="claro" data-theme="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <meta name="theme-color" content="#2f5d8a">
+  
+  <title>Beach Club Marea</title>
+  <link rel="stylesheet" href="static/core/vendor/tabler-icons/tabler-icons.min.css">
+  <link rel="stylesheet" href="static/core/themes.css">
+  <link rel="stylesheet" href="static/core/app.css">
+  <link rel="stylesheet" href="static/theme.css">
+  <script src="static/core/app.js"></script>
+<link rel="stylesheet" href="assets/demo.css">
+<script src="assets/store.js"></script>
+</head>
+<body data-demo-view="edit">
+
+
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-avatar" aria-hidden="true">BE</span>
+    <span class="brand-text"><strong>Beach Club Marea</strong><span class="city">Estepona</span></span>
+  </a>
+  <details class="plan-menu user-menu">
+    <summary class="user-button" aria-label="Menú">
+      <span class="user-avatar" aria-hidden="true">D</span>
+    </summary>
+    <div class="plan-menu-list user-menu-list">
+      
+      <div class="user-menu-head">
+        <strong class="user-menu-name"><i class="ti ti-user-circle" aria-hidden="true"></i> Demo</strong>
+      </div>
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-palette" aria-hidden="true"></i> Tema</summary>
+        <div class="theme-list">
+          <button type="button" class="secondary" data-theme-choice="claro">☀️ Claro</button><button type="button" class="secondary" data-theme-choice="mint">🌿 Mint</button><button type="button" class="secondary" data-theme-choice="barbie">💗 Barbie</button><button type="button" class="secondary" data-theme-choice="lino">🌾 Lino</button><button type="button" class="secondary" data-theme-choice="bn">🔳 Blanco y negro</button><button type="button" class="secondary" data-theme-choice="oscuro">🌙 Oscuro</button><button type="button" class="secondary" data-theme-choice="dracula">🧛 Drácula</button><button type="button" class="secondary" data-theme-choice="cyberpunk">⚡ Cyberpunk</button><button type="button" class="secondary" data-theme-choice="carbon">🖤 Carbón</button><button type="button" class="secondary" data-theme-choice="neon">💠 Neón</button>
+        </div>
+      </details>
+      
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-language" aria-hidden="true"></i> Idioma</summary>
+        <form method="post" class="theme-list" data-demo-action="language/"><input type="hidden" name="csrfmiddlewaretoken" value="">
+          <input type="hidden" name="next" value="/events/5/edit/">
+          <button type="submit" class="secondary" name="language" value="es" lang="es" aria-pressed="true">Español</button><button type="submit" class="secondary" name="language" value="en" lang="en" aria-pressed="false">Inglés</button>
+        </form>
+      </details>
+      <hr class="user-menu-sep">
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-settings" aria-hidden="true"></i> Gestión</summary>
+        <a href="#" data-locked=""><i class="ti ti-history" aria-hidden="true"></i> Historial de cambios</a>
+        
+        <a href="#" data-locked=""><i class="ti ti-adjustments" aria-hidden="true"></i> Ajustes</a>
+        <a href="#" data-locked=""><i class="ti ti-users" aria-hidden="true"></i> Usuarios</a>
+        <a href="#" data-locked=""><i class="ti ti-download" aria-hidden="true"></i> Copias de seguridad</a>
+        <a href="#" data-locked=""><i class="ti ti-shield" aria-hidden="true"></i> Administración</a>
+        
+      </details>
+      
+      <hr class="user-menu-sep">
+      <form method="post" data-demo-action="logout/"><input type="hidden" name="csrfmiddlewaretoken" value=""><button type="submit" class="user-menu-logout"><i class="ti ti-logout" aria-hidden="true"></i> Cerrar sesión</button></form>
+    </div>
+  </details>
+</header>
+<p class="demo-notice no-print" role="note">Esto es una demo: lo que crees se borrará en 24 h</p>
+
+
+<main class="page narrow">
+  <h1>Editar evento</h1>
+  <p class="muted">Los bloques de la escaleta (cóctel, cena…) se añaden después, en la ficha del evento.</p>
+  <form method="post" class="form">
+    <input type="hidden" name="csrfmiddlewaretoken" value="">
+    
+
+<div class="field">
+  <label for="id_client_name">Cliente *</label>
+  <input type="text" name="client_name" value="Boda de Marta y Álvaro" maxlength="150" required id="id_client_name">
+  
+  
+</div>
+
+<div class="field">
+  <label for="id_client_phone">Teléfono</label>
+  <input type="text" name="client_phone" maxlength="20" id="id_client_phone">
+  
+  
+</div>
+
+<div class="field">
+  <label for="id_client_email">Correo</label>
+  <input type="email" name="client_email" maxlength="254" id="id_client_email">
+  
+  
+</div>
+
+<div class="field">
+  <label for="id_event_type">Tipo de evento *</label>
+  <select name="event_type" required id="id_event_type">
+  <option value="">---------</option>
+
+  <option value="5">Bautizo</option>
+
+  <option value="1" selected>Boda</option>
+
+  <option value="2">Comunión</option>
+
+  <option value="4">Cumpleaños</option>
+
+  <option value="3">Empresa</option>
+
+</select>
+  
+  
+</div>
+
+<div class="field">
+  <label for="id_status">Estado</label>
+  <select name="status" id="id_status">
+  <option value="quote">Presupuesto</option>
+
+  <option value="confirmed" selected>Confirmado</option>
+
+  <option value="cancelled">Cancelado</option>
+
+</select>
+  
+  
+</div>
+
+<div class="field">
+  <label for="id_manager">Responsable (catering)</label>
+  <input type="text" name="manager" value="Responsable de sala" maxlength="100" id="id_manager">
+  
+  
+</div>
+
+<div class="field">
+  <label for="id_reference">Nº de orden de servicio</label>
+  <input type="text" name="reference" value="OS-2101" maxlength="60" id="id_reference">
+  
+  
+</div>
+
+<div class="field">
+  <label for="id_project_manager">PM</label>
+  <input type="text" name="project_manager" maxlength="100" id="id_project_manager">
+  
+  
+</div>
+
+<div class="field">
+  <label for="id_notes">Notas</label>
+  <textarea name="notes" cols="40" rows="3" id="id_notes">
+</textarea>
+  
+  
+</div>
+
+
+    <div class="form-actions">
+      <button type="submit">Guardar</button>
+      <a class="button secondary" href="event.html?id=5">Cancelar</a>
+    </div>
+  </form>
+</main>
+<script src="static/demo-data.js"></script>
+<script src="assets/events.js"></script>
+<script src="assets/event.js"></script>
+<script src="assets/manage.js"></script>
+
+<footer class="demo-footer no-print">
+  <span>Gestión Hostelería &copy; 2026 · <strong>Fernando Vilas Paz</strong></span>
+  <div class="demo-footer-links">
+    <a href="https://github.com/fvilpaz" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/fernando-vilas-paz-1626901a9" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://fvilpaz.github.io/cv/" target="_blank" rel="noopener">CV</a>
+  </div>
+</footer>
+<script src="assets/demo.js"></script>
+</body>
+</html>

@@ -143,7 +143,7 @@ window.DemoEvents = (function () {
       h("td", { "class": "wrap notes" }, [truncate(event.notes, 60) || "—"]),
       h("td", { "class": "actions-cell" }, [
         h("a", { "class": "icon-button", href: url, title: "Ver ficha", "aria-label": "Ver ficha · " + name }, [icon("eye")]),
-        h("a", { "class": "icon-button", href: "#", title: "Editar", "aria-label": "Editar · " + name, "data-locked": "" },
+        h("a", { "class": "icon-button", href: "event-edit.html?id=" + event.id, title: "Editar", "aria-label": "Editar · " + name },
           [icon("pencil")]),
         h("form", { method: "post", "class": "inline-form", "data-demo-action": "events/" + event.id + "/trash/" }, [
           h("input", { type: "hidden", name: "csrfmiddlewaretoken", value: "" }),

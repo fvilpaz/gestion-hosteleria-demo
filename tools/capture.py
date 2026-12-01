@@ -24,7 +24,8 @@ OUT = Path(sys.argv[1])
 APP_STATIC = Path("/app/staticfiles")
 BASE = "http://demo.invalid"
 # Solo estas pantallas se generan; cualquier otro enlace interno queda marcado como cerrado (data-locked)
-ALLOWED = [r"/", r"/events/", r"/events/\d+/", r"/events/\d+/parts/", r"/plans/parts/\d+/"]
+ALLOWED = [r"/", r"/events/", r"/events/\d+/", r"/events/\d+/parts/", r"/plans/parts/\d+/", r"/events/new/",
+           r"/events/trash/", r"/events/\d+/edit/", r"/events/\d+/purge/"]
 # Cambios en las COPIAS del JavaScript. En fvilpaz.github.io todas las apps comparten almacenamiento: prefijo ghd_.
 # Cada texto tiene que existir: si la app cambia, la generación falla en vez de publicar algo a medias.
 JS_CHANGES = {
@@ -51,7 +52,8 @@ FOOTER = """<footer class="demo-footer no-print">
 <script src="assets/demo.js"></script>
 """
 
-VIEWS = [(r"/", "index"), (r"/events/", "events"), (r"/events/\d+/", "event"), (r"/events/\d+/parts/", "parts"),
+VIEWS = [(r"/events/new/", "new"), (r"/events/trash/", "trash"), (r"/events/\d+/edit/", "edit"),
+         (r"/events/\d+/purge/", "purge"), (r"/", "index"), (r"/events/", "events"), (r"/events/\d+/", "event"), (r"/events/\d+/parts/", "parts"),
          (r"/plans/parts/\d+/", "plan")]
 NOTICE = """
 <p class="demo-notice no-print" role="note">Esto es una demo: lo que crees se borrará en 24 h</p>"""
@@ -77,7 +79,8 @@ def page_name(path, query):
 
 # La ficha de un evento y el plano de un bloque son UNA página cada una (event.html y plan.html): el navegador las pinta
 # desde los datos (assets/event.js). Qué evento, bloque y plano va en la dirección, siempre en este orden.
-TEMPLATES = {r"/events/(\d+)/": ("event.html", "id"), r"/plans/parts/(\d+)/": ("plan.html", "parte")}
+TEMPLATES = {r"/events/(\d+)/": ("event.html", "id"), r"/plans/parts/(\d+)/": ("plan.html", "parte"),
+             r"/events/(\d+)/edit/": ("event-edit.html", "id"), r"/events/(\d+)/purge/": ("event-purge.html", "id")}
 template_source = {}  # página de la app con la que se hace cada plantilla (la elige main())
 
 
@@ -167,7 +170,7 @@ class Rewriter(HTMLParser):
         self.out.append(f"</{tag}>")
         if tag == "main":  # con la página ya leída y ANTES que el plano (plan.js y editor.js van después)
             self.out.append('\n<script src="static/demo-data.js"></script>\n<script src="assets/events.js"></script>'
-                            '\n<script src="assets/event.js"></script>')
+                            '\n<script src="assets/event.js"></script>\n<script src="assets/manage.js"></script>')
         if tag == "header" and self.topbar:  # el aviso de las 24 h, justo debajo de la barra de arriba
             self.out.append(NOTICE)
             self.topbar = False
@@ -270,6 +273,46 @@ def export_data():
     return len(events)
 
 
+def capture(client, path, name):
+    """Una pantalla de la app, reescrita para la demo y comprobada."""
+    response = client.get(path)
+    if response.status_code != 200:
+        raise SystemExit(f"{path} respondió {response.status_code}")
+    rewriter = Rewriter(path)
+    rewriter.feed(response.content.decode())
+    rewriter.close()
+    html = "".join(rewriter.out)
+    leftover = re.search(r'\s(?:href|src|action|data-href|data-[a-z-]*url)="/[^"]*"', html)
+    if leftover:
+        raise SystemExit(f"{name}: queda una ruta absoluta: {leftover.group()}")
+    if 'id="plan-editor"' in html and "assets/plan.js" not in html:
+        raise SystemExit(f"{name}: tiene plano pero no se ha puesto assets/plan.js")
+    if html.count('class="demo-notice') != 1 or "assets/store.js" not in html or "assets/manage.js" not in html:
+        raise SystemExit(f"{name}: le falta el aviso de las 24 h o los scripts de la demo")
+    return html
+
+
+def capture_trashed(client, event_id):
+    """«Borrar del todo» solo existe con un evento en la papelera: se manda uno un momento (en esta instalación
+    desechable), se sacan esa página (la plantilla) y la papelera con él (para comparar) y se restaura."""
+    from django.utils import timezone
+
+    from events.models import Event
+
+    event = Event.objects.get(pk=event_id)
+    event.deleted_at = timezone.now()
+    event.save(update_fields=["deleted_at"])
+    (OUT / "_ref" / "deleted-at.txt").write_text(event.deleted_at.isoformat(), encoding="utf-8")
+    purge = capture(client, f"/events/{event_id}/purge/", "event-purge.html")
+    (OUT / "event-purge.html").write_text(purge, encoding="utf-8")
+    (OUT / "_ref" / f"events-{event_id}-purge.html").write_text(purge, encoding="utf-8")
+    trash = capture(client, "/events/trash/", "events-trash.html")
+    (OUT / "_ref" / "events-trash.html").write_text(trash, encoding="utf-8")
+    event.deleted_at = None
+    event.save(update_fields=["deleted_at"])
+    return 1
+
+
 def main():
     user = get_user_model().objects.create_superuser("demo", password=None, first_name="Demo")
     client = Client()
@@ -281,35 +324,24 @@ def main():
     part = (EventPart.objects.filter(event__deleted_at__isnull=True, floor_plans__isnull=False, stations__isnull=False)
             .order_by("event_id", "date", "start_time", "pk").first())
     template_source.update({f"/events/{part.event_id}/?parte={part.pk}": "event.html",
-                            f"/plans/parts/{part.pk}/": "plan.html"})
+                            f"/plans/parts/{part.pk}/": "plan.html", f"/events/{part.event_id}/edit/": "event-edit.html"})
     link("/", "/")
     for path in template_source:
         link(path, "/")
     pages = 0
     while pending:
         path, name = pending.popleft()
-        response = client.get(path)
-        if response.status_code != 200:
-            raise SystemExit(f"{path} respondió {response.status_code}")
-        rewriter = Rewriter(path)
-        rewriter.feed(response.content.decode())
-        rewriter.close()
-        html = "".join(rewriter.out)
-        leftover = re.search(r'\s(?:href|src|action|data-href|data-[a-z-]*url)="/[^"]*"', html)
-        if leftover:
-            raise SystemExit(f"{name}: queda una ruta absoluta: {leftover.group()}")
-        if 'id="plan-editor"' in html and "assets/plan.js" not in html:
-            raise SystemExit(f"{name}: tiene plano pero no se ha puesto assets/plan.js")
-        if html.count('class="demo-notice') != 1 or "assets/store.js" not in html or "assets/events.js" not in html:
-            raise SystemExit(f"{name}: le falta el aviso de las 24 h o assets/store.js")
+        html = capture(client, path, name)
         if any(re.fullmatch(pattern, path.partition("?")[0]) for pattern in TEMPLATES):
-            # Ficha o plano: tal como lo pinta Django, solo para comparar (tools/ref, fuera de git). Uno es la plantilla.
+            # Ficha, plano o editar: tal como lo pinta Django, solo para comparar (tools/ref, fuera de git). Uno de cada
+            # es la plantilla.
             (OUT / "_ref" / name).write_text(html, encoding="utf-8")
             if path not in template_source:
                 continue
             name = template_source[path]
         (OUT / name).write_text(html, encoding="utf-8")
         pages += 1
+    pages += capture_trashed(client, part.event_id)
     (OUT / "static" / "theme.css").write_bytes(client.get("/theme.css").content)
     copy_static()
     exported = export_data()

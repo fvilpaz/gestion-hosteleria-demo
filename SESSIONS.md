@@ -1,5 +1,12 @@
 # SESSIONS — gestion-hosteleria-demo (lo último arriba)
 
+## 2-dic-2026 — la app trae el aviso del candado, el plano quieto bajo el dedo y el doble toque (Opus)
+**Hecho:** arreglados en la app (`editor.js`, `app.css`; y «1 celíaco» en el resumen) y la demo regenerada. Quitado de
+`demo.js` y `demo.css` lo que los hacía aquí (aviso del plano, retener la franja, `demo-pulse`, `demo-hold`). Las
+pruebas pasan a buscar `.plan-hint` y `plan-pulse`, y a la fecha de generación nueva (2-dic: la demo es la foto del día).
+`tables.js`: los totales del resumen, «1 celíaco» como la app (lo cazó la comparación con Django). Todas en verde.
+**Siguiente:** que Nando pruebe el doble toque en su tablet, en la demo pública.
+
 ## 1-dic-2026 — paso 7: revisión en tablet y móvil (Opus)
 **Hecho:** las 15 pantallas en tablet (horizontal y vertical) y móvil (390 y 360) con dedo: nada se sale por la derecha,
 el aviso de 24 h en todas, sin errores ni peticiones fuera. Con el dedo en el móvil: candados (módulo, «Cerrar sesión»,

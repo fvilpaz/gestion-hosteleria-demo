@@ -650,7 +650,7 @@
   function showSelbar() {
     var objs = selected();
     var current = objs.length === 1 ? objs[0].color : null;
-    colorBar.hidden = !objs.length;  // como auryapp: la franja de color sale al tocar algo y se va al soltarlo
+    setBar(!objs.length);  // como auryapp: la franja de color sale al tocar algo y se va al soltarlo
     colorBar.querySelectorAll("[data-swatch]").forEach(function (s) {
       s.classList.toggle("active", s.dataset.swatch === current);
       s.disabled = !objs.length;
@@ -664,6 +664,91 @@
     if (isTable) { bar.classList.toggle("at-bottom", objs[0].getBoundingRect().top < canvas.getHeight() / 2); }
   }
   ["selection:created", "selection:updated", "selection:cleared"].forEach(function (ev) { canvas.on(ev, showSelbar); });
+
+  // ── El plano no se mueve bajo el dedo ──────────────────────────────────────────────────────────────────────
+  // La franja de colores está ENCIMA del plano: si saliera o se fuera con el dedo puesto, el plano bajaría o subiría
+  // bajo el dedo y la mesa saltaría. Mientras dura el toque se queda como estaba; al soltar se pone al día y la página
+  // se desplaza lo mismo, para que el plano siga en su sitio (también entre los dos toques del doble toque).
+  var holding = false, barWanted = null, barTimer = null, hinted = false;
+  function setBar(hidden) {
+    if (holding) { barWanted = hidden; return; }
+    colorBar.hidden = hidden;
+  }
+  function releaseBar() {
+    clearTimeout(barTimer);
+    holding = false;
+    if (barWanted !== null && barWanted !== colorBar.hidden) {
+      var before = wrap.getBoundingClientRect().top;
+      colorBar.hidden = barWanted;
+      var move = wrap.getBoundingClientRect().top - before;
+      if (move && !hinted) { window.scrollBy({ top: move, behavior: "instant" }); }  // con el aviso del candado, la página ya va hacia él
+    }
+    barWanted = null; hinted = false;
+  }
+  wrap.addEventListener("pointerdown", function (e) {
+    if (!e.isPrimary || !e.target.closest(".canvas-container")) { return; }
+    releaseBar();  // por si quedaba el toque anterior a medio soltar
+    holding = true;
+  }, true);
+  ["pointerup", "pointercancel"].forEach(function (name) {
+    window.addEventListener(name, function (e) {
+      if (e.isPrimary && holding) { barTimer = setTimeout(releaseBar, 60); }  // un poco después: Fabric aún cambia la selección al soltar
+    }, true);
+  });
+
+  // ── Plano cerrado: quien intenta arrastrar no sabe que hay un candado; se le dice y se le señala (idea de Nando) ──
+  // Solo al ARRASTRAR (más de 12 px) con un dedo o el ratón: ni un toque ni el pellizco de dos dedos lo sacan.
+  var lockHint = null, lockHintTimer = null, dragStart = null;
+  function hideLockHint() {
+    clearTimeout(lockHintTimer);
+    if (lockHint) { lockHint.remove(); lockHint = null; }
+    moveBtn.classList.remove("plan-pulse");
+  }
+  function placeLockHint(x, y, below) {  // centrado en x, encima del punto (debajo si no cabe o si se pide), sin salirse
+    var w = lockHint.offsetWidth, h = lockHint.offsetHeight, gap = 20;
+    var top = below || y - h - gap < 8 ? y + gap : y - h - gap;
+    lockHint.style.left = Math.max(8, Math.min(x - w / 2, document.documentElement.clientWidth - w - 8)) + "px";
+    lockHint.style.top = Math.max(8, Math.min(top, window.innerHeight - h - 8)) + "px";
+  }
+  function showLockHint(x, y) {
+    hideLockHint();
+    lockHint = document.createElement("div");
+    lockHint.className = "plan-hint no-print";
+    lockHint.setAttribute("role", "status");
+    lockHint.textContent = T.locked.replace("%(button)s", moveBtn.dataset.label0);
+    document.body.appendChild(lockHint);
+    placeLockHint(x, y);
+    lockHintTimer = setTimeout(hideLockHint, 5000);
+    moveBtn.classList.add("plan-pulse");
+    var button = moveBtn.getBoundingClientRect(), page = document.documentElement;
+    var header = document.querySelector(".topbar");  // la barra fija de arriba tapa lo que quede debajo
+    var hidden = button.top < (header ? header.getBoundingClientRect().bottom : 0) || button.bottom > window.innerHeight;
+    var move = 0;
+    if (hidden) {  // la página baja o sube hasta el candado, y el aviso se pone justo debajo de donde quedará
+      move = button.top + button.height / 2 - window.innerHeight / 2;
+      move = Math.max(-window.scrollY, Math.min(move, page.scrollHeight - window.innerHeight - window.scrollY));
+      window.scrollBy({ top: move, behavior: "smooth" });
+    }
+    var box = lockHint.getBoundingClientRect();
+    var covers = box.top < button.bottom && box.bottom > button.top && box.left < button.right && box.right > button.left;
+    if (hidden || covers) { placeLockHint(button.left + button.width / 2, button.bottom - move, true); }
+  }
+  wrap.addEventListener("pointerdown", function (e) {
+    dragStart = level === 0 && e.isPrimary && e.target.closest(".canvas-container")
+      ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null;
+  }, true);
+  wrap.addEventListener("pointermove", function (e) {
+    if (!dragStart || e.pointerId !== dragStart.id || Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y) < 12) { return; }
+    dragStart = null;
+    hinted = true;
+    showLockHint(e.clientX, e.clientY);
+  }, true);
+  ["pointerup", "pointercancel"].forEach(function (name) {
+    window.addEventListener(name, function () { dragStart = null; }, true);
+  });
+  document.addEventListener("pointerdown", hideLockHint, true);  // tocar en cualquier sitio lo quita
+  moveBtn.addEventListener("click", hideLockHint);
+
   // Un menú abierto se cierra al tocar fuera
   document.addEventListener("click", function (e) {
     document.querySelectorAll(".plan-menu[open]").forEach(function (m) { if (!m.contains(e.target)) { m.open = false; } });
@@ -700,6 +785,7 @@
   var nameDialog = $("plan-name-dialog"), nameInput = $("plan-name-input"), renaming = null;
   var editingCell = -1;
   function askName(obj, cellIndex) {
+    if (nameDialog.open) { return; }  // ya abierto (el doble toque y un «dblclick» del navegador a la vez)
     if (obj.kind === "cell_table") {
       var idx = cellIndex !== undefined && cellIndex >= 0 ? [cellIndex] : markedIndexes(obj);
       if (idx.length !== 1) { return hint(T.cell_pick_one); }
@@ -719,6 +805,24 @@
     var t = opt.target;
     if (!t || t.type === "activeSelection") { return; }
     askName(t, t.kind === "cell_table" ? cellAt(t, opt.e) : undefined);
+  });
+  // Con el dedo no llega «dblclick» (Fabric anula los eventos de ratón que el navegador fabrica con los toques): el
+  // doble toque se reconoce aquí. Dos toques cortos sobre el mismo objeto, casi en el mismo sitio y en menos de 400 ms.
+  var touchDown = null, lastTap = null;
+  canvas.on("mouse:down", function (opt) {
+    touchDown = /^touch/.test(opt.e.type) ? { screen: canvas.getPointer(opt.e, true), target: opt.target, e: opt.e } : null;
+  });
+  canvas.on("mouse:up", function (opt) {
+    var down = touchDown, prev = lastTap, t = down && down.target;
+    touchDown = null; lastTap = null;
+    if (!t || t.type === "activeSelection") { return; }
+    var end = canvas.getPointer(opt.e, true), now = Date.now();
+    if (Math.abs(end.x - down.screen.x) + Math.abs(end.y - down.screen.y) > 8) { return; }  // ha arrastrado: no es un toque
+    if (prev && prev.target === t && now - prev.time < 400 && Math.abs(end.x - prev.x) + Math.abs(end.y - prev.y) < 30) {
+      askName(t, t.kind === "cell_table" ? cellAt(t, down.e) : undefined);
+      return;
+    }
+    lastTap = { target: t, time: now, x: end.x, y: end.y };
   });
   nameDialog.addEventListener("close", function () {
     var obj = renaming; renaming = null;

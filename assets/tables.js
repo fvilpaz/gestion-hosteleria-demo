@@ -114,8 +114,8 @@
       return out.join(" · ") || "—";
     }
     var footNotes = [];
-    if (totals.coeliac) { footNotes.push(totals.coeliac + " celíacos"); }
-    if (totals.allergic) { footNotes.push(totals.allergic + " alérgicos"); }
+    if (totals.coeliac) { footNotes.push(counted(totals.coeliac, "celíaco", "celíacos")); }  // como la app: «1 celíaco»
+    if (totals.allergic) { footNotes.push(counted(totals.allergic, "alérgico", "alérgicos")); }
     main.appendChild(h("div", { "class": "table-wrap" }, [h("table", { "class": "data-table" }, [
       h("thead", {}, [h("tr", {}, ["Rango", "Mesa", "Pax", "Carne", "Pescado", "Veg.", "Infantil", "Notas / restricciones"]
         .map(function (label) { return h("th", { scope: "col" }, [label]); }))]),

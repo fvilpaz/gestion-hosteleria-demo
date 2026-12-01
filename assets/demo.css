@@ -9,12 +9,4 @@
   margin: 0; padding: 12px 16px; border: 2px solid var(--primary); border-radius: 12px; background: var(--surface);
   color: var(--text); box-shadow: 0 8px 24px rgb(0 0 0 / .25); font-size: .95rem; font-weight: 600; text-align: center;
   pointer-events: none; }
-.demo-pulse { outline: 4px solid var(--primary); outline-offset: 2px; animation: demo-pulse .6s ease-in-out infinite alternate; }
-@keyframes demo-pulse { to { outline-offset: 7px; box-shadow: 0 0 0 12px color-mix(in srgb, var(--primary) 25%, transparent); } }
-@media (prefers-reduced-motion: reduce) { .demo-pulse { animation: none; } }
-/* El plano no se mueve bajo el dedo (demo.js): la franja de colores se queda como estaba mientras dura el toque, y
-   el navegador no corrige el desplazamiento por su cuenta (lo haría dos veces) */
-.plan-colorbar.demo-hold-hidden { display: none; }
-.plan-colorbar.demo-hold-shown[hidden] { display: flex; }
-html:has(#plan-editor) { overflow-anchor: none; }
 @media print { .demo-footer, .demo-bubble, .demo-notice { display: none; } }

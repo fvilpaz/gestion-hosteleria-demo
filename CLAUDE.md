@@ -7,8 +7,8 @@ desde la app real (repositorio privado, hecho en Django) con **datos inventados*
 | Tema | Decisión |
 |---|---|
 | Qué funciona | Solo **Eventos** y el **plano**. Lo demás enseña «🔒 No disponible en la demo» al tocarlo, sin entrar. |
-| Plano cerrado | Al **arrastrar** con el candado cerrado (un toque o dos dedos no) sale «🔒 El plano está cerrado. Toca el botón «Cerrado» para mover las mesas» y el botón parpadea. El candado lo abre el visitante. Solo en la demo, sin tocar `editor.js`. |
-| El plano no se mueve bajo el dedo | Mientras dura un toque en el plano, la franja de colores no aparece ni desaparece; al soltar se pone al día y la página se desplaza lo mismo. Está en `demo.js`, sin tocar `editor.js`. |
+| Plano cerrado | Al **arrastrar** con el candado cerrado (un toque o dos dedos no) sale «🔒 El plano está cerrado. Toca el botón «Cerrado» para mover las mesas» y el botón parpadea. El candado lo abre el visitante. Nació en la demo; desde el 2-dic viene de la app (`editor.js`). |
+| El plano no se mueve bajo el dedo | Mientras dura un toque en el plano, la franja de colores no aparece ni desaparece; al soltar se pone al día y la página se desplaza lo mismo. Nació en la demo; desde el 2-dic viene de la app (`editor.js`). |
 | Dentro de un evento | Activos rangos y camareros, servicios y notas por área. Documentos, con candado. Se puede borrar. |
 | Exportar e imprimir | Se puede entrar (resumen, vista previa); al ejecutar sale el candado. |
 | Datos del visitante | Solo en su navegador, **24 h desde su primer cambio**, con el aviso «Esto es una demo: lo que crees se borrará en 24 h». |

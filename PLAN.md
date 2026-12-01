@@ -16,10 +16,11 @@
 | 7 | Revisión final (tablet y móvil), portada 1200×800 y publicación | **Opus** | ✅ |
 
 ## Pendiente de resolver
-- ✅ (1-dic) **La mesa saltaba** al arrastrarla sin tocarla antes (la franja de colores empujaba el plano). Arreglado solo
-  en la demo (`assets/demo.js`); en la app queda anotado para analizarlo. Si se arregla allí, quitar el parche de aquí.
-- **Con el dedo, el doble toque no abre «Nombre»** (con ratón sí). Pasaba igual antes del arreglo. Visto solo con táctil
-  simulado; el botón «Nombre» sí está. Anotado en la app para probarlo en una tablet de verdad.
+- ✅ (1-dic) **La mesa saltaba** al arrastrarla sin tocarla antes (la franja de colores empujaba el plano). Arreglado
+  primero en la demo y el 2-dic en la app (`editor.js`): la demo regenerada lo hereda y su parche de `demo.js` se quitó.
+  Igual el aviso del plano cerrado.
+- ✅ (2-dic) **Con el dedo, el doble toque no abría «Nombre»** (con ratón sí): arreglado en la app y heredado. Probado con
+  táctil simulado; queda que Nando lo vea en su tablet.
 - ✅ (1-dic) Un **bloque sin plano** se porta como en la app: «Plano 1» sin «Renombrar» hasta que se dibuja algo.
 - ✅ (1-dic) **Exportar e imprimir** (vista previa: imagen, PDF e imprimir; resumen y escaleta): se entra y al ejecutar sale
   el candado. «Editar mesas» funciona. Imprimir con el menú del navegador (Ctrl+P) no se puede impedir.

@@ -126,6 +126,26 @@ window.DemoEvents = (function () {
     });
   }
 
+  // Qué plano de un bloque es el pedido (?plan=) y qué tiene: lo guardado o, si no, el de ejemplo. Lo usan el editor
+  // (plan.js), el resumen y «Editar mesas» (tables.js). Sin planos todavía, «main» (en la app se crea al guardar).
+  var WIDTH = 1200, HEIGHT = 750;  // los de un plano nuevo en la app (floorplans/models.py)
+  function planState(partId, asked) {
+    var store = window.DemoStore.read(), list = samplePlans(partId);
+    var tabs = store.parts[partId] || { names: {}, extra: [] };
+    var ids = (list.length ? list.map(function (p) { return String(p.id); }) : ["main"]).concat(tabs.extra);
+    var current = ids.indexOf(asked) >= 0 ? asked : ids[0];
+    var key = partId + ":" + current, saved = store.plans[key];
+    var sample = function (id) { return list.find(function (p) { return String(p.id) === id; }); };
+    var base = sample(current) || { width: WIDTH, height: HEIGHT, items: [], info: {} };
+    var content = JSON.parse(JSON.stringify(saved || base));  // copia: quien la cambie no toca los ejemplos
+    return {
+      samples: list, tabs: tabs, ids: ids, current: current, key: key, base: base,
+      exists: list.length > 0 || tabs.extra.length > 0 || !!store.plans[partId + ":main"],  // el `plan` de la app
+      items: content.items, info: content.info,
+      rawName: function (id) { var s = sample(id); return tabs.names[id] || (s && s.name) || ""; },
+    };
+  }
+
   // ── Pintar (sin innerHTML: el texto del visitante siempre como texto) ──
   function h(tag, attrs, children) {
     var node = document.createElement(tag);
@@ -267,7 +287,7 @@ window.DemoEvents = (function () {
 
   return {
     all: all, active: active, find: find, isSample: isSample, listing: listing, today: today, inDays: inDays,
-    partsInOrder: partsInOrder, summary: summary, unique: unique, samplePlans: samplePlans,
+    partsInOrder: partsInOrder, summary: summary, unique: unique, samplePlans: samplePlans, planState: planState,
     change: change, newId: newId, partById: partById,
     h: h, icon: icon, shortDate: shortDate, dayMonth: dayMonth, detailUrl: detailUrl, STATUS: STATUS,
     types: types, partTypes: partTypes, spaces: spaces, employees: byId(D.employees), setupTypes: byId(D.setup_types),

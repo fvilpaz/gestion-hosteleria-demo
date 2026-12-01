@@ -1,5 +1,15 @@
 # SESSIONS — gestion-hosteleria-demo (lo último arriba)
 
+## 1-dic-2026 — paso 6: resumen, «Editar mesas» y exportar con candado (Sonnet)
+**Hecho:** `plan-summary.html` y `plan-tables.html` desde datos (`assets/tables.js`): resumen con rangos, filtro
+«Mostrar» y totales; «Editar mesas» guarda como la app (todas o ninguna, «Mesas guardadas.», casilla vacía = 0).
+Exportar e imprimir (imagen, PDF, imprimir del plano; resumen y escaleta) enseñan el candado sin hacer nada
+(`demo.js`). `events.js` tiene ahora `planState` (qué plano es y qué tiene), que usan `plan.js` y `tables.js`.
+Control: las 30 pantallas de Django y una variante, iguales; sin el candado, esos botones sí descargan e imprimen.
+31/31; las anteriores repetidas.
+**Decidido:** «Editar mesas» funciona (es crear con el canvas). Ctrl+P del navegador no se puede impedir.
+**Siguiente:** paso 7 (Opus), revisión final en tablet y móvil y publicación.
+
 ## 1-dic-2026 — 5e: el panel (Opus). Paso 5 terminado
 **Hecho:** el panel pasa a una plantilla (`index.html?day=…&zone=…`) que `assets/dashboard.js` rellena desde los datos:
 la tira de próximos días (60 días, personas sin repetir por evento), el día elegido por zonas con las tarjetas de

@@ -1,0 +1,762 @@
+<!doctype html>
+
+<html lang="es" data-site-theme="claro" data-theme="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <meta name="theme-color" content="#2f5d8a">
+  
+  <title>Editar todas las mesas · Boda de Marta y Álvaro</title>
+  <link rel="stylesheet" href="static/core/vendor/tabler-icons/tabler-icons.min.css">
+  <link rel="stylesheet" href="static/core/themes.css">
+  <link rel="stylesheet" href="static/core/app.css">
+  <link rel="stylesheet" href="static/theme.css">
+  <script src="static/core/app.js"></script>
+<link rel="stylesheet" href="assets/demo.css">
+<script src="assets/store.js"></script>
+</head>
+<body data-demo-view="tables">
+
+
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-avatar" aria-hidden="true">BE</span>
+    <span class="brand-text"><strong>Beach Club Marea</strong><span class="city">Estepona</span></span>
+  </a>
+  <details class="plan-menu user-menu">
+    <summary class="user-button" aria-label="Menú">
+      <span class="user-avatar" aria-hidden="true">D</span>
+    </summary>
+    <div class="plan-menu-list user-menu-list">
+      
+      <div class="user-menu-head">
+        <strong class="user-menu-name"><i class="ti ti-user-circle" aria-hidden="true"></i> Demo</strong>
+      </div>
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-palette" aria-hidden="true"></i> Tema</summary>
+        <div class="theme-list">
+          <button type="button" class="secondary" data-theme-choice="claro">☀️ Claro</button><button type="button" class="secondary" data-theme-choice="mint">🌿 Mint</button><button type="button" class="secondary" data-theme-choice="barbie">💗 Barbie</button><button type="button" class="secondary" data-theme-choice="lino">🌾 Lino</button><button type="button" class="secondary" data-theme-choice="bn">🔳 Blanco y negro</button><button type="button" class="secondary" data-theme-choice="oscuro">🌙 Oscuro</button><button type="button" class="secondary" data-theme-choice="dracula">🧛 Drácula</button><button type="button" class="secondary" data-theme-choice="cyberpunk">⚡ Cyberpunk</button><button type="button" class="secondary" data-theme-choice="carbon">🖤 Carbón</button><button type="button" class="secondary" data-theme-choice="neon">💠 Neón</button>
+        </div>
+      </details>
+      
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-language" aria-hidden="true"></i> Idioma</summary>
+        <form method="post" class="theme-list" data-demo-action="language/"><input type="hidden" name="csrfmiddlewaretoken" value="">
+          <input type="hidden" name="next" value="/plans/parts/8/tables/">
+          <button type="submit" class="secondary" name="language" value="es" lang="es" aria-pressed="true">Español</button><button type="submit" class="secondary" name="language" value="en" lang="en" aria-pressed="false">Inglés</button>
+        </form>
+      </details>
+      <hr class="user-menu-sep">
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-settings" aria-hidden="true"></i> Gestión</summary>
+        <a href="#" data-locked=""><i class="ti ti-history" aria-hidden="true"></i> Historial de cambios</a>
+        
+        <a href="#" data-locked=""><i class="ti ti-adjustments" aria-hidden="true"></i> Ajustes</a>
+        <a href="#" data-locked=""><i class="ti ti-users" aria-hidden="true"></i> Usuarios</a>
+        <a href="#" data-locked=""><i class="ti ti-download" aria-hidden="true"></i> Copias de seguridad</a>
+        <a href="#" data-locked=""><i class="ti ti-shield" aria-hidden="true"></i> Administración</a>
+        
+      </details>
+      
+      <hr class="user-menu-sep">
+      <form method="post" data-demo-action="logout/"><input type="hidden" name="csrfmiddlewaretoken" value=""><button type="submit" class="user-menu-logout"><i class="ti ti-logout" aria-hidden="true"></i> Cerrar sesión</button></form>
+    </div>
+  </details>
+</header>
+<p class="demo-notice no-print" role="note">Esto es una demo: lo que crees se borrará en 24 h</p>
+
+
+<main class="page wide">
+  <div class="page-head">
+    <div><h1>Editar mesas</h1><p class="page-sub">Boda de Marta y Álvaro · Cóctel · 05 Dic 2026</p></div>
+    <div class="actions no-print">
+      <a class="button secondary" href="plan.html?parte=8&amp;plan=2"><i class="ti ti-arrow-left" aria-hidden="true"></i> Volver al plano</a>
+    </div>
+  </div>
+  
+  <form method="post" class="form" data-demo-action="plans/parts/8/tables/">
+    <input type="hidden" name="csrfmiddlewaretoken" value="">
+    <input type="hidden" name="form-TOTAL_FORMS" value="20" id="id_form-TOTAL_FORMS"><input type="hidden" name="form-INITIAL_FORMS" value="20" id="id_form-INITIAL_FORMS"><input type="hidden" name="form-MIN_NUM_FORMS" value="0" id="id_form-MIN_NUM_FORMS"><input type="hidden" name="form-MAX_NUM_FORMS" value="1000" id="id_form-MAX_NUM_FORMS">
+    
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr>
+          <th scope="col">Mesa</th><th scope="col">Rango</th><th scope="col">Pax</th>
+          <th scope="col">Carne</th><th scope="col">Pescado</th><th scope="col">Veg.</th>
+          <th scope="col">Infantil</th><th scope="col">Celíacos</th><th scope="col">Alérgicos</th>
+          <th scope="col">Notas</th>
+        </tr></thead>
+        <tbody>
+          
+          <tr>
+            
+            <td><input type="text" name="form-0-name" value="Alta 1" maxlength="60" id="id_form-0-name"></td>
+            
+            <td><select name="form-0-station" id="id_form-0-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-0-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-0-guests"></td>
+            
+            <td><input type="number" name="form-0-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-0-meat"></td>
+            
+            <td><input type="number" name="form-0-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-0-fish"></td>
+            
+            <td><input type="number" name="form-0-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-0-vegetarian"></td>
+            
+            <td><input type="number" name="form-0-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-0-children"></td>
+            
+            <td><input type="number" name="form-0-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-0-coeliac"></td>
+            
+            <td><input type="number" name="form-0-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-0-allergic"></td>
+            
+            <td><input type="text" name="form-0-notes" maxlength="300" id="id_form-0-notes"></td>
+            
+            <input type="hidden" name="form-0-id" value="22" id="id_form-0-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-1-name" value="Alta 2" maxlength="60" id="id_form-1-name"></td>
+            
+            <td><select name="form-1-station" id="id_form-1-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-1-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-1-guests"></td>
+            
+            <td><input type="number" name="form-1-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-1-meat"></td>
+            
+            <td><input type="number" name="form-1-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-1-fish"></td>
+            
+            <td><input type="number" name="form-1-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-1-vegetarian"></td>
+            
+            <td><input type="number" name="form-1-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-1-children"></td>
+            
+            <td><input type="number" name="form-1-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-1-coeliac"></td>
+            
+            <td><input type="number" name="form-1-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-1-allergic"></td>
+            
+            <td><input type="text" name="form-1-notes" maxlength="300" id="id_form-1-notes"></td>
+            
+            <input type="hidden" name="form-1-id" value="23" id="id_form-1-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-2-name" value="Alta 3" maxlength="60" id="id_form-2-name"></td>
+            
+            <td><select name="form-2-station" id="id_form-2-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-2-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-2-guests"></td>
+            
+            <td><input type="number" name="form-2-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-2-meat"></td>
+            
+            <td><input type="number" name="form-2-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-2-fish"></td>
+            
+            <td><input type="number" name="form-2-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-2-vegetarian"></td>
+            
+            <td><input type="number" name="form-2-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-2-children"></td>
+            
+            <td><input type="number" name="form-2-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-2-coeliac"></td>
+            
+            <td><input type="number" name="form-2-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-2-allergic"></td>
+            
+            <td><input type="text" name="form-2-notes" maxlength="300" id="id_form-2-notes"></td>
+            
+            <input type="hidden" name="form-2-id" value="24" id="id_form-2-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-3-name" value="Alta 4" maxlength="60" id="id_form-3-name"></td>
+            
+            <td><select name="form-3-station" id="id_form-3-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-3-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-3-guests"></td>
+            
+            <td><input type="number" name="form-3-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-3-meat"></td>
+            
+            <td><input type="number" name="form-3-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-3-fish"></td>
+            
+            <td><input type="number" name="form-3-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-3-vegetarian"></td>
+            
+            <td><input type="number" name="form-3-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-3-children"></td>
+            
+            <td><input type="number" name="form-3-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-3-coeliac"></td>
+            
+            <td><input type="number" name="form-3-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-3-allergic"></td>
+            
+            <td><input type="text" name="form-3-notes" maxlength="300" id="id_form-3-notes"></td>
+            
+            <input type="hidden" name="form-3-id" value="25" id="id_form-3-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-4-name" value="Alta 5" maxlength="60" id="id_form-4-name"></td>
+            
+            <td><select name="form-4-station" id="id_form-4-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-4-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-4-guests"></td>
+            
+            <td><input type="number" name="form-4-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-4-meat"></td>
+            
+            <td><input type="number" name="form-4-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-4-fish"></td>
+            
+            <td><input type="number" name="form-4-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-4-vegetarian"></td>
+            
+            <td><input type="number" name="form-4-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-4-children"></td>
+            
+            <td><input type="number" name="form-4-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-4-coeliac"></td>
+            
+            <td><input type="number" name="form-4-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-4-allergic"></td>
+            
+            <td><input type="text" name="form-4-notes" maxlength="300" id="id_form-4-notes"></td>
+            
+            <input type="hidden" name="form-4-id" value="26" id="id_form-4-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-5-name" value="Alta 6" maxlength="60" id="id_form-5-name"></td>
+            
+            <td><select name="form-5-station" id="id_form-5-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-5-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-5-guests"></td>
+            
+            <td><input type="number" name="form-5-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-5-meat"></td>
+            
+            <td><input type="number" name="form-5-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-5-fish"></td>
+            
+            <td><input type="number" name="form-5-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-5-vegetarian"></td>
+            
+            <td><input type="number" name="form-5-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-5-children"></td>
+            
+            <td><input type="number" name="form-5-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-5-coeliac"></td>
+            
+            <td><input type="number" name="form-5-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-5-allergic"></td>
+            
+            <td><input type="text" name="form-5-notes" maxlength="300" id="id_form-5-notes"></td>
+            
+            <input type="hidden" name="form-5-id" value="27" id="id_form-5-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-6-name" value="Alta 7" maxlength="60" id="id_form-6-name"></td>
+            
+            <td><select name="form-6-station" id="id_form-6-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-6-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-6-guests"></td>
+            
+            <td><input type="number" name="form-6-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-6-meat"></td>
+            
+            <td><input type="number" name="form-6-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-6-fish"></td>
+            
+            <td><input type="number" name="form-6-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-6-vegetarian"></td>
+            
+            <td><input type="number" name="form-6-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-6-children"></td>
+            
+            <td><input type="number" name="form-6-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-6-coeliac"></td>
+            
+            <td><input type="number" name="form-6-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-6-allergic"></td>
+            
+            <td><input type="text" name="form-6-notes" maxlength="300" id="id_form-6-notes"></td>
+            
+            <input type="hidden" name="form-6-id" value="28" id="id_form-6-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-7-name" value="Alta 8" maxlength="60" id="id_form-7-name"></td>
+            
+            <td><select name="form-7-station" id="id_form-7-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-7-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-7-guests"></td>
+            
+            <td><input type="number" name="form-7-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-7-meat"></td>
+            
+            <td><input type="number" name="form-7-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-7-fish"></td>
+            
+            <td><input type="number" name="form-7-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-7-vegetarian"></td>
+            
+            <td><input type="number" name="form-7-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-7-children"></td>
+            
+            <td><input type="number" name="form-7-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-7-coeliac"></td>
+            
+            <td><input type="number" name="form-7-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-7-allergic"></td>
+            
+            <td><input type="text" name="form-7-notes" maxlength="300" id="id_form-7-notes"></td>
+            
+            <input type="hidden" name="form-7-id" value="29" id="id_form-7-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-8-name" value="Alta 9" maxlength="60" id="id_form-8-name"></td>
+            
+            <td><select name="form-8-station" id="id_form-8-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-8-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-8-guests"></td>
+            
+            <td><input type="number" name="form-8-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-8-meat"></td>
+            
+            <td><input type="number" name="form-8-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-8-fish"></td>
+            
+            <td><input type="number" name="form-8-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-8-vegetarian"></td>
+            
+            <td><input type="number" name="form-8-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-8-children"></td>
+            
+            <td><input type="number" name="form-8-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-8-coeliac"></td>
+            
+            <td><input type="number" name="form-8-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-8-allergic"></td>
+            
+            <td><input type="text" name="form-8-notes" maxlength="300" id="id_form-8-notes"></td>
+            
+            <input type="hidden" name="form-8-id" value="30" id="id_form-8-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-9-name" value="Alta 10" maxlength="60" id="id_form-9-name"></td>
+            
+            <td><select name="form-9-station" id="id_form-9-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-9-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-9-guests"></td>
+            
+            <td><input type="number" name="form-9-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-9-meat"></td>
+            
+            <td><input type="number" name="form-9-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-9-fish"></td>
+            
+            <td><input type="number" name="form-9-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-9-vegetarian"></td>
+            
+            <td><input type="number" name="form-9-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-9-children"></td>
+            
+            <td><input type="number" name="form-9-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-9-coeliac"></td>
+            
+            <td><input type="number" name="form-9-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-9-allergic"></td>
+            
+            <td><input type="text" name="form-9-notes" maxlength="300" id="id_form-9-notes"></td>
+            
+            <input type="hidden" name="form-9-id" value="31" id="id_form-9-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-10-name" value="Alta 11" maxlength="60" id="id_form-10-name"></td>
+            
+            <td><select name="form-10-station" id="id_form-10-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-10-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-10-guests"></td>
+            
+            <td><input type="number" name="form-10-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-10-meat"></td>
+            
+            <td><input type="number" name="form-10-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-10-fish"></td>
+            
+            <td><input type="number" name="form-10-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-10-vegetarian"></td>
+            
+            <td><input type="number" name="form-10-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-10-children"></td>
+            
+            <td><input type="number" name="form-10-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-10-coeliac"></td>
+            
+            <td><input type="number" name="form-10-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-10-allergic"></td>
+            
+            <td><input type="text" name="form-10-notes" maxlength="300" id="id_form-10-notes"></td>
+            
+            <input type="hidden" name="form-10-id" value="32" id="id_form-10-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-11-name" value="Alta 12" maxlength="60" id="id_form-11-name"></td>
+            
+            <td><select name="form-11-station" id="id_form-11-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-11-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-11-guests"></td>
+            
+            <td><input type="number" name="form-11-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-11-meat"></td>
+            
+            <td><input type="number" name="form-11-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-11-fish"></td>
+            
+            <td><input type="number" name="form-11-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-11-vegetarian"></td>
+            
+            <td><input type="number" name="form-11-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-11-children"></td>
+            
+            <td><input type="number" name="form-11-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-11-coeliac"></td>
+            
+            <td><input type="number" name="form-11-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-11-allergic"></td>
+            
+            <td><input type="text" name="form-11-notes" maxlength="300" id="id_form-11-notes"></td>
+            
+            <input type="hidden" name="form-11-id" value="33" id="id_form-11-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-12-name" value="Alta 13" maxlength="60" id="id_form-12-name"></td>
+            
+            <td><select name="form-12-station" id="id_form-12-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-12-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-12-guests"></td>
+            
+            <td><input type="number" name="form-12-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-12-meat"></td>
+            
+            <td><input type="number" name="form-12-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-12-fish"></td>
+            
+            <td><input type="number" name="form-12-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-12-vegetarian"></td>
+            
+            <td><input type="number" name="form-12-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-12-children"></td>
+            
+            <td><input type="number" name="form-12-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-12-coeliac"></td>
+            
+            <td><input type="number" name="form-12-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-12-allergic"></td>
+            
+            <td><input type="text" name="form-12-notes" maxlength="300" id="id_form-12-notes"></td>
+            
+            <input type="hidden" name="form-12-id" value="34" id="id_form-12-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-13-name" value="Alta 14" maxlength="60" id="id_form-13-name"></td>
+            
+            <td><select name="form-13-station" id="id_form-13-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-13-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-13-guests"></td>
+            
+            <td><input type="number" name="form-13-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-13-meat"></td>
+            
+            <td><input type="number" name="form-13-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-13-fish"></td>
+            
+            <td><input type="number" name="form-13-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-13-vegetarian"></td>
+            
+            <td><input type="number" name="form-13-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-13-children"></td>
+            
+            <td><input type="number" name="form-13-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-13-coeliac"></td>
+            
+            <td><input type="number" name="form-13-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-13-allergic"></td>
+            
+            <td><input type="text" name="form-13-notes" maxlength="300" id="id_form-13-notes"></td>
+            
+            <input type="hidden" name="form-13-id" value="35" id="id_form-13-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-14-name" value="Alta 15" maxlength="60" id="id_form-14-name"></td>
+            
+            <td><select name="form-14-station" id="id_form-14-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-14-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-14-guests"></td>
+            
+            <td><input type="number" name="form-14-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-14-meat"></td>
+            
+            <td><input type="number" name="form-14-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-14-fish"></td>
+            
+            <td><input type="number" name="form-14-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-14-vegetarian"></td>
+            
+            <td><input type="number" name="form-14-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-14-children"></td>
+            
+            <td><input type="number" name="form-14-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-14-coeliac"></td>
+            
+            <td><input type="number" name="form-14-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-14-allergic"></td>
+            
+            <td><input type="text" name="form-14-notes" maxlength="300" id="id_form-14-notes"></td>
+            
+            <input type="hidden" name="form-14-id" value="36" id="id_form-14-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-15-name" value="Alta 16" maxlength="60" id="id_form-15-name"></td>
+            
+            <td><select name="form-15-station" id="id_form-15-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-15-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-15-guests"></td>
+            
+            <td><input type="number" name="form-15-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-15-meat"></td>
+            
+            <td><input type="number" name="form-15-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-15-fish"></td>
+            
+            <td><input type="number" name="form-15-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-15-vegetarian"></td>
+            
+            <td><input type="number" name="form-15-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-15-children"></td>
+            
+            <td><input type="number" name="form-15-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-15-coeliac"></td>
+            
+            <td><input type="number" name="form-15-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-15-allergic"></td>
+            
+            <td><input type="text" name="form-15-notes" maxlength="300" id="id_form-15-notes"></td>
+            
+            <input type="hidden" name="form-15-id" value="37" id="id_form-15-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-16-name" value="Alta 17" maxlength="60" id="id_form-16-name"></td>
+            
+            <td><select name="form-16-station" id="id_form-16-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-16-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-16-guests"></td>
+            
+            <td><input type="number" name="form-16-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-16-meat"></td>
+            
+            <td><input type="number" name="form-16-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-16-fish"></td>
+            
+            <td><input type="number" name="form-16-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-16-vegetarian"></td>
+            
+            <td><input type="number" name="form-16-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-16-children"></td>
+            
+            <td><input type="number" name="form-16-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-16-coeliac"></td>
+            
+            <td><input type="number" name="form-16-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-16-allergic"></td>
+            
+            <td><input type="text" name="form-16-notes" maxlength="300" id="id_form-16-notes"></td>
+            
+            <input type="hidden" name="form-16-id" value="38" id="id_form-16-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-17-name" value="Alta 18" maxlength="60" id="id_form-17-name"></td>
+            
+            <td><select name="form-17-station" id="id_form-17-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-17-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-17-guests"></td>
+            
+            <td><input type="number" name="form-17-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-17-meat"></td>
+            
+            <td><input type="number" name="form-17-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-17-fish"></td>
+            
+            <td><input type="number" name="form-17-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-17-vegetarian"></td>
+            
+            <td><input type="number" name="form-17-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-17-children"></td>
+            
+            <td><input type="number" name="form-17-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-17-coeliac"></td>
+            
+            <td><input type="number" name="form-17-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-17-allergic"></td>
+            
+            <td><input type="text" name="form-17-notes" maxlength="300" id="id_form-17-notes"></td>
+            
+            <input type="hidden" name="form-17-id" value="39" id="id_form-17-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-18-name" value="Alta 19" maxlength="60" id="id_form-18-name"></td>
+            
+            <td><select name="form-18-station" id="id_form-18-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-18-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-18-guests"></td>
+            
+            <td><input type="number" name="form-18-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-18-meat"></td>
+            
+            <td><input type="number" name="form-18-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-18-fish"></td>
+            
+            <td><input type="number" name="form-18-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-18-vegetarian"></td>
+            
+            <td><input type="number" name="form-18-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-18-children"></td>
+            
+            <td><input type="number" name="form-18-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-18-coeliac"></td>
+            
+            <td><input type="number" name="form-18-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-18-allergic"></td>
+            
+            <td><input type="text" name="form-18-notes" maxlength="300" id="id_form-18-notes"></td>
+            
+            <input type="hidden" name="form-18-id" value="40" id="id_form-18-id">
+          </tr>
+          
+          <tr>
+            
+            <td><input type="text" name="form-19-name" value="Alta 20" maxlength="60" id="id_form-19-name"></td>
+            
+            <td><select name="form-19-station" id="id_form-19-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
+
+</select></td>
+            
+            <td><input type="number" name="form-19-guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-19-guests"></td>
+            
+            <td><input type="number" name="form-19-meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-19-meat"></td>
+            
+            <td><input type="number" name="form-19-fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-19-fish"></td>
+            
+            <td><input type="number" name="form-19-vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-19-vegetarian"></td>
+            
+            <td><input type="number" name="form-19-children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-19-children"></td>
+            
+            <td><input type="number" name="form-19-coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-19-coeliac"></td>
+            
+            <td><input type="number" name="form-19-allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="id_form-19-allergic"></td>
+            
+            <td><input type="text" name="form-19-notes" maxlength="300" id="id_form-19-notes"></td>
+            
+            <input type="hidden" name="form-19-id" value="41" id="id_form-19-id">
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    <div class="form-actions"><button type="submit">Guardar todas</button></div>
+  </form>
+  
+</main>
+<script src="static/demo-data.js"></script>
+<script src="assets/events.js"></script>
+<script src="assets/event.js"></script>
+<script src="assets/manage.js"></script>
+<script src="assets/parts.js"></script>
+<script src="assets/dashboard.js"></script>
+<script src="assets/tables.js"></script>
+
+<footer class="demo-footer no-print">
+  <span>Gestión Hostelería &copy; 2026 · <strong>Fernando Vilas Paz</strong></span>
+  <div class="demo-footer-links">
+    <a href="https://github.com/fvilpaz" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/fernando-vilas-paz-1626901a9" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://fvilpaz.github.io/cv/" target="_blank" rel="noopener">CV</a>
+  </div>
+</footer>
+<script src="assets/demo.js"></script>
+</body>
+</html>

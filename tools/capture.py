@@ -26,7 +26,7 @@ BASE = "http://demo.invalid"
 # Solo estas pantallas se generan; cualquier otro enlace interno queda marcado como cerrado (data-locked)
 ALLOWED = [r"/", r"/events/", r"/events/\d+/", r"/events/\d+/parts/", r"/plans/parts/\d+/", r"/events/new/",
            r"/events/trash/", r"/events/\d+/edit/", r"/events/\d+/purge/", r"/events/\d+/parts/new/",
-           r"/events/parts/\d+/edit/"]
+           r"/events/parts/\d+/edit/", r"/plans/parts/\d+/summary/", r"/plans/parts/\d+/tables/"]
 # Cambios en las COPIAS del JavaScript. En fvilpaz.github.io todas las apps comparten almacenamiento: prefijo ghd_.
 # Cada texto tiene que existir: si la app cambia, la generación falla en vez de publicar algo a medias.
 JS_CHANGES = {
@@ -55,7 +55,8 @@ FOOTER = """<footer class="demo-footer no-print">
 
 VIEWS = [(r"/events/new/", "new"), (r"/events/trash/", "trash"), (r"/events/\d+/edit/", "edit"),
          (r"/events/\d+/purge/", "purge"), (r"/events/\d+/parts/new/", "part-new"),
-         (r"/events/parts/\d+/edit/", "part-edit"), (r"/", "index"), (r"/events/", "events"), (r"/events/\d+/", "event"), (r"/events/\d+/parts/", "parts"),
+         (r"/events/parts/\d+/edit/", "part-edit"), (r"/plans/parts/\d+/summary/", "summary"),
+         (r"/plans/parts/\d+/tables/", "tables"), (r"/", "index"), (r"/events/", "events"), (r"/events/\d+/", "event"), (r"/events/\d+/parts/", "parts"),
          (r"/plans/parts/\d+/", "plan")]
 NOTICE = """
 <p class="demo-notice no-print" role="note">Esto es una demo: lo que crees se borrará en 24 h</p>"""
@@ -84,7 +85,9 @@ def page_name(path, query):
 TEMPLATES = {r"/events/(\d+)/": ("event.html", "id"), r"/plans/parts/(\d+)/": ("plan.html", "parte"),
              r"/events/(\d+)/edit/": ("event-edit.html", "id"), r"/events/(\d+)/purge/": ("event-purge.html", "id"),
              r"/events/(\d+)/parts/": ("event-parts.html", "id"), r"/events/(\d+)/parts/new/": ("part-new.html", "id"),
-             r"/events/parts/(\d+)/edit/": ("part-edit.html", "parte"), r"/": ("index.html", None)}
+             r"/events/parts/(\d+)/edit/": ("part-edit.html", "parte"), r"/": ("index.html", None),
+             r"/plans/parts/(\d+)/summary/": ("plan-summary.html", "parte"),
+             r"/plans/parts/(\d+)/tables/": ("plan-tables.html", "parte")}
 QUERY_KEYS = {"index.html": ["day", "zone"]}  # las del panel; las demás, «parte» y «plan»
 template_source = {}  # página de la app con la que se hace cada plantilla (la elige main())
 
@@ -177,7 +180,8 @@ class Rewriter(HTMLParser):
         if tag == "main":  # con la página ya leída y ANTES que el plano (plan.js y editor.js van después)
             self.out.append('\n<script src="static/demo-data.js"></script>\n<script src="assets/events.js"></script>'
                             '\n<script src="assets/event.js"></script>\n<script src="assets/manage.js"></script>'
-                            '\n<script src="assets/parts.js"></script>\n<script src="assets/dashboard.js"></script>')
+                            '\n<script src="assets/parts.js"></script>\n<script src="assets/dashboard.js"></script>'
+                            '\n<script src="assets/tables.js"></script>')
         if tag == "header" and self.topbar:  # el aviso de las 24 h, justo debajo de la barra de arriba
             self.out.append(NOTICE)
             self.topbar = False
@@ -362,6 +366,49 @@ def capture_variant(client, user, part_id):
         transaction.set_rollback(True)
 
 
+def capture_tables_variant(client, part_id):
+    """Para comparar el resumen y «Editar mesas» con lo que los ejemplos no traen: datos en varias mesas (rangos,
+    menús, celíacos, alérgicos, notas) y un rango sin gente. También en una transacción que se deshace."""
+    import json
+
+    from django.db import transaction
+
+    from events.models import EventPart, EventStation
+
+    with transaction.atomic():
+        part = EventPart.objects.get(pk=part_id)
+        plan = part.floor_plans.order_by("position", "pk").first()
+        stations = list(part.stations.order_by("position", "pk"))
+        empty = EventStation.objects.create(part=part, name="Rango vacío", position=9)
+        tables = list(plan.items.filter(kind="cocktail_table").order_by("pk"))
+        wanted = [  # (posición de la mesa, datos). Nombres 2 y 10: orden natural («Alta 2» antes que «Alta 10»)
+            (9, {"station": stations[1].pk, "guests": 8, "meat": 5, "fish": 3, "coeliac": 1, "allergic": 2}),
+            (1, {"station": stations[1].pk, "guests": 6, "vegetarian": 1, "children": 2, "coeliac": 2}),
+            (4, {"station": stations[0].pk, "guests": 4, "allergic": 1, "notes": "Sin lactosa"}),
+            (5, {"station": None, "guests": 2, "notes": "Junto a la ventana"}),
+            (0, {"station": empty.pk}),
+        ]
+        info = {}
+        for index, data in wanted:
+            item = tables[index]
+            for name, value in data.items():
+                setattr(item, "station_id" if name == "station" else name, value)
+            item.save()
+            info[item.uid] = {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0,
+                              "allergic": 0, "notes": "", **data}
+        (OUT / "_ref" / "mesas-variante.json").write_text(json.dumps({
+            "part": part.pk, "event": part.event_id, "plan": plan.pk, "info": info,
+            "empty_station": {"id": empty.pk, "name": empty.name, "position": empty.position},
+        }), encoding="utf-8")
+        for name, path in [
+            ("resumen-variante.html", f"/plans/parts/{part.pk}/summary/?kinds=cocktail_table&plan={plan.pk}"),
+            ("resumen-vacio.html", f"/plans/parts/{part.pk}/summary/?plan={plan.pk}"),
+            ("mesas-variante.html", f"/plans/parts/{part.pk}/tables/?plan={plan.pk}"),
+        ]:
+            (OUT / "_ref" / name).write_text(capture(client, path, name), encoding="utf-8")
+        transaction.set_rollback(True)
+
+
 def main():
     user = get_user_model().objects.create_superuser("demo", password=None, first_name="Demo")
     client = Client()
@@ -376,7 +423,9 @@ def main():
                             f"/plans/parts/{part.pk}/": "plan.html", f"/events/{part.event_id}/edit/": "event-edit.html",
                             f"/events/{part.event_id}/parts/": "event-parts.html",
                             f"/events/{part.event_id}/parts/new/": "part-new.html",
-                            f"/events/parts/{part.pk}/edit/": "part-edit.html", "/": "index.html"})
+                            f"/events/parts/{part.pk}/edit/": "part-edit.html", "/": "index.html",
+                            f"/plans/parts/{part.pk}/summary/": "plan-summary.html",
+                            f"/plans/parts/{part.pk}/tables/": "plan-tables.html"})
     link("/", "/")
     for path in template_source:
         link(path, "/")
@@ -395,6 +444,7 @@ def main():
         pages += 1
     pages += capture_trashed(client, part.event_id)
     capture_variant(client, user, part.pk)
+    capture_tables_variant(client, part.pk)
     (OUT / "static" / "theme.css").write_bytes(client.get("/theme.css").content)
     copy_static()
     exported = export_data()

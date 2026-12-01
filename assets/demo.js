@@ -3,6 +3,7 @@
   "use strict";
   var LOCKED_TEXT = "🔒 No disponible en la demo";
   var PLAN_TEXT = "🔒 El plano está cerrado. Toca el botón «Cerrado» para mover las mesas";
+  var EXPORTS = "[data-action=print], #plan-save-png, #plan-save-pdf, #plan-print";
   var lock = document.getElementById("plan-move");  // el candado del plano (solo donde hay plano)
   var bubble = null, timer = null;
 
@@ -52,10 +53,12 @@
   }, true);
 
   document.addEventListener("click", function (event) {
-    // Enlaces a pantallas que no están y «Subir» documentos (candado nada más tocar, sin abrir el desplegable)
-    var closed = event.target.closest("[data-locked], .upload-menu > summary");
+    // Enlaces a pantallas que no están, «Subir» documentos (candado nada más tocar, sin abrir el desplegable) y lo
+    // que EXPORTA o IMPRIME: se puede entrar (vista previa, resumen) y el candado sale al ejecutar
+    var closed = event.target.closest("[data-locked], .upload-menu > summary, " + EXPORTS);
     if (closed) {
       event.preventDefault();
+      event.stopImmediatePropagation();  // que no llegue al editor ni a app.js: ellos harían la exportación
       showLocked(closed, event);
       return;
     }

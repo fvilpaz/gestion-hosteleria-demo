@@ -12,7 +12,7 @@
 | 5c | Nuevo evento, editar y papelera (enviar, restaurar, borrar del todo) | Opus | ✅ |
 | 5d | Escaleta y montaje: bloques, servicios, equipo, montaje listo y avisos | Opus | ✅ |
 | 5e | Panel: próximos días, zonas y contadores con lo creado | Opus | ✅ |
-| 6 | Resumen y exportación: se entra, y al ejecutar sale el candado | Sonnet | 🔲 |
+| 6 | Resumen y exportación: se entra, y al ejecutar sale el candado | Sonnet | ✅ |
 | 7 | Revisión final (tablet y móvil), portada 1200×800 y publicación | **Opus** | 🔲 |
 
 ## Pendiente de resolver
@@ -21,9 +21,8 @@
 - **Con el dedo, el doble toque no abre «Nombre»** (con ratón sí). Pasaba igual antes del arreglo. Visto solo con táctil
   simulado; el botón «Nombre» sí está. Anotado en la app para probarlo en una tablet de verdad.
 - ✅ (1-dic) Un **bloque sin plano** se porta como en la app: «Plano 1» sin «Renombrar» hasta que se dibuja algo.
-- **Candado provisional:** hasta el paso 6, también lo enseñan
-  y resumen y «Editar mesas» (6).
-- **Exportar aún funciona:** en «Vista previa», imagen, PDF e imprimir ejecutan de verdad; el candado llega en el paso 6.
+- ✅ (1-dic) **Exportar e imprimir** (vista previa: imagen, PDF e imprimir; resumen y escaleta): se entra y al ejecutar sale
+  el candado. «Editar mesas» funciona. Imprimir con el menú del navegador (Ctrl+P) no se puede impedir.
 - ✅ (1-dic) **Fechas de los ejemplos:** todo lo de Eventos y «Próximos días» del panel sale cerca de hoy.
 - **Lo demás del panel es la foto del día en que se generó** (y tiene candado): el saludo ya se calcula, pero agenda,
   turnos, personal, vacaciones, puntos de venta y los avisos de cumpleaños o contratos llevan las fechas de ese día.

@@ -22,7 +22,7 @@ desde la app real (repositorio privado, hecho en Django) con **datos inventados*
   la ficha (`event.html?id=`) y la página del plano (`plan.html?parte=`) desde `static/demo-data.js`—, `manage.js`
   (nuevo evento, editar y papelera), `parts.js` (escaleta y montaje, bloques, y lo que contestan los formularios de
   rangos, gente, servicios y «montaje listo»), `dashboard.js` (el panel: «Próximos días» y los módulos Calendario y
-  Eventos), `demo.js`, `store.js` —todo lo que crea el visitante pasa por él: es quien lo caduca a las 24 h—, `plan.js` —el «servidor» del plano, que
+  Eventos), `tables.js` (resumen de mesas y «Editar mesas»), `demo.js`, `store.js` —todo lo que crea el visitante pasa por él: es quien lo caduca a las 24 h—, `plan.js` —el «servidor» del plano, que
   copia las reglas de la app y tiene que cargarse antes que `editor.js`— y `demo.css`) y estos documentos.
 - **Generado (no editar):** los `*.html` de la raíz y `static/`. `tools/ref/` (fuera de git): cada ficha y plano tal como
   los pinta Django, para comparar en las pruebas.

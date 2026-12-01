@@ -8,7 +8,6 @@
   var NUMBERS = { guests: "Pax", meat: "Carne", fish: "Pescado", vegetarian: "Vegetariano", children: "Infantil",
                   coeliac: "Celíacos", allergic: "Alérgicos" };  // con su nombre en los mensajes de error
   var MAX_ITEMS = 500;
-  var WIDTH = 1200, HEIGHT = 750;  // los de un plano nuevo en la app (floorplans/models.py)
   var root = document.getElementById("plan-editor"), dataEl = document.getElementById("plan-data");
   var partInUrl = root && /parts\/(\d+)\/save/.exec(root.dataset.saveUrl || "");
   if (!root || !dataEl || !partInUrl || !window.DemoEvents) { return; }
@@ -19,22 +18,14 @@
     return store.parts[id];
   }
 
-  // ── Qué plano es: los de ejemplo del bloque y los añadidos; sin ninguno, «main» (en la app se crea al guardar) ──
+  // ── Qué plano es (assets/events.js) ──
   var part = partInUrl[1];
-  var samples = window.DemoEvents.samplePlans(part);
-  var tabs = read().parts[part] || { names: {}, extra: [] };
-  var ids = (samples.length ? samples.map(function (p) { return String(p.id); }) : ["main"]).concat(tabs.extra);
-  var asked = new URLSearchParams(window.location.search).get("plan");
-  var current = ids.indexOf(asked) >= 0 ? asked : ids[0];
-  var key = part + ":" + current;
-  var exists = samples.length > 0 || tabs.extra.length > 0 || !!read().plans[part + ":main"];  // `plan` en la app
-  function sample(id) { return samples.find(function (p) { return String(p.id) === id; }); }
-  var base = sample(current) || { width: WIDTH, height: HEIGHT, items: [], info: {} };
+  var state = window.DemoEvents.planState(part, new URLSearchParams(window.location.search).get("plan"));
+  var samples = state.samples, tabs = state.tabs, ids = state.ids, current = state.current, key = state.key;
+  var exists = state.exists, base = state.base;
 
   // ── Cargar lo guardado (antes de que editor.js lea la página) ──
-  var saved = read().plans[key];
-  dataEl.textContent = JSON.stringify({ width: base.width, height: base.height, items: (saved || base).items,
-                                        info: (saved || base).info });
+  dataEl.textContent = JSON.stringify({ width: base.width, height: base.height, items: state.items, info: state.info });
   root.dataset.planId = current;
   root.dataset.saveUrl = "demo-api/plans/parts/" + part + "/save/" + (current === "main" ? "" : "?plan=" + current);
   root.dataset.tableUrl = "demo-api/plans/parts/" + part + "/tables/UID/data/";
@@ -99,8 +90,15 @@
   };
 
   // ── Pestañas (como las pinta la app): los planos del bloque, «＋ Plano», «Renombrar» y «Borrar plano» ──
-  function name(id) { var s = sample(id); return tabs.names[id] || (s && s.name) || "Plano 1"; }
-  function rawName(id) { var s = sample(id); return tabs.names[id] || (s && s.name) || ""; }
+  var rawName = state.rawName;
+  function name(id) { return rawName(id) || "Plano 1"; }
+  // «Resumen mesas» y «Editar mesas», de ESTE bloque y plano (la página es de otro)
+  document.querySelectorAll(".plan-section-head a[data-flush]").forEach(function (a) {
+    var page = a.getAttribute("href").split("?")[0];
+    if (page === "plan-summary.html" || page === "plan-tables.html") {
+      a.setAttribute("href", page + "?parte=" + part + (exists ? "&plan=" + current : ""));
+    }
+  });
   function planUrl(id, keepNext) {  // esta misma pantalla con otro plano (en la app, «?parte=…&plan=…»)
     var q = new URLSearchParams(window.location.search), keys = [];
     if (q.get("id")) { keys.push("id=" + encodeURIComponent(q.get("id"))); }

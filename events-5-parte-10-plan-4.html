@@ -1,0 +1,526 @@
+<!doctype html>
+
+<html lang="es" data-site-theme="claro" data-theme="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <meta name="theme-color" content="#2f5d8a">
+  
+  <title>Boda · Boda de Marta y Álvaro · Beach Club Marea</title>
+  <link rel="stylesheet" href="static/core/vendor/tabler-icons/tabler-icons.min.css">
+  <link rel="stylesheet" href="static/core/themes.css">
+  <link rel="stylesheet" href="static/core/app.css">
+  <link rel="stylesheet" href="static/theme.css">
+  <script src="static/core/app.js"></script>
+<link rel="stylesheet" href="assets/demo.css">
+</head>
+<body>
+
+
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-avatar" aria-hidden="true">BE</span>
+    <span class="brand-text"><strong>Beach Club Marea</strong><span class="city">Estepona</span></span>
+  </a>
+  <details class="plan-menu user-menu">
+    <summary class="user-button" aria-label="Menú">
+      <span class="user-avatar" aria-hidden="true">D</span>
+    </summary>
+    <div class="plan-menu-list user-menu-list">
+      
+      <div class="user-menu-head">
+        <strong class="user-menu-name"><i class="ti ti-user-circle" aria-hidden="true"></i> Demo</strong>
+      </div>
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-palette" aria-hidden="true"></i> Tema</summary>
+        <div class="theme-list">
+          <button type="button" class="secondary" data-theme-choice="claro">☀️ Claro</button><button type="button" class="secondary" data-theme-choice="mint">🌿 Mint</button><button type="button" class="secondary" data-theme-choice="barbie">💗 Barbie</button><button type="button" class="secondary" data-theme-choice="lino">🌾 Lino</button><button type="button" class="secondary" data-theme-choice="bn">🔳 Blanco y negro</button><button type="button" class="secondary" data-theme-choice="oscuro">🌙 Oscuro</button><button type="button" class="secondary" data-theme-choice="dracula">🧛 Drácula</button><button type="button" class="secondary" data-theme-choice="cyberpunk">⚡ Cyberpunk</button><button type="button" class="secondary" data-theme-choice="carbon">🖤 Carbón</button><button type="button" class="secondary" data-theme-choice="neon">💠 Neón</button>
+        </div>
+      </details>
+      
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-language" aria-hidden="true"></i> Idioma</summary>
+        <form method="post" class="theme-list" data-demo-action="language/"><input type="hidden" name="csrfmiddlewaretoken" value="">
+          <input type="hidden" name="next" value="/events/5/">
+          <button type="submit" class="secondary" name="language" value="es" lang="es" aria-pressed="true">Español</button><button type="submit" class="secondary" name="language" value="en" lang="en" aria-pressed="false">Inglés</button>
+        </form>
+      </details>
+      <hr class="user-menu-sep">
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-settings" aria-hidden="true"></i> Gestión</summary>
+        <a href="#" data-locked=""><i class="ti ti-history" aria-hidden="true"></i> Historial de cambios</a>
+        
+        <a href="#" data-locked=""><i class="ti ti-adjustments" aria-hidden="true"></i> Ajustes</a>
+        <a href="#" data-locked=""><i class="ti ti-users" aria-hidden="true"></i> Usuarios</a>
+        <a href="#" data-locked=""><i class="ti ti-download" aria-hidden="true"></i> Copias de seguridad</a>
+        <a href="#" data-locked=""><i class="ti ti-shield" aria-hidden="true"></i> Administración</a>
+        
+      </details>
+      
+      <hr class="user-menu-sep">
+      <form method="post" data-demo-action="logout/"><input type="hidden" name="csrfmiddlewaretoken" value=""><button type="submit" class="user-menu-logout"><i class="ti ti-logout" aria-hidden="true"></i> Cerrar sesión</button></form>
+    </div>
+  </details>
+</header>
+
+
+<main class="page wide event-page">
+  
+  <div class="section-header">
+    <span class="section-header-title">Boda de Marta y Álvaro</span>
+    <div class="actions no-print">
+      <a class="button secondary" href="#" data-locked=""><i class="ti ti-pencil" aria-hidden="true"></i> Editar</a>
+      <a class="button secondary" href="events-5-parts.html"><i class="ti ti-list-details" aria-hidden="true"></i> Escaleta y montaje</a>
+      <form method="post" class="inline-form" data-demo-action="events/5/trash/"><input type="hidden" name="csrfmiddlewaretoken" value=""><button type="submit" class="secondary danger-text"><i class="ti ti-trash" aria-hidden="true"></i> Eliminar</button></form>
+      <a class="button secondary" href="events.html"><i class="ti ti-arrow-left" aria-hidden="true"></i> Volver</a>
+    </div>
+  </div>
+
+  <div class="event-grid">
+    <section class="panel-card">
+      <div class="section-label">Datos del evento</div>
+      <dl class="data-rows">
+        <div><dt>Fecha</dt><dd>05 Dic 2026</dd></div>
+        <div><dt>Tipo</dt><dd>Boda</dd></div>
+        <div><dt>Concepto</dt><dd>Cóctel, Comida, Barra libre</dd></div>
+        <div><dt>Personas</dt><dd>120</dd></div>
+        <div><dt>Espacios</dt><dd>Terraza Mareira, Salón Atlántico, Barra Levante</dd></div>
+        
+      </dl>
+    </section>
+    <section class="panel-card">
+      <div class="section-label section-label-row">Documentos
+        
+        <details class="upload-menu no-print">
+          <summary class="button secondary"><i class="ti ti-upload" aria-hidden="true"></i> Subir</summary>
+          <form method="post" enctype="multipart/form-data" class="form" data-demo-action="events/5/documents/new/">
+            <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10&amp;plan=4">
+            
+
+<div class="field">
+  <label for="id_doc-file">Archivo *</label>
+  <input type="file" name="doc-file" required id="id_doc-file">
+  
+  
+</div>
+
+<div class="field">
+  <label for="id_doc-name">Nombre</label>
+  <input type="text" name="doc-name" maxlength="150" id="id_doc-name">
+  
+  
+</div>
+
+
+            <div class="form-actions"><button type="submit">Subir documento</button></div>
+          </form>
+        </details>
+        
+      </div>
+      
+      <p class="muted">No hay documentos adjuntos.</p>
+      
+    </section>
+  </div>
+
+  
+  <nav class="zone-chips no-print" aria-label="Escaleta del evento">
+    <a class="chip-link" href="events-5-parte-8.html">Cóctel · 5 Dic 13:00</a><a class="chip-link" href="events-5-parte-9.html">Comida · 5 Dic 14:30</a><a class="chip-link selected" href="events-5-parte-10.html" aria-current="page">Barra libre · 5 Dic 18:00</a>
+  </nav>
+  
+
+  
+  <div class="section-header section-gap">
+    <span class="section-header-title">Rangos</span>
+    
+    <button type="button" class="secondary no-print" data-toggle="new-station-form"><i class="ti ti-plus" aria-hidden="true"></i> Añadir rango</button>
+    
+  </div>
+  
+  
+  <form method="post" id="new-station-form" class="inline-create no-print" hidden data-demo-action="events/parts/10/stations/new/">
+    <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10">
+    <input type="hidden" name="station10-position" value="2">
+    <div class="inline-create-field">
+      <label for="new-station">Nombre del rango</label>
+      <input id="new-station" name="station10-name" maxlength="60" required placeholder="Ej: Rango A, Salón principal…">
+    </div>
+    <button type="submit"><i class="ti ti-device-floppy" aria-hidden="true"></i> Guardar</button>
+    <button type="button" class="secondary" data-toggle="new-station-form">Cancelar</button>
+  </form>
+  
+  <div class="station-grid">
+    
+    <div class="panel-card station-card">
+      <div class="station-head"><strong>Rango 1</strong>
+        <form method="post" class="inline-form no-print" data-demo-action="events/stations/7/delete/"><input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10"><button type="submit" class="ghost-icon note-del" aria-label="Quitar rango · Rango 1"><i class="ti ti-x" aria-hidden="true"></i></button></form>
+      </div>
+      <ul class="member-list">
+        
+        <li id="member-28"><i class="ti ti-user" aria-hidden="true"></i> Carmen Souto <span class="muted">Camarero</span>
+          <span class="member-actions no-print">
+            <button type="button" class="ghost-icon" data-toggle="edit-member-28" aria-label="Editar · Carmen Souto"><i class="ti ti-pencil" aria-hidden="true"></i></button>
+            <form method="post" class="inline-form" data-demo-action="events/staff/28/delete/"><input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10"><button type="submit" class="ghost-icon note-del" aria-label="Quitar · Carmen Souto"><i class="ti ti-x" aria-hidden="true"></i></button></form>
+          </span>
+          
+          
+          <form method="post" id="edit-member-28" class="member-form member-edit no-print" hidden data-demo-action="events/staff/28/edit/">
+            <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10">
+            
+            <input name="edit28-role" maxlength="60" value="Camarero" placeholder="Función (opcional)" aria-label="Función">
+            <button type="button" class="secondary" data-toggle="edit-member-28" aria-label="Cancelar"><i class="ti ti-x" aria-hidden="true"></i></button>
+            <button type="submit" aria-label="Guardar"><i class="ti ti-check" aria-hidden="true"></i></button>
+          </form>
+          
+        </li>
+        
+        <li id="member-30"><i class="ti ti-user" aria-hidden="true"></i> Noa Varela <span class="muted">Camarero</span>
+          <span class="member-actions no-print">
+            <button type="button" class="ghost-icon" data-toggle="edit-member-30" aria-label="Editar · Noa Varela"><i class="ti ti-pencil" aria-hidden="true"></i></button>
+            <form method="post" class="inline-form" data-demo-action="events/staff/30/delete/"><input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10"><button type="submit" class="ghost-icon note-del" aria-label="Quitar · Noa Varela"><i class="ti ti-x" aria-hidden="true"></i></button></form>
+          </span>
+          
+          
+          <form method="post" id="edit-member-30" class="member-form member-edit no-print" hidden data-demo-action="events/staff/30/edit/">
+            <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10">
+            
+            <input name="edit30-role" maxlength="60" value="Camarero" placeholder="Función (opcional)" aria-label="Función">
+            <button type="button" class="secondary" data-toggle="edit-member-30" aria-label="Cancelar"><i class="ti ti-x" aria-hidden="true"></i></button>
+            <button type="submit" aria-label="Guardar"><i class="ti ti-check" aria-hidden="true"></i></button>
+          </form>
+          
+        </li>
+        
+        <li id="member-32"><i class="ti ti-user" aria-hidden="true"></i> Laura Nieto <span class="muted">Barra</span>
+          <span class="member-actions no-print">
+            <button type="button" class="ghost-icon" data-toggle="edit-member-32" aria-label="Editar · Laura Nieto"><i class="ti ti-pencil" aria-hidden="true"></i></button>
+            <form method="post" class="inline-form" data-demo-action="events/staff/32/delete/"><input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10"><button type="submit" class="ghost-icon note-del" aria-label="Quitar · Laura Nieto"><i class="ti ti-x" aria-hidden="true"></i></button></form>
+          </span>
+          
+          
+          <form method="post" id="edit-member-32" class="member-form member-edit no-print" hidden data-demo-action="events/staff/32/edit/">
+            <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10">
+            
+            <input name="edit32-role" maxlength="60" value="Barra" placeholder="Función (opcional)" aria-label="Función">
+            <button type="button" class="secondary" data-toggle="edit-member-32" aria-label="Cancelar"><i class="ti ti-x" aria-hidden="true"></i></button>
+            <button type="submit" aria-label="Guardar"><i class="ti ti-check" aria-hidden="true"></i></button>
+          </form>
+          
+        </li>
+        
+      </ul>
+      
+      <form method="post" class="member-form no-print" data-demo-action="events/parts/10/staff/new/">
+        <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10">
+        <input type="hidden" name="staff10-station" value="7">
+        <input name="staff10-external_name" maxlength="100" placeholder="Nombre" aria-label="Nombre" required>
+        <input name="staff10-role" maxlength="60" placeholder="Función (opcional)" aria-label="Función">
+        <button type="submit" aria-label="Añadir a Rango 1"><i class="ti ti-plus" aria-hidden="true"></i></button>
+      </form>
+      
+    </div>
+    
+    <div class="panel-card station-card">
+      <div class="station-head"><strong>Rango 2</strong>
+        <form method="post" class="inline-form no-print" data-demo-action="events/stations/8/delete/"><input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10"><button type="submit" class="ghost-icon note-del" aria-label="Quitar rango · Rango 2"><i class="ti ti-x" aria-hidden="true"></i></button></form>
+      </div>
+      <ul class="member-list">
+        
+        <li id="member-29"><i class="ti ti-user" aria-hidden="true"></i> Iván Pena <span class="muted">Camarero</span>
+          <span class="member-actions no-print">
+            <button type="button" class="ghost-icon" data-toggle="edit-member-29" aria-label="Editar · Iván Pena"><i class="ti ti-pencil" aria-hidden="true"></i></button>
+            <form method="post" class="inline-form" data-demo-action="events/staff/29/delete/"><input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10"><button type="submit" class="ghost-icon note-del" aria-label="Quitar · Iván Pena"><i class="ti ti-x" aria-hidden="true"></i></button></form>
+          </span>
+          
+          
+          <form method="post" id="edit-member-29" class="member-form member-edit no-print" hidden data-demo-action="events/staff/29/edit/">
+            <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10">
+            
+            <input name="edit29-role" maxlength="60" value="Camarero" placeholder="Función (opcional)" aria-label="Función">
+            <button type="button" class="secondary" data-toggle="edit-member-29" aria-label="Cancelar"><i class="ti ti-x" aria-hidden="true"></i></button>
+            <button type="submit" aria-label="Guardar"><i class="ti ti-check" aria-hidden="true"></i></button>
+          </form>
+          
+        </li>
+        
+        <li id="member-31"><i class="ti ti-user" aria-hidden="true"></i> Adrián Mosquera <span class="muted">Camarero</span>
+          <span class="member-actions no-print">
+            <button type="button" class="ghost-icon" data-toggle="edit-member-31" aria-label="Editar · Adrián Mosquera"><i class="ti ti-pencil" aria-hidden="true"></i></button>
+            <form method="post" class="inline-form" data-demo-action="events/staff/31/delete/"><input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10"><button type="submit" class="ghost-icon note-del" aria-label="Quitar · Adrián Mosquera"><i class="ti ti-x" aria-hidden="true"></i></button></form>
+          </span>
+          
+          
+          <form method="post" id="edit-member-31" class="member-form member-edit no-print" hidden data-demo-action="events/staff/31/edit/">
+            <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10">
+            
+            <input name="edit31-role" maxlength="60" value="Camarero" placeholder="Función (opcional)" aria-label="Función">
+            <button type="button" class="secondary" data-toggle="edit-member-31" aria-label="Cancelar"><i class="ti ti-x" aria-hidden="true"></i></button>
+            <button type="submit" aria-label="Guardar"><i class="ti ti-check" aria-hidden="true"></i></button>
+          </form>
+          
+        </li>
+        
+        <li id="member-33"><i class="ti ti-user" aria-hidden="true"></i> Bruno Taboada <span class="muted">Barra</span>
+          <span class="member-actions no-print">
+            <button type="button" class="ghost-icon" data-toggle="edit-member-33" aria-label="Editar · Bruno Taboada"><i class="ti ti-pencil" aria-hidden="true"></i></button>
+            <form method="post" class="inline-form" data-demo-action="events/staff/33/delete/"><input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10"><button type="submit" class="ghost-icon note-del" aria-label="Quitar · Bruno Taboada"><i class="ti ti-x" aria-hidden="true"></i></button></form>
+          </span>
+          
+          
+          <form method="post" id="edit-member-33" class="member-form member-edit no-print" hidden data-demo-action="events/staff/33/edit/">
+            <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10">
+            
+            <input name="edit33-role" maxlength="60" value="Barra" placeholder="Función (opcional)" aria-label="Función">
+            <button type="button" class="secondary" data-toggle="edit-member-33" aria-label="Cancelar"><i class="ti ti-x" aria-hidden="true"></i></button>
+            <button type="submit" aria-label="Guardar"><i class="ti ti-check" aria-hidden="true"></i></button>
+          </form>
+          
+        </li>
+        
+      </ul>
+      
+      <form method="post" class="member-form no-print" data-demo-action="events/parts/10/staff/new/">
+        <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10">
+        <input type="hidden" name="staff10-station" value="8">
+        <input name="staff10-external_name" maxlength="100" placeholder="Nombre" aria-label="Nombre" required>
+        <input name="staff10-role" maxlength="60" placeholder="Función (opcional)" aria-label="Función">
+        <button type="submit" aria-label="Añadir a Rango 2"><i class="ti ti-plus" aria-hidden="true"></i></button>
+      </form>
+      
+    </div>
+    
+  </div>
+
+  
+  <div class="section-gap">
+  
+  <div class="section-header plan-section-head">
+    <span class="section-header-title">Plano del evento</span>
+    <div class="actions no-print">
+      <span id="plan-status" class="plan-status" role="status" aria-live="polite"></span>
+      <button type="button" class="secondary" id="plan-preview"><i class="ti ti-eye" aria-hidden="true"></i> Vista previa</button>
+      <a class="button secondary" data-flush href="#" data-locked=""><i class="ti ti-list-details" aria-hidden="true"></i> Resumen mesas</a>
+      <a class="button secondary" data-flush href="#" data-locked=""><i class="ti ti-table" aria-hidden="true"></i> Editar mesas</a>
+    </div>
+  </div>
+  <div id="plan-editor" data-save-url="demo-api/plans/parts/10/save/?plan=4" data-plan-id="4" data-can-edit="1" data-table-url="demo-api/plans/parts/10/tables/UID/data/" data-file-name="plano-boda-de-marta-y-alvaro-barra-libre">
+    <input type="hidden" name="csrfmiddlewaretoken" value="">
+    
+    <nav class="plan-tabs no-print" aria-label="Planos de este bloque">
+      <a class="chip-link selected" data-flush href="events-5-parte-10-plan-4.html" aria-current="page">Plano 1</a>
+      
+      <form method="post" class="inline-form" data-flush data-demo-action="plans/parts/10/plans/new/"><input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10"><button type="submit" class="secondary" title="Otro plano para este bloque">＋ Plano</button></form>
+      <button type="button" class="secondary" data-open="plan-rename-dialog">Renombrar</button>
+      
+      
+    </nav>
+    
+    <div class="plan-toolbar no-print" role="toolbar" aria-label="Herramientas del plano">
+      
+      <details class="plan-menu">
+        <summary class="button secondary">Mesas</summary>
+        <div class="plan-menu-list">
+          <button type="button" class="secondary" data-add="round_table">Mesa redonda</button><button type="button" class="secondary" data-add="rect_table">Mesa rectangular</button><button type="button" class="secondary" data-add="cocktail_table">Mesa cóctel</button>
+        </div>
+      </details>
+      
+      <details class="plan-menu">
+        <summary class="button secondary">Elementos</summary>
+        <div class="plan-menu-list">
+          <button type="button" class="secondary" data-add="stage">Escenario</button><button type="button" class="secondary" data-add="bar">Barra</button><button type="button" class="secondary" data-add="dj">DJ</button><button type="button" class="secondary" data-add="tv">TV</button><button type="button" class="secondary" data-add="speaker">Altavoz</button>
+        </div>
+      </details>
+      
+      <details class="plan-menu">
+        <summary class="button secondary">Espacio</summary>
+        <div class="plan-menu-list">
+          <button type="button" class="secondary" data-add="zone">Área</button><button type="button" class="secondary" data-add="plant">Planta</button><button type="button" class="secondary" data-add="column">Columna</button>
+        </div>
+      </details>
+      
+      <details class="plan-menu">
+        <summary class="button secondary">Accesos</summary>
+        <div class="plan-menu-list">
+          <button type="button" class="secondary" data-add="entrance">Entrada</button><button type="button" class="secondary" data-add="exit">Salida</button><button type="button" class="secondary" data-add="staff_entrance">Entrada camareros</button><button type="button" class="secondary" data-add="staff_exit">Salida camareros</button><button type="button" class="secondary" data-add="text">Texto</button>
+        </div>
+      </details>
+      
+      <button type="button" class="secondary" data-open="plan-table-dialog" title="Añadir una tabla de celdas (filas × columnas)"><i class="ti ti-table" aria-hidden="true"></i> Celdas</button>
+      <button type="button" class="secondary" data-open="plan-batch" title="Añadir varias mesas de golpe (fila, columna, cuadrícula, círculo)"><i class="ti ti-stack-2" aria-hidden="true"></i> En lote</button>
+      <span class="plan-sep" aria-hidden="true"></span>
+      
+      <button type="button" class="secondary" id="plan-move" aria-pressed="false"
+              data-label0="Cerrado" data-label1="Mover" data-label2="Editar"
+              title="Candado: cerrado (no se mueve nada), mover (sin asas) o editar (con asas para estirar y girar)"><i class="ti ti-lock" aria-hidden="true"></i> Cerrado</button>
+      <button type="button" class="secondary" id="plan-snap" aria-pressed="false" title="Al mover, los objetos caen justo en las líneas de la cuadrícula"><i class="ti ti-magnet" aria-hidden="true"></i> Encajar en cuadrícula</button>
+      <button type="button" class="secondary" id="plan-multi" aria-pressed="false" title="Toca varios objetos para seleccionarlos a la vez"><i class="ti ti-checkbox" aria-hidden="true"></i> Selec. varios</button>
+      <button type="button" class="secondary" id="plan-all" title="Seleccionar todos los objetos del plano"><i class="ti ti-select-all" aria-hidden="true"></i> Sel. todo</button>
+      <button type="button" class="secondary" id="plan-undo" disabled aria-label="Deshacer" title="Deshacer"><i class="ti ti-arrow-back-up" aria-hidden="true"></i></button>
+      <button type="button" class="secondary" id="plan-redo" disabled aria-label="Rehacer" title="Rehacer"><i class="ti ti-arrow-forward-up" aria-hidden="true"></i></button>
+      <span class="plan-sep" aria-hidden="true"></span>
+      
+      <button type="button" class="secondary" id="plan-rename" disabled><i class="ti ti-pencil" aria-hidden="true"></i> Nombre</button>
+      <button type="button" class="secondary" id="plan-copy" disabled><i class="ti ti-copy" aria-hidden="true"></i> Copiar</button>
+      <button type="button" class="secondary" id="plan-paste"><i class="ti ti-clipboard" aria-hidden="true"></i> Pegar</button>
+      <button type="button" class="secondary" id="plan-delete" disabled aria-label="Borrar" title="Borrar"><i class="ti ti-trash" aria-hidden="true"></i></button>
+      <button type="button" class="secondary" data-open="plan-reset-dialog" title="Borrar todo el plano">Borrar todo</button>
+      <span class="plan-sep" aria-hidden="true"></span>
+    
+      <button type="button" class="secondary" id="plan-zoom-out" aria-label="Alejar" title="Alejar">−</button>
+      <button type="button" class="secondary" id="plan-fit" title="Ver el plano entero. Con dos dedos: mover y acercar.">Ajustar</button>
+      <button type="button" class="secondary" id="plan-zoom-in" aria-label="Acercar" title="Acercar">+</button>
+    </div>
+    
+    <div class="plan-colorbar no-print" id="plan-colorbar" hidden>
+      <span class="plan-group-label">Color</span>
+      <div class="plan-swatches" role="group" aria-label="Color">
+        <button type="button" class="plan-swatch" data-color="#1e40af" data-swatch="#1e40af" aria-label="#1e40af" disabled></button><button type="button" class="plan-swatch" data-color="#1a6fc4" data-swatch="#1a6fc4" aria-label="#1a6fc4" disabled></button><button type="button" class="plan-swatch" data-color="#3b82f6" data-swatch="#3b82f6" aria-label="#3b82f6" disabled></button><button type="button" class="plan-swatch" data-color="#60a5fa" data-swatch="#60a5fa" aria-label="#60a5fa" disabled></button><button type="button" class="plan-swatch" data-color="#06b6d4" data-swatch="#06b6d4" aria-label="#06b6d4" disabled></button><button type="button" class="plan-swatch" data-color="#22d3ee" data-swatch="#22d3ee" aria-label="#22d3ee" disabled></button><button type="button" class="plan-swatch" data-color="#14532d" data-swatch="#14532d" aria-label="#14532d" disabled></button><button type="button" class="plan-swatch" data-color="#16a34a" data-swatch="#16a34a" aria-label="#16a34a" disabled></button><button type="button" class="plan-swatch" data-color="#10b981" data-swatch="#10b981" aria-label="#10b981" disabled></button><button type="button" class="plan-swatch" data-color="#34d399" data-swatch="#34d399" aria-label="#34d399" disabled></button><button type="button" class="plan-swatch" data-color="#84cc16" data-swatch="#84cc16" aria-label="#84cc16" disabled></button><button type="button" class="plan-swatch" data-color="#bef264" data-swatch="#bef264" aria-label="#bef264" disabled></button><button type="button" class="plan-swatch" data-color="#92400e" data-swatch="#92400e" aria-label="#92400e" disabled></button><button type="button" class="plan-swatch" data-color="#d97706" data-swatch="#d97706" aria-label="#d97706" disabled></button><button type="button" class="plan-swatch" data-color="#f59e0b" data-swatch="#f59e0b" aria-label="#f59e0b" disabled></button><button type="button" class="plan-swatch" data-color="#fbbf24" data-swatch="#fbbf24" aria-label="#fbbf24" disabled></button><button type="button" class="plan-swatch" data-color="#f97316" data-swatch="#f97316" aria-label="#f97316" disabled></button><button type="button" class="plan-swatch" data-color="#fb923c" data-swatch="#fb923c" aria-label="#fb923c" disabled></button><button type="button" class="plan-swatch" data-color="#991b1b" data-swatch="#991b1b" aria-label="#991b1b" disabled></button><button type="button" class="plan-swatch" data-color="#ef4444" data-swatch="#ef4444" aria-label="#ef4444" disabled></button><button type="button" class="plan-swatch" data-color="#f87171" data-swatch="#f87171" aria-label="#f87171" disabled></button><button type="button" class="plan-swatch" data-color="#e11d48" data-swatch="#e11d48" aria-label="#e11d48" disabled></button><button type="button" class="plan-swatch" data-color="#ec4899" data-swatch="#ec4899" aria-label="#ec4899" disabled></button><button type="button" class="plan-swatch" data-color="#f9a8d4" data-swatch="#f9a8d4" aria-label="#f9a8d4" disabled></button><button type="button" class="plan-swatch" data-color="#4c1d95" data-swatch="#4c1d95" aria-label="#4c1d95" disabled></button><button type="button" class="plan-swatch" data-color="#7c3aed" data-swatch="#7c3aed" aria-label="#7c3aed" disabled></button><button type="button" class="plan-swatch" data-color="#8b5cf6" data-swatch="#8b5cf6" aria-label="#8b5cf6" disabled></button><button type="button" class="plan-swatch" data-color="#a855f7" data-swatch="#a855f7" aria-label="#a855f7" disabled></button><button type="button" class="plan-swatch" data-color="#c084fc" data-swatch="#c084fc" aria-label="#c084fc" disabled></button><button type="button" class="plan-swatch" data-color="#6d28d9" data-swatch="#6d28d9" aria-label="#6d28d9" disabled></button><button type="button" class="plan-swatch" data-color="#111827" data-swatch="#111827" aria-label="#111827" disabled></button><button type="button" class="plan-swatch" data-color="#374151" data-swatch="#374151" aria-label="#374151" disabled></button><button type="button" class="plan-swatch" data-color="#64748b" data-swatch="#64748b" aria-label="#64748b" disabled></button><button type="button" class="plan-swatch" data-color="#94a3b8" data-swatch="#94a3b8" aria-label="#94a3b8" disabled></button><button type="button" class="plan-swatch" data-color="#cbd5e1" data-swatch="#cbd5e1" aria-label="#cbd5e1" disabled></button><button type="button" class="plan-swatch" data-color="#ffffff" data-swatch="#ffffff" aria-label="#ffffff" disabled></button><button type="button" class="plan-swatch" data-color="#f0fdf4" data-swatch="#f0fdf4" aria-label="#f0fdf4" disabled></button><button type="button" class="plan-swatch" data-color="#fef9c3" data-swatch="#fef9c3" aria-label="#fef9c3" disabled></button><button type="button" class="plan-swatch" data-color="#fce7f3" data-swatch="#fce7f3" aria-label="#fce7f3" disabled></button>
+      </div>
+      <button type="button" class="secondary" id="plan-table-data" disabled><i class="ti ti-info-circle" aria-hidden="true"></i> Info mesa</button>
+      <span class="muted plan-colorbar-hint">Doble toque = renombrar · Supr = eliminar</span>
+    </div>
+    
+    <div id="plan-wrap" class="plan-wrap">
+      
+      
+      <div id="plan-table-bar" class="plan-table-bar no-print" hidden role="toolbar" aria-label="Tabla">
+        <strong>Tabla</strong>
+        <button type="button" class="secondary" id="plan-cell-combine" title="Combinar las celdas marcadas en una sola (toca cada celda para marcarla)">Combinar</button>
+        <button type="button" class="secondary" id="plan-cell-split" title="Separar las celdas combinadas marcadas">Separar</button>
+        <button type="button" class="secondary" id="plan-cell-row" title="Añadir una fila al final">+ Fila</button>
+        <button type="button" class="secondary" id="plan-cell-col" title="Añadir una columna a la derecha">+ Columna</button>
+        <small class="muted">Toca celdas para marcarlas</small>
+      </div>
+      
+      <canvas id="plan-canvas"></canvas>
+    </div>
+  </div>
+
+  
+  <dialog id="plan-name-dialog" class="dialog">
+    <form method="dialog" class="form">
+      <div class="field"><label for="plan-name-input">Nombre</label>
+        <input id="plan-name-input" maxlength="60" autocomplete="off"></div>
+      <div class="form-actions"><button value="ok">Guardar</button><button value="cancel" class="secondary">Cancelar</button></div>
+    </form>
+  </dialog>
+  <dialog id="plan-data-dialog" class="dialog">
+    <form method="dialog" class="form" id="plan-data-form">
+      <h2>Datos de la mesa <span class="muted" id="plan-data-title"></span></h2>
+      
+      <div class="info-panel">
+        <div class="info-field"><label for="table-station">Rango</label><select name="station" id="table-station">
+  <option value="" selected>— Sin rango —</option>
+
+  <option value="7">Rango 1</option>
+
+  <option value="8">Rango 2</option>
+
+</select></div>
+        <div class="info-field"><label for="table-guests">Pax totales</label><input type="number" name="guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="table-guests"></div>
+        <div class="info-section-label">Menú</div>
+        <div class="info-grid-2">
+          <div class="info-field"><label for="table-meat">🥩 Carne</label><input type="number" name="meat" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="table-meat"></div>
+          <div class="info-field"><label for="table-fish">🐟 Pescado</label><input type="number" name="fish" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="table-fish"></div>
+          <div class="info-field"><label for="table-vegetarian">🥦 Vegetariano</label><input type="number" name="vegetarian" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="table-vegetarian"></div>
+          <div class="info-field"><label for="table-children">👶 Infantil</label><input type="number" name="children" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="table-children"></div>
+        </div>
+        <div class="info-section-label">Restricciones</div>
+        <div class="info-grid-2">
+          <div class="info-field"><label for="table-coeliac">🌾 Celíacos</label><input type="number" name="coeliac" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="table-coeliac"></div>
+          <div class="info-field"><label for="table-allergic">🥜 Alérgicos</label><input type="number" name="allergic" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="table-allergic"></div>
+        </div>
+        <div class="info-field"><label for="table-notes">Notas</label><textarea name="notes" cols="40" rows="3" placeholder="Observaciones, peticiones especiales…" maxlength="300" id="table-notes">
+</textarea></div>
+      </div>
+      <div class="form-actions"><button value="ok">Guardar</button><button value="cancel" class="secondary">Cancelar</button></div>
+    </form>
+  </dialog>
+  
+  <dialog id="plan-rename-dialog" class="dialog">
+    <form method="post" class="form" data-flush data-demo-action="plans/4/rename/">
+      <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10">
+      <div class="field"><label for="plan-rename-name">Nombre del plano</label>
+        <input id="plan-rename-name" name="name" maxlength="40" value="Plano 1" required></div>
+      <div class="form-actions"><button type="submit">Guardar</button><button type="submit" formmethod="dialog" class="secondary">Cancelar</button></div>
+    </form>
+  </dialog>
+  <dialog id="plan-delete-dialog" class="dialog">
+    <form method="post" class="form" data-demo-action="plans/4/delete/">
+      <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/5/?parte=10">
+      <p>¿Borrar este plano con todo lo que tiene? <strong></strong></p>
+      <div class="form-actions"><button type="submit" class="danger">Borrar plano</button><button type="submit" formmethod="dialog" class="secondary">Cancelar</button></div>
+    </form>
+  </dialog>
+  
+  <dialog id="plan-reset-dialog" class="dialog">
+    <form method="dialog" class="form">
+      <p>¿Borrar todo lo que hay en este plano? Se puede deshacer con ↶ mientras no salgas de la página.</p>
+      <div class="form-actions"><button value="ok" class="danger">Borrar todo</button><button value="cancel" class="secondary">Cancelar</button></div>
+    </form>
+  </dialog>
+  <dialog id="plan-table-dialog" class="dialog">
+    <form method="dialog" class="form">
+      <h2>Nueva tabla de celdas</h2>
+      <div class="field"><label for="table-rows">Filas</label><input id="table-rows" type="number" min="1" max="12" value="3"></div>
+      <div class="field"><label for="table-cols">Columnas</label><input id="table-cols" type="number" min="1" max="10" value="3"></div>
+      <div class="form-actions"><button value="ok">Colocar (toca el plano)</button><button value="cancel" class="secondary">Cancelar</button></div>
+    </form>
+  </dialog>
+  <dialog id="plan-batch" class="dialog">
+    <form method="dialog" class="form">
+      <h2>Añadir en lote</h2>
+      <div class="field"><label for="batch-kind">Tipo</label>
+        <select id="batch-kind"><option value="round_table">Mesa redonda</option><option value="rect_table">Mesa rectangular</option><option value="cocktail_table">Mesa cóctel</option><option value="stage">Escenario</option><option value="bar">Barra</option><option value="plant">Planta</option><option value="column">Columna</option><option value="speaker">Altavoz</option></select></div>
+      <div class="field"><label for="batch-count">Cantidad</label><input id="batch-count" type="number" min="1" max="50" value="10"></div>
+      <div class="field"><label for="batch-layout">Disposición</label>
+        <select id="batch-layout">
+          <option value="row">Fila horizontal →</option>
+          <option value="column">Columna vertical ↓</option>
+          <option value="grid">Cuadrícula</option>
+          <option value="circle">Círculo ○</option>
+        </select></div>
+      <div class="field" id="batch-cols-field" hidden><label for="batch-cols">Columnas</label><input id="batch-cols" type="number" min="1" max="20" value="5"></div>
+      <div class="form-actions"><button value="ok">Colocar (toca el plano)</button><button value="cancel" class="secondary">Cancelar</button></div>
+    </form>
+  </dialog>
+  
+  <dialog id="plan-preview-dialog" class="dialog plan-preview">
+    <img id="plan-preview-img" alt="Vista previa del plano">
+    <div class="form-actions">
+      <button type="button" class="secondary" id="plan-save-png"><i class="ti ti-photo-down" aria-hidden="true"></i> Guardar imagen</button>
+      <button type="button" class="secondary" id="plan-save-pdf"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> Guardar PDF</button>
+      <button type="button" id="plan-print"><i class="ti ti-printer" aria-hidden="true"></i> Imprimir</button>
+      <button type="button" class="secondary" id="plan-preview-close">Cerrar</button>
+    </div>
+  </dialog>
+</div>
+  
+  
+</main>
+
+<img id="plan-print-img" class="plan-print-img" alt="">
+<script id="plan-data" type="application/json">{"width": 1200, "height": 750, "items": [{"uid": "demo-0", "kind": "bar", "name": "Barra", "x": 1060.0, "y": 120.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#f59e0b", "shape": []}, {"uid": "demo-1", "kind": "entrance", "name": "Entrada", "x": 90.0, "y": 680.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#10b981", "shape": []}, {"uid": "demo-2", "kind": "staff_entrance", "name": "Entrada camareros", "x": 1110.0, "y": 680.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#10b981", "shape": []}, {"uid": "demo-3", "kind": "dj", "name": "", "x": 600.0, "y": 80.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#f97316", "shape": []}, {"uid": "demo-4", "kind": "cocktail_table", "name": "Alta 1", "x": 200.0, "y": 220.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-5", "kind": "cocktail_table", "name": "Alta 2", "x": 350.0, "y": 220.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-6", "kind": "cocktail_table", "name": "Alta 3", "x": 500.0, "y": 220.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-7", "kind": "cocktail_table", "name": "Alta 4", "x": 650.0, "y": 220.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-8", "kind": "cocktail_table", "name": "Alta 5", "x": 800.0, "y": 220.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-9", "kind": "cocktail_table", "name": "Alta 6", "x": 950.0, "y": 220.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-10", "kind": "cocktail_table", "name": "Alta 7", "x": 200.0, "y": 350.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-11", "kind": "cocktail_table", "name": "Alta 8", "x": 350.0, "y": 350.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-12", "kind": "cocktail_table", "name": "Alta 9", "x": 500.0, "y": 350.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-13", "kind": "cocktail_table", "name": "Alta 10", "x": 650.0, "y": 350.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-14", "kind": "cocktail_table", "name": "Alta 11", "x": 800.0, "y": 350.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-15", "kind": "cocktail_table", "name": "Alta 12", "x": 950.0, "y": 350.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-16", "kind": "cocktail_table", "name": "Alta 13", "x": 200.0, "y": 480.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-17", "kind": "cocktail_table", "name": "Alta 14", "x": 350.0, "y": 480.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-18", "kind": "cocktail_table", "name": "Alta 15", "x": 500.0, "y": 480.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}], "info": {"demo-4": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-5": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-6": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-7": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-8": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-9": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-10": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-11": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-12": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-13": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-14": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-15": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-16": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-17": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-18": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}}}</script>
+<script id="plan-texts" type="application/json">{"base": {"round_table": "Mesa", "rect_table": "Mesa", "cocktail_table": "C\u00f3ctel", "stage": "Escenario", "bar": "Barra", "zone": "\u00c1rea", "dj": "DJ", "tv": "T.V", "text": "Texto", "entrance": "Entrada", "exit": "Salida", "staff_entrance": "Entrada camareros", "staff_exit": "Salida camareros"}, "saving": "Guardando\u2026", "saved": "\u2713 Guardado", "unsaved": "\u25cf Sin guardar", "error": "\u2717 No se ha guardado", "place": "Toca el plano donde quieras colocarlo", "leave": "Hay cambios sin guardar.", "cell_pick_table": "Primero toca una tabla para seleccionarla", "copied": "Copiado (%(n)s)", "copy_first": "Primero copia algo", "paste_where": "Toca el plano donde quieras pegar", "cell_pick_two": "Toca 2 o m\u00e1s celdas de la tabla (se marcan en rojo) y vuelve a pulsar", "cell_pick_one": "Toca una celda de la tabla (se marca en rojo) y vuelve a pulsar"}</script>
+<script src="static/floorplans/vendor/fabric.min.js"></script>
+<script src="static/floorplans/vendor/jspdf.umd.min.js"></script>
+<script src="static/floorplans/editor.js"></script>
+
+
+<footer class="demo-footer no-print">
+  <span>Gestión Hostelería &copy; 2026 · <strong>Fernando Vilas Paz</strong></span>
+  <div class="demo-footer-links">
+    <a href="https://github.com/fvilpaz" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/fernando-vilas-paz-1626901a9" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://fvilpaz.github.io/cv/" target="_blank" rel="noopener">CV</a>
+  </div>
+</footer>
+<script src="assets/demo.js"></script>
+</body>
+</html>

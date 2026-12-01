@@ -1,0 +1,20 @@
+# PLAN — gestion-hosteleria-demo
+
+| Paso | Qué se ve al terminar | Modelo (esfuerzo alto) | Estado |
+|---|---|---|---|
+| 1 | Panel y pantallas de Eventos y plano, generados desde la app | Sonnet | ✅ |
+| 2 | El candado en lo que no está disponible | Sonnet | 🔲 |
+| 3 | El plano funcionando: dibujar, datos de mesa y guardar | Sonnet | 🔲 |
+| 4 | Las 24 horas y el aviso | Sonnet | 🔲 |
+| 5 | Crear y editar eventos y sus partes, con su plano | **Opus** | 🔲 |
+| 6 | Resumen y exportación: se entra, y al ejecutar sale el candado | Sonnet | 🔲 |
+| 7 | Revisión final (tablet y móvil), portada 1200×800 y publicación | **Opus** | 🔲 |
+
+## Pendiente de resolver
+- **Fechas de los ejemplos:** quedan fijas al día en que se genera. Tienen que salir cercanas a hoy (resolver en el
+  paso 4 o 5).
+- **Antes de publicar (paso 7):** los comentarios del CSS y JavaScript copiados de la app mencionan apps de referencia y
+  decisiones internas; decidir si se quitan al generar.
+- El tiempo del panel no sale (en la app lo pide el servidor).
+
+## 💡 Aparcado

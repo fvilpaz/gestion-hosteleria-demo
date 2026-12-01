@@ -1,0 +1,685 @@
+/* Tablet primero: objetivos táctiles de 48 px o más. Los colores vienen de themes.css (temas con nombre)
+   y el color principal de cada casa, de theme.css (ajustes). */
+:root { --radius: 12px; }
+
+* { box-sizing: border-box; }
+html { font-size: 87.5%; }  /* 1rem = 14 px: las medidas en rem quedan cerca de los 13-14 px de auryapp (Nando, 28-oct) */
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, sans-serif;  /* como auryapp (antes 18px; Nando, 27-oct) */ }
+h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
+h2 { font-size: 1.15rem; margin: .25rem 0; }
+
+button, input { font: inherit; min-height: 48px; border-radius: var(--radius); }
+input { width: 100%; padding: 0 1rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+input:focus, button:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+button { padding: 0 1.5rem; border: 0; background: var(--primary); color: var(--on-primary); cursor: pointer; }
+button.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+/* Entrada */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
+.card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); padding: 2rem; display: grid; gap: .75rem; text-align: center; }
+.card form { display: grid; gap: .5rem; text-align: left; }
+.card button { margin-top: 1rem; }
+.logo { max-width: 160px; max-height: 96px; margin: 0 auto; object-fit: contain; }
+.error { color: var(--error); margin: 0; }
+
+/* Panel. La barra de arriba, como la de auryapp: marca (vuelve al inicio) y menú del usuario plegado */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem 1.5rem;
+          min-height: 4.5rem;  /* más alta: se veía fina (Nando, 27-oct) */
+          background: var(--primary); color: var(--on-primary);
+          position: sticky; top: 0; z-index: 50; }  /* fija arriba al bajar (Nando, 27-oct) */
+.brand { display: flex; align-items: center; gap: .6rem; color: inherit; text-decoration: none; min-width: 0; }
+.brand-avatar, .user-avatar { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 12px;
+                              background: var(--surface); border: 2px solid var(--primary); color: var(--primary-text); font-weight: 700; font-size: .9rem; flex: none; }  /* como los iconos del panel (.module-icon): borde y letra en el color del tema sobre la superficie, sin transparencia; el cuadrado con las mismas esquinas proporcionales (14 de 72) */
+.brand-avatar { border-radius: 9px; }
+.user-avatar { border-radius: 50%; }
+.brand-text { display: grid; line-height: 1.2; min-width: 0; }
+.brand-text strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar .city { color: inherit; opacity: .8; }
+.user-button { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 48px; cursor: pointer;
+               border: 0 !important; background: transparent !important; color: inherit !important; padding: 0 .25rem; }
+.user-button::-webkit-details-marker { display: none; }
+.user-button::after { content: "▾"; font-size: .8rem; }
+.user-menu .user-menu-list { left: auto; right: 0; min-width: 300px; color: var(--text); }
+.user-menu-list a { display: flex; align-items: center; min-height: 44px; padding: 0 .5rem; border-radius: 8px; color: var(--text);
+                    text-decoration: none; }
+.user-menu-list form button { width: 100%; text-align: left; }
+.user-menu-list .ti { font-size: 1.2rem; margin-right: .5rem; }
+.user-menu-head { display: flex; align-items: center; justify-content: space-between; }
+.user-menu-name { display: flex; align-items: center; padding: .25rem .5rem; font-size: 1.05rem; }
+.user-menu .theme-list { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; padding: .25rem .25rem .5rem; }
+.user-menu .theme-list button { min-height: 40px; padding: 0 .6rem; font-size: .9rem; white-space: nowrap; }
+.user-menu-sep { width: 100%; border: 0; border-top: 1px solid var(--border); margin: .25rem 0; }
+.user-menu .user-menu-group summary { border: 0; width: 100%; display: flex; align-items: center; min-height: 44px; padding: 0 .5rem; border-radius: 8px;
+                           cursor: pointer; list-style: none; }
+.user-menu-group summary::-webkit-details-marker { display: none; }
+.user-menu-group summary::after { content: "▾"; margin-left: auto; font-size: .8rem; }
+.user-menu-group[open] summary::after { content: "▴"; }
+.user-menu-group a { padding-left: 1.5rem; }
+.user-menu-list .user-menu-logout { display: flex; align-items: center; min-height: 44px; border: 0; background: transparent;
+                                    color: var(--error); padding: 0 .5rem; }
+/* Tablet y móvil: el menú ocupa toda la pantalla, como una pestaña nueva, con su ✕ para volver (Nando, 27-oct) */
+/* Menú de usuario: desplegable como el de auryapp también en la tablet (no a pantalla completa) */
+.logo-small { height: 48px; max-width: 120px; object-fit: contain; }
+.city { color: var(--muted); font-size: .9rem; }
+.dashboard { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+.steps { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem;
+         grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+.step p { color: var(--muted); margin: .25rem 0 1rem; }
+.num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+       background: var(--primary); color: var(--on-primary); font-weight: 700; }
+.soon { font-size: .85rem; color: var(--muted); border: 1px dashed var(--border); border-radius: 999px; padding: .2rem .75rem; }
+
+/* Navegación, mensajes y botones-enlace */
+a { color: var(--primary-text); }
+a.button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1rem;
+           border-radius: var(--radius); text-decoration: none; }
+a.button { background: var(--primary); color: var(--on-primary); }
+a.button.secondary, button.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.danger, a.button.danger { background: var(--error); color: var(--on-error); border: 0; }
+.messages { list-style: none; margin: 0; padding: .75rem 1.5rem 0; }
+.message { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary);
+           border-radius: var(--radius); padding: .75rem 1rem; }
+.message.error { border-left-color: var(--error); }
+
+/* Páginas de gestión */
+.page { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+.page.narrow { max-width: 720px; }
+.page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+/* Cabecera de cada pantalla como la de auryapp (bc-section-header): título pequeño en mayúsculas y gris, acciones a la
+   derecha y una raya debajo. Vale para todas las pantallas que usan .page-head */
+.page > .page-head:first-child, .page > .page-head:first-of-type { padding-bottom: .5rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.page > .page-head h1 { font-size: 16px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text); margin: 0; }  /* título de la página: el más grande (Nando, 28-oct) */
+.page > .page-head h1 .muted { text-transform: none; letter-spacing: 0; }
+.page-sub { margin: .25rem 0 0; font-size: .85rem; color: var(--muted); }  /* línea de datos bajo el título, como auryapp */
+/* Lista vacía con su icono grande y apagado, como la papelera vacía de auryapp */
+.empty-state { text-align: center; padding: 48px; color: var(--muted); }
+.empty-state .ti { display: block; font-size: 48px; margin-bottom: 12px; opacity: .3; }
+.actions, .row-actions, .form-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.rows { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .5rem; }
+.row { display: flex; align-items: center; gap: 1rem; background: var(--surface); border: 1px solid var(--border);
+       border-radius: var(--radius); padding: .75rem 1rem; flex-wrap: wrap; }
+.row.inactive { opacity: .6; }
+.row-main { flex: 1; display: grid; min-width: 200px; }
+.muted, .help { color: var(--muted); }
+.swatch { width: 16px; height: 48px; border-radius: 8px; background: var(--border); flex: none; }
+.empty, .notice { color: var(--muted); }
+.form { display: grid; gap: 1rem; margin-top: 1rem; }
+.field { display: grid; gap: .25rem; }
+.field select { font: inherit; min-height: 48px; border-radius: var(--radius); border: 1px solid var(--border);
+                background: var(--surface); color: var(--text); padding: 0 .75rem; }
+.field input[type=color] { width: 96px; padding: .25rem; }
+.field.has-error input, .field.has-error select { border-color: var(--error); }
+.danger-zone { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.danger-zone h2 { width: 100%; }
+
+/* Inicio del panel (como auryapp): saludo, el tiempo, módulos y avisos */
+.section-title { font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 1.5rem 0 .5rem; }
+.hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin: .5rem 0 1rem; }
+.greeting { display: grid; }
+.greeting strong { font-size: 1.6rem; }
+/* Baldosas: cuatro por fila (dos solo en móvil, como auryapp) */
+.modules { display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.module { position: relative; display: grid; justify-items: center; align-content: center; gap: .35rem; min-height: 190px;
+          padding: 1.25rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+          color: var(--text); text-decoration: none; text-align: center; }
+.module:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+@media (hover: hover) { .module:hover { border-color: var(--primary); } }  /* en táctil el «hover» se queda pegado */
+.module-icon { display: inline-grid; place-items: center; width: 72px; height: 72px; border: 2px solid var(--primary); color: var(--primary-text);
+               border-radius: 14px; font-size: 2rem; }
+.module-value { font-size: 2rem; font-weight: 700; color: var(--primary-text); line-height: 1.1; }
+.module-label { font-size: 1.05rem; }
+.module-sub { min-height: 1.4em; font-size: .9rem; color: var(--primary-text); max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+              white-space: nowrap; }
+.module-sub-anim { display: inline-block; animation: module-in .5s ease-out; }
+@keyframes module-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.module-dot { position: absolute; top: 14px; right: 14px; width: 12px; height: 12px; border-radius: 50%; background: #e8a020; }
+.modules-arrows { display: none; }
+/* Como auryapp (main.css, bc-modules-grid, cambiado el 27-oct): 4 columnas también en tablet en vertical; 2 solo
+   en móvil (600 px o menos); 1 en un móvil pequeño. Nunca se desliza */
+@media (max-width: 600px) { .modules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 380px) { .modules { grid-template-columns: 1fr; } }
+@media (hover: none) { .modules-arrows { display: none; } }
+@media (prefers-reduced-motion: reduce) { .module-sub-anim { animation: none; } }
+.notices { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.notice-card { color: var(--text); text-decoration: none; }
+.notice-card h3 { margin: 0 0 .25rem; font-size: 1rem; }
+.notice-card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; }
+
+/* El tiempo en el panel (como en auryapp): ahora y las próximas horas, a la vista */
+.weather-card { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; background: var(--surface);
+                border: 1px solid var(--border); border-radius: 16px; padding: .75rem 1rem; }
+.weather-now { display: grid; gap: .1rem; padding-right: 1rem; border-right: 1px solid var(--border); }
+.weather-icon { font-size: 2rem; }
+.weather-temp { font-size: 1.8rem; font-weight: 700; }
+.weather-hours { list-style: none; margin: 0; padding: 0; display: flex; gap: .9rem; }
+.weather-hours li { display: grid; justify-items: center; gap: .05rem; font-size: .9rem; }
+.weather-hours small { color: var(--muted); font-size: .75rem; text-align: center; }
+.weather-hours small:last-child { color: var(--primary-text); }  /* probabilidad de lluvia, como en auryapp */
+.weather-city { font-weight: 600; font-size: .9rem; }
+.weather-toggle { margin-top: .4rem; }
+.weather-hours[hidden] { display: none; }  /* «display: flex» de arriba pesaría más que el atributo hidden */
+.weather-card:has(.weather-hours[hidden]) .weather-now { border-right: 0; padding-right: 0; }  /* cerrada: sin raya */
+/* Móvil: las horas bajan debajo; la raya pasa de vertical (sobraba a la derecha) a horizontal, encima de las horas */
+@media (max-width: 640px) {
+  .weather-now { border-right: 0; padding-right: 0; }
+  .weather-hours { width: 100%; justify-content: space-between; border-top: 1px solid var(--border); padding-top: .6rem; }
+}
+.weather-toggle { -webkit-tap-highlight-color: transparent; }
+.weather-toggle[aria-expanded=false] { background: transparent; color: var(--text); border: 1px solid var(--border); }
+/* Icono animado según el tiempo (las animaciones de auryapp): el sol gira, la nube se mueve, la lluvia tiembla… */
+.weather-icon { display: inline-block; }
+@keyframes w-spin { to { transform: rotate(360deg); } }
+@keyframes w-drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+@keyframes w-shake { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(4px) rotate(3deg); } }
+@keyframes w-pulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes w-flash { 0%, 85%, 100% { transform: scale(1); opacity: 1; } 90%, 97% { transform: scale(1.15); opacity: .7; } }
+.w-sun { animation: w-spin 10s linear infinite; }
+.w-cloud { animation: w-drift 4s ease-in-out infinite; }
+.w-rain { animation: w-shake 1s ease-in-out infinite; }
+.w-drizzle { animation: w-shake 1.8s ease-in-out infinite; }
+.w-snow { animation: w-spin 5s linear infinite; }
+.w-fog { animation: w-pulse 2.5s ease-in-out infinite; }
+.w-storm { animation: w-flash 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .weather-icon { animation: none; } }
+
+/* Calendario (mes de lunes a domingo; cada evento con el color de su tipo) */
+.cal { display: grid; gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.cal-head, .cal-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.cal-head span { background: var(--surface); text-align: center; font-size: .9rem; font-weight: 500; padding: .35rem 0; }
+.cal-day { cursor: pointer; background: var(--surface); min-height: 104px; padding: .25rem; display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.cal-day.out { opacity: .45; }
+.cal-day.today { background: color-mix(in srgb, var(--primary) 10%, var(--surface)); }  /* como auryapp: hoy, con un tinte */
+.cal-menu { position: relative; align-self: flex-end; }  /* el número arriba a la derecha, como auryapp */
+.cal-num { list-style: none; display: inline-grid; place-items: center; min-width: 40px; min-height: 40px; border-radius: 50%;
+           font-weight: 400; cursor: pointer; }
+.cal-num::-webkit-details-marker { display: none; }
+.cal-menu-list { top: 100%; min-width: 190px; }  /* resto: desplegable común (más abajo) */
+.cal-menu-list a { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .5rem; border-radius: 8px; text-decoration: none; color: var(--text); }
+.cal-menu-list a .ti { color: var(--primary-text); font-size: 1.15rem; }  /* como en auryapp: el icono en el color del tema */
+.cal-day { -webkit-tap-highlight-color: transparent; }
+.cal-event, .cal-absence { display: block; font-size: .78rem; line-height: 1.25; padding: .15rem .35rem; border-radius: 6px;
+                           border-left: 4px solid var(--primary); background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+                           color: var(--text); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal-event { border-left: 0; background: var(--primary); color: #fff; }  /* como auryapp: barra rellena del color del tipo */
+.cal-event small { color: inherit; opacity: .85; }
+.cal-absence { background: transparent; font-style: italic; }
+.cal-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .75rem; margin-bottom: .75rem; }
+.cal-nav-group { display: flex; gap: .35rem; }
+.cal-nav-group.seg { justify-content: flex-end; gap: 0; }
+.cal-nav-group.seg .button:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.cal-nav-group.seg .button:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+.cal-nav-title { font-size: 1.15rem; font-weight: 500; text-align: center; }
+.cal-list-day .cal-event, .cal-list-day .cal-absence { white-space: normal; font-size: .9rem; margin-top: .25rem; }
+@media (max-width: 700px) { .cal-day { min-height: 72px; } .cal-event small { display: none; } }
+
+/* Usuarios: el desplegable de permisos dentro de la fila */
+.select-inline { font: inherit; min-height: 48px; border-radius: var(--radius); border: 1px solid var(--border);
+                 background: var(--surface); color: var(--text); padding: 0 .5rem; max-width: 16rem; }
+
+/* Historial de cambios */
+.history-filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; margin: .5rem 0 1rem; }
+.history-filters input { width: auto; }
+.history-create { border-left: 4px solid #1d9e75; }
+.history-update { border-left: 4px solid #1a6fc4; }
+.history-delete { border-left: 4px solid #c0392b; }
+.history-changes { margin: .25rem 0; padding-left: 1.25rem; font-size: .9rem; word-break: break-word; }
+
+/* Ausencias */
+.card-like { margin: 1rem 0; }
+.card-like > form { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; }
+.row.pending { border-left: 4px solid #e8a020; }
+
+/* Página del evento: el CSS de auryapp (detalle_evento: datos y documentos, rangos) con las variables de los temas */
+/* Dos tarjetas lado a lado (bc-grid-2 de auryapp): página del evento, ficha de la persona */
+.event-grid, .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 700px) { .event-grid, .card-grid-2 { grid-template-columns: 1fr; } }
+.data-rows { margin: 0; display: grid; }
+.data-rows > div { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; }
+.data-rows dt { color: var(--muted); }
+.data-rows dd { margin: 0; text-align: right; }
+.section-label-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.upload-menu > summary { min-height: 40px; padding: 0 .9rem; font-size: .95rem; text-transform: none; letter-spacing: 0; }
+.upload-menu[open] > .form { margin-top: .5rem; text-transform: none; letter-spacing: 0; color: var(--text); font-size: 1rem; }
+.doc-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .3rem 0; }
+.danger-text, button.secondary.danger-text, .button.secondary.danger-text { color: var(--error); }
+/* Botones dentro de una tabla: pequeños, como los bc-btn-sm de auryapp */
+.data-table button:not(.icon-button), .data-table .button { min-height: 34px; padding: 0 .75rem; font-size: .85rem; }
+.station-grid { display: flex; flex-wrap: wrap; gap: 14px; }  /* como auryapp (bc-rangos-grid): a la izquierda, una tras otra */
+.station-card { display: grid; gap: .5rem; align-content: start; min-width: 200px; max-width: 300px; }
+.station-head { display: flex; align-items: center; justify-content: space-between; }
+.member-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.member-list .muted { font-size: .85rem; margin-left: .35rem; }
+.member-list li { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.member-actions { margin-left: auto; display: inline-flex; }
+.member-edit:not([hidden]) { flex-basis: 100%; }
+.member-form[hidden] { display: none; }  /* si no, display: grid le gana al atributo hidden */
+.member-form button[data-toggle] { grid-row: 1; }  /* en edición: ✕ cancelar arriba y ✓ guardar al lado de Función */
+/* Fila de alta a todo el ancho bajo una cabecera (Añadir rango de auryapp): campo que crece y botones al lado */
+.inline-create:not([hidden]) { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem; margin: .75rem 0 1rem; }
+.inline-create-field { flex: 1; min-width: 180px; display: grid; gap: .25rem; }
+.member-form { display: grid; grid-template-columns: 1fr auto; gap: .35rem; }
+.member-form input { min-height: 34px; }  /* como auryapp (bc-camarero-input) */
+.member-form input[name$="-external_name"] { grid-column: 1; grid-row: 1; }  /* Nombre arriba y Función debajo, el + al lado de Función (auryapp) */
+.member-form input[name$="-role"] { grid-column: 1; grid-row: 2; }
+.member-form button { grid-column: 2; grid-row: 2; min-width: 64px; min-height: 34px; }  /* el + al lado de «Función», como auryapp */
+
+/* Agenda: el CSS de auryapp (bc-section-title, bc-agenda-*, bc-pchip, bc-nota-*) con las variables de los temas */
+.section-label { font-size: 14px; font-weight: 600; letter-spacing: .06em; color: var(--muted); text-transform: uppercase;
+                 margin: 0 0 .75rem; padding-bottom: .4rem; border-bottom: 1px solid var(--border); }
+.section-gap { margin-top: 1.5rem; }
+.panel-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem; }
+.agenda-wrap { max-width: 760px; }
+.agenda-form { display: flex; flex-direction: column; gap: .75rem; }
+.agenda-textarea { width: 100%; resize: vertical; min-height: 80px; padding: .65rem; line-height: 1.5;
+                   border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+.agenda-textarea:focus { outline: none; border-color: var(--primary); }
+.agenda-bottom-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.agenda-form-actions { display: flex; gap: .5rem; align-items: center; flex-shrink: 0; }
+.priority-chips { display: flex; gap: .4rem; flex-wrap: wrap; border: 0; padding: 0; margin: 0; }
+.pchip { position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 0 .9rem; border-radius: 20px;
+         font-size: .9rem; font-weight: 500; cursor: pointer; user-select: none;
+         border: 1.5px solid var(--border); color: var(--muted); transition: all .15s; }
+.pchip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pchip:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+.pchip-urgent:has(input:checked) { border-color: #ef4444; color: #ef4444; background: rgba(239, 68, 68, .08); }
+.pchip-moderate:has(input:checked) { border-color: #f59e0b; color: #b45309; background: rgba(245, 158, 11, .08); }
+.pchip-normal:has(input:checked) { border-color: #22c55e; color: #16a34a; background: rgba(34, 197, 94, .08); }
+.note-list { display: flex; flex-direction: column; gap: .5rem; }
+.note-card { display: flex; align-items: flex-start; gap: .75rem; padding: .9rem 1rem; }
+.note-body { flex: 1; min-width: 0; }
+.note-date { font-size: .8rem; color: var(--muted); margin-top: .25rem; }
+.note-urgent { border-left: 4px solid #ef4444; }
+.note-moderate { border-left: 4px solid #f59e0b; }
+.note-normal { border-left: 4px solid #22c55e; }
+.note-actions { display: flex; gap: .25rem; flex-shrink: 0; }
+.ghost-icon { background: none; border: 0; min-height: 40px; min-width: 40px; padding: 0; color: var(--muted); font-size: 1.1rem; }
+.note-del { opacity: .5; }
+.note-del:hover, .note-del:focus-visible { opacity: 1; color: var(--error); }
+.note-resolved { opacity: .55; padding: .6rem 1rem; }
+.note-crossed { text-decoration: line-through; }
+.note-crossed .ti { color: #22c55e; }
+.agenda-count { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; margin-left: .35rem;
+                border-radius: 9px; background: var(--primary); color: var(--on-primary); font-size: .65rem; font-weight: 600; }
+.agenda-empty { display: flex; align-items: center; gap: .5rem; color: var(--muted); padding: 1rem 0; }
+/* Micrófono como el de auryapp: redondo, solo el icono; a 48 px (mínimo para el dedo en tablet; auryapp usa 40) */
+.mic-button { flex: none; width: 48px; height: 48px; min-height: 48px; padding: 0; border-radius: 50%;
+              display: inline-grid; place-items: center; font-size: 1.3rem;
+              border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.mic-button[aria-pressed=true] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.mic-button:disabled { opacity: .45; }
+.note-text { white-space: normal; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Avisos del panel */
+.alerts { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 2rem; }
+.alert-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary);
+              border-radius: var(--radius); padding: 1rem 1.5rem; }
+.alert-card ul { margin: .5rem 0 0; padding-left: 1.25rem; }
+
+/* Cuadrante de turnos */
+.page.wide { max-width: none; }
+.schedule-scroll { position: relative; overflow-x: auto; margin-top: 1rem; border-radius: 16px; border: 1px solid var(--border); }  /* esquinas redondeadas como auryapp */
+.schedule-table { width: 100%; border-collapse: collapse; min-width: 900px; background: var(--surface); font-size: 13px; }  /* 13 px; la cabecera igual y en negrita */
+.schedule-table th, .schedule-table td { border: 1px solid var(--border); padding: .25rem; vertical-align: middle; text-align: center; }  /* todo centrado (Nando, 28-oct) */
+.schedule-table thead th { position: sticky; top: 0; background: var(--primary); color: var(--on-primary); font-size: 13px; font-weight: 600;
+                           padding: .6rem .5rem; border-color: var(--primary); }
+/* Cabecera de sección como la de auryapp (bc-section-header / bc-section-nav): título pequeño y acciones a la derecha;
+   debajo, la semana entre dos flechas */
+.section-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap;
+                  padding-bottom: .5rem; margin-bottom: .75rem; border-bottom: 1px solid var(--border); }
+.section-header-title { font-size: 14px; font-weight: 600; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+.manage-menu > summary { padding: 0 1rem; }  /* el relleno de a.button no llega a un <summary> */
+.manage-menu .plan-menu-list { left: auto; right: 0; min-width: 260px; }
+.manage-menu .plan-menu-list .button, .manage-menu .plan-menu-list button { display: flex; align-items: center; gap: .5rem;
+                                                                            justify-content: flex-start; text-align: left; width: 100%;
+                                                                            padding: 0 1rem; }
+.schedule-table thead th.today { background: color-mix(in srgb, var(--primary) 75%, #000); }  /* hoy, un tono más oscuro */
+.copy-week-form { display: grid; gap: .35rem; }
+.section-nav { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem; margin-bottom: .5rem; }
+.section-nav-title { text-align: center; font-weight: 500; }
+.schedule-table th[scope=row] { min-width: 120px; font-weight: 600; }  /* antes 170 px: más sitio a los días */
+.schedule-table th[scope=row] small { display: block; font-weight: 400; }
+/* La columna de nombres se queda fija al deslizar en horizontal: en el móvil en vertical se arrastra hasta el
+   viernes y el turno sigue al lado del nombre (Nando, 26-oct). Fondo propio para tapar lo que pasa por debajo. */
+.schedule-table th[scope=row], .schedule-table thead th:first-child {
+  position: sticky; left: 0; z-index: 1; background: var(--surface); box-shadow: 2px 0 0 var(--border); }
+.schedule-table thead th:first-child { z-index: 2; background: var(--primary); }
+@media (max-width: 600px) { .schedule-table th[scope=row] { min-width: 110px; max-width: 110px; font-size: .85rem; } }
+.schedule-table .today { background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
+.schedule-table tr.inactive { opacity: .6; }
+/* Cada día a tamaño completo (Nando, 2-nov): si no cabe en la pantalla, se desliza con el dedo y los nombres se quedan fijos */
+.schedule-table td:not(.hours), .schedule-table thead th:not(:first-child):not(:last-child) { min-width: 130px; }
+/* Dos tramos: van en el flujo y hacen crecer la fila. Uno solo (o vacío): cubre toda la celda. Sin el truco
+   td{height:1px} + height:100%, que solo entendía Chrome (en Firefox el 2.º tramo pisaba la fila de abajo) */
+.cell-link { display: flex; flex-direction: column; gap: .25rem; min-height: 40px; text-decoration: none; color: inherit; border-radius: 8px; }
+.schedule-table td { position: relative; height: 48px; }  /* en una tabla, la altura de la celda es su mínimo */
+.cell-link:not(:has(> .chip + .chip)) { position: absolute; inset: .25rem; min-height: 0; }
+.cell-link:hover, .cell-link:focus-visible { outline: 2px solid var(--primary); }
+.cell-empty { color: var(--muted); font-size: 1.4rem; margin: auto; }
+/* Turno del cuadrante: bloque a todo el ancho de la celda, teñido con el color de la persona o del estado (Nando, 28-oct) */
+.chip { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; align-self: stretch; flex: 1; border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px;
+        font-size: .8rem; font-weight: 500; line-height: 1.35; }
+.swatch-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: .4rem; background: var(--border); }
+.hours { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hours.over { color: var(--error); font-weight: 700; }
+.hours small { display: block; font-weight: 400; }
+.dialog { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--text);
+          width: min(560px, 96vw); max-height: 92vh; padding: 1rem; }
+.dialog::backdrop { background: rgb(0 0 0 / .45); }
+.dialog-head { display: flex; justify-content: flex-end; }
+.shift-form { display: grid; gap: .5rem; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+.field input[type=time] { width: 100%; }
+
+/* Etiquetas (pendientes, liquidado) y meses de horas extra */
+/* Etiqueta pequeña como la de auryapp (bc-badge: 11 px). El texto, del color de la etiqueta mezclado con el del tema: oscuro en los claros y claro en los oscuros */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: .8rem; font-weight: 500;
+         background: color-mix(in srgb, var(--error) 15%, var(--surface)); color: var(--text); }
+.badge.done { background: color-mix(in srgb, var(--primary) 15%, var(--surface)); }
+/* Estados de vencimientos y de vacaciones/días sueltos (los mismos colores que auryapp: rojo, ámbar, azul, verde) */
+.badge.contract-expired, .badge.state-rejected { background: color-mix(in srgb, #c0392b 22%, var(--surface)); color: color-mix(in srgb, #c0392b 30%, var(--text)); }
+.badge.contract-soon, .badge.state-pending, .badge.moment-closing { background: color-mix(in srgb, #e8a020 20%, var(--surface)); color: color-mix(in srgb, #b07a12 30%, var(--text)); }
+.badge.contract-quarter, .badge.moment-opening { background: color-mix(in srgb, #1a6fc4 20%, var(--surface)); color: color-mix(in srgb, #1a6fc4 30%, var(--text)); }
+.badge.contract-ok, .badge.state-approved { background: color-mix(in srgb, #1d9e75 20%, var(--surface)); color: color-mix(in srgb, #1d9e75 30%, var(--text)); }
+.month { margin-top: 1.5rem; }
+
+/* Puntos de venta: tarjetas y lista de tareas (casillas grandes para tablet) */
+/* Tarjetas de punto de venta (las bc-pdv-card de auryapp): enlace entero, círculos de quien trabaja y barra de tareas */
+.pos-grid { display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr));  /* igual que las baldosas: 4 (2 en tablet vertical) */ margin-bottom: 2rem; }
+a.pos-card { display: flex; flex-direction: column; justify-content: space-between; gap: .5rem; min-height: 140px;
+             padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+             color: var(--text); text-decoration: none; }
+a.pos-card:hover, a.pos-card:focus-visible { border-color: var(--primary); outline: none; }
+.pos-name { font-weight: 600; font-size: 1.05rem; }
+.avatar-stack { display: flex; align-items: center; }
+.avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; flex: none;
+          margin-left: -8px; border: 2px solid var(--surface); background: var(--primary); color: #fff;
+          font-size: .75rem; font-weight: 700; }
+.avatar:first-child { margin-left: 0; }
+.avatar-empty { background: var(--border); color: var(--muted); font-size: 1rem; }
+.avatar-extra { background: var(--bg); color: var(--muted); }
+.avatar-empty-label { margin-left: .5rem; color: var(--muted); font-size: .9rem; }
+.progress { display: grid; gap: .3rem; }
+.progress-label { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); }
+.progress-bar { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; }
+.progress-fill { display: block; height: 100%; width: 0; border-radius: 99px; background: #c0392b; }
+.progress-fill.mid { background: #e8a020; }
+.progress-fill.high { background: #1d9e75; }
+@media (max-width: 900px) { .pos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }  /* tablet vertical */
+.chip-place { display: block; font-size: .7rem; opacity: .85; }
+.alert-card.pending { border-left-color: var(--error); margin: 0 0 1rem; }
+/* Tareas del punto de venta, pequeñas como las de auryapp (bc-checklist / bc-check-item / bc-check-box) */
+.checklist { margin-top: 1rem; }
+.checklist:first-child { margin-top: 0; }
+.checklist h3 { margin: 0 0 .5rem; font-size: .85rem; font-weight: 500; }
+.task { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin: 6px 0; }
+.task-button { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 6px 10px; font-size: .85rem;
+               background: var(--bg); color: var(--text); border: 1px solid var(--border);
+               border-radius: 6px; text-align: left; }
+.task-box { display: inline-grid; place-items: center; width: 16px; height: 16px; flex: none; font-size: .7rem;
+            border: 1.5px solid var(--muted); border-radius: 4px; font-weight: 700; }
+.task.done .task-box { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.task.done .task-name { text-decoration: line-through; color: var(--muted); }
+.task-who { font-size: .75rem; }
+/* Personal del punto de venta: cada persona, una pastilla verde (bc-badge-green de auryapp) que despliega quitar y
+   mover. .field-row: campos y botón en una fila (mover, selector de fecha) */
+.staff-list { display: grid; gap: 6px; margin-bottom: 1rem; }
+.staff-pill { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: 4px 10px;
+              border-radius: 20px; font-size: .8rem; font-weight: 500; list-style: none; cursor: pointer;
+              background: color-mix(in srgb, #1d9e75 20%, var(--surface)); color: color-mix(in srgb, #1d9e75 30%, var(--text)); }
+.staff-pill::-webkit-details-marker { display: none; }
+details summary.staff-pill { min-height: 28px; }  /* la general de summary pone 48 px */
+.pos-actions-panel { display: grid; gap: .5rem; padding: .5rem 0; }
+.order-panel { margin: 0 0 1rem; }
+.order-panel > summary { display: none; }  /* se abre desde «Gestión» → Ordenar */
+.order-list { list-style: none; padding: 0; margin: .5rem 0; display: grid; gap: .5rem;
+              grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.order-list input { width: 5rem; margin-right: .5rem; text-align: center; }
+.order-list li { display: flex; align-items: center; background: var(--surface); border: 1px solid var(--border);
+                 border-radius: var(--radius); padding-right: .5rem; }
+.order-list li.dragging { opacity: .6; outline: 2px solid var(--primary); }
+.drag-handle { display: inline-grid; place-items: center; width: 48px; min-height: 48px; cursor: grab;
+               touch-action: none; user-select: none; color: var(--muted); font-size: 1.4rem; }
+.order-panel > summary { list-style: none; justify-content: center; padding: 0 1rem; border: 1px solid var(--border);
+                         border-radius: var(--radius); -webkit-tap-highlight-color: transparent; }
+.order-panel > summary::-webkit-details-marker { display: none; }
+.field-row, .day-picker { display: flex; gap: .5rem; align-items: center; }
+.field-row select { flex: 1; min-height: 48px; font: inherit; border-radius: var(--radius); }
+.copy-weeks { display: inline-flex; align-items: center; gap: .35rem; margin: 0; white-space: nowrap; }  /* «en N semanas» de Turnos */
+.copy-weeks input { width: 4.5rem; margin: 0; }
+.day-picker input { min-height: 48px; }
+
+/* Pedidos: + y − grandes, número en medio */
+.qty { display: flex; align-items: center; gap: .5rem; }
+.qty form { margin: 0; }
+/* − número + del pedido, pequeños como en auryapp (bc-btn-sm y casilla de 56 px) */
+.data-table .qty-button { min-width: 34px; padding: 0; }
+.qty-set input { width: 56px; min-height: 34px; text-align: center; font-size: .9rem; padding: 0 .25rem; }
+.qty-print { font-size: 1.25rem; min-width: 3ch; text-align: right; }
+.print-only { display: none; }
+.messages.inline { padding: 0; margin: 0 0 .5rem; }
+
+/* Eventos: partes como tarjetas, choque de espacio, equipo */
+.part { margin: 1rem 0; }
+.part h3, .part h4 { margin: .25rem 0; }
+.part.clash { border-left-color: var(--error); }
+.staff-list { list-style: none; padding: 0; margin: .25rem 0 .75rem; display: grid; gap: .25rem; }
+.staff-list li { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.inline-form { display: inline; margin: 0; }
+
+/* Tabla de datos (la «bc-table» de auryapp): cabecera del color principal y filas que se tocan enteras (data-href,
+   app.js). La primera columna se queda fija al deslizar en horizontal. Iconos de acción y etiquetas de tipo. */
+.table-wrap { border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; background: var(--surface); }
+.data-table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 720px; font-size: 13px; }  /* como auryapp (bc-table, 13 px); separate: con collapse, las celdas fijas mordían la cabecera */
+.data-table thead { background: var(--primary); }
+.data-table th { text-align: left; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--on-primary);
+                 padding: .75rem 1rem; white-space: nowrap; }
+.data-table td { padding: .6rem 1rem; border-top: 1px solid var(--border); vertical-align: middle; white-space: nowrap; }
+.data-table td.wrap { white-space: normal; min-width: 8rem; }
+.data-table td:first-child, .data-table th:first-child { position: sticky; left: 0; z-index: 1; }
+.data-table td:first-child { background: var(--surface); }
+.data-table th:first-child { background: var(--primary); }
+.data-table tbody tr[data-href] { cursor: pointer; }
+@media (hover: hover) {
+  .data-table tbody tr[data-href]:hover, .data-table tbody tr[data-href]:hover td:first-child {
+    background: color-mix(in srgb, var(--primary) 6%, var(--surface)); }
+}
+.data-table td > a:not(.icon-button):not(.button) { color: var(--text); font-weight: 400; text-decoration: none; }
+.actions-cell { white-space: nowrap; }
+/* Las acciones (ojo, plano, lápiz, papelera) fijas a la derecha: si la tabla no cabe (tablet), se desliza el resto
+   por debajo y las acciones siempre se ven (Nando, 27-oct) */
+.data-table td.actions-cell, .data-table th:last-child { position: sticky; right: 0; z-index: 1;
+                                                         box-shadow: -8px 0 8px -8px rgb(0 0 0 / .25); }
+.data-table td.actions-cell { background: var(--surface); }
+.data-table th:last-child { background: var(--primary); }
+.data-table tr.cancelled td.actions-cell { color: var(--text); }
+.icon-button { display: inline-grid; place-items: center; width: 44px; min-height: 44px; padding: 0; border-radius: 10px;
+               background: transparent; color: var(--primary-text); border: 1px solid transparent; font-size: 1.25rem;
+               text-decoration: none; vertical-align: middle; }
+.icon-button:hover, .icon-button:focus-visible { border-color: var(--border); }
+.icon-button.danger-ghost { color: var(--error); }
+.type-badge { display: inline-block; padding: .1rem .55rem; border-radius: 20px; font-size: .75rem; font-weight: 500;
+              background: color-mix(in srgb, var(--text) 8%, var(--surface)); }  /* como bc-badge; color con data-tint */
+/* Teñido con el color que pone app.js en --tint (data-tint): etiquetas de tipo de evento y turnos. Va después de
+   .type-badge para que su fondo gris no lo tape */
+[data-tint] { background: color-mix(in srgb, var(--tint) var(--tint-mix, 10%), var(--surface)); color: color-mix(in srgb, var(--tint) 35%, var(--text));
+              border-color: color-mix(in srgb, var(--tint) 35%, var(--surface)); }
+/* En los temas oscuros el 10 % casi no se ve: ahí el color va más fuerte (Nando, 2-nov). Los claros no cambian */
+:root[data-theme="oscuro"], :root[data-theme="dracula"], :root[data-theme="cyberpunk"], :root[data-theme="carbon"], :root[data-theme="neon"] { --tint-mix: 30%; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --tint-mix: 30%; } }
+.events-page { max-width: 1400px; }
+.count-danger { color: var(--error); font-weight: 700; margin-left: .25rem; }
+.button .ti, button .ti { font-size: 1.15em; }
+.button .ti, button:not(.icon-button) .ti { margin-right: .35rem; }
+
+/* Cuadrícula o lista (core/_view_switch.html + app.js): el elemento entero es el enlace, sin botón «Abrir».
+   La cuadrícula son las MISMAS baldosas del panel (.modules / .module: en la tablet una por pantalla y se desliza);
+   en lista, esas baldosas pasan a filas: icono, nombre y, a la derecha, el número y su texto. */
+.view-switch { display: inline-flex; gap: .25rem; }
+.view-switch .icon-button[aria-pressed=true] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.collection[data-view=list] { display: grid; grid-template-columns: 1fr; gap: .75rem; overflow: visible; }
+.collection[data-view=list] .module { display: flex; align-items: center; gap: .9rem; min-height: 64px; flex: none;
+                                      padding: .7rem 1.1rem; text-align: left; }
+.collection[data-view=list] .module-icon { width: 48px; height: 48px; font-size: 1.6rem; border-radius: 12px; flex: none; }
+.collection[data-view=list] .module-label { order: 1; flex: 1; font-size: 1.05rem; font-weight: 600; }
+.collection[data-view=list] .module-value { order: 2; font-size: 1.4rem; }
+.collection[data-view=list] .module-sub { order: 3; font-size: .9rem; min-height: 0; }
+/* Puntos de venta en lista: la misma tarjeta en una fila (nombre, personas, tareas) */
+.collection[data-view=list] .pos-card { flex-direction: row; align-items: center; gap: 1rem; min-height: 64px; }
+.collection[data-view=list] .pos-name { flex: 1; }
+.collection[data-view=list] .pos-card .progress { width: min(240px, 35%); }
+/* Personal: la lista de siempre o las baldosas (iniciales con el color de la persona) */
+#employees[data-view=list] .employee-tiles, #employees[data-view=grid] .employee-rows { display: none; }
+.module-icon.person-icon { color: #fff; border-color: transparent; font-weight: 700; font-size: 1.5rem; }
+.module.inactive { opacity: .55; }
+/* Estado del evento (solo se marca si NO está confirmado): presupuesto en ámbar; cancelado en rojo y la fila tachada */
+.status-badge { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-size: .75rem; font-weight: 600;
+                vertical-align: middle; background: color-mix(in srgb, #e8a020 25%, var(--surface)); color: var(--text); }
+.status-badge.cancelled { background: color-mix(in srgb, #c0392b 22%, var(--surface)); }
+tr.cancelled td { text-decoration: line-through; color: var(--muted); }
+tr.cancelled .status-badge, tr.cancelled .actions-cell { text-decoration: none; }
+button.small { min-height: 36px; padding: 0 .75rem; font-size: .9rem; }
+details summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; }
+textarea { font: inherit; width: 100%; padding: .5rem 1rem; border: 1px solid var(--border); border-radius: var(--radius);
+           background: var(--surface); color: var(--text); }
+
+/* Resumen por días (panel): tira que se desliza con el dedo (nativo, scroll-snap) y flechas en PC */
+.days { margin-bottom: 2rem; }
+.day-strip { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .25rem .25rem 1rem;
+             scrollbar-width: thin; overscroll-behavior-x: contain; }
+.day-card { flex: 1 0 190px; width: auto;  /* crecen hasta llenar el ancho; si hay muchos, se desliza (Nando, 27-oct) */
+            min-height: 120px; scroll-snap-align: start; display: grid; gap: .25rem;
+            align-content: start; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius);
+            background: var(--surface); color: var(--text); text-decoration: none; }
+.day-card.selected { border: 2px solid var(--primary); }
+.day-card:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.day-colors { display: flex; gap: .25rem; min-height: 10px; }
+@media (hover: none) { .days-arrows { display: none; } }  /* en tablet/móvil se desliza con el dedo */
+
+/* Tarjeta de montaje (como ME·VENTS): borde con el color de la sala, etiquetas, alérgenos, plan operativo */
+.beo-list { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }  /* auto-fit: si hay una, ocupa todo el ancho (Nando, 27-oct) */
+.beo-card { background: var(--surface); border: 1px solid var(--border); border-left: 6px solid var(--primary);
+            border-radius: var(--radius); padding: 1rem; display: grid; gap: .5rem; align-content: start; }
+.beo-card.has-warning { box-shadow: 0 0 0 2px var(--error); }
+.beo-card.ready { opacity: .85; }
+.beo-top { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.salon-tag, .time-badge { font-size: .9rem; display: inline-flex; align-items: center; gap: .25rem; }
+.beo-title { margin: 0; font-size: 1.1rem; }
+.badges-row { display: flex; flex-wrap: wrap; gap: .35rem; }
+.badges-row .badge { min-height: 28px; font-size: .8rem; background: color-mix(in srgb, var(--primary) 12%, var(--surface)); }
+.badges-row .badge.fb { background: color-mix(in srgb, #b07a12 18%, var(--surface)); }
+.badges-row .badge.eq { background: color-mix(in srgb, #1f7a8c 18%, var(--surface)); }
+.multiday { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; font-size: .85rem; }
+.pill { border: 1px solid var(--border); border-radius: 999px; padding: .1rem .6rem; }
+.pill.end { border-color: var(--primary); }
+.dietary-alert { border: 1px solid var(--error); border-radius: var(--radius); padding: .5rem .75rem;
+                 background: color-mix(in srgb, var(--error) 10%, var(--surface)); font-size: .9rem; }
+.ops summary { font-weight: 600; }
+.op-block h4 { margin: .5rem 0 .1rem; font-size: .95rem; }
+.op-block p, .op-service, .op-summary, .timing, .op-meta { margin: .1rem 0; font-size: .9rem; }
+.station { margin: .25rem 0; }
+.beo-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.ready-button { background: #2e7d5b; color: #fff; }
+.beo-edit details { margin-top: .25rem; }
+.field-group { border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; display: grid; gap: .75rem; }
+.field-group legend { font-weight: 700; padding: 0 .5rem; }
+/* Panel por zonas */
+.day-head { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.zone-chips { display: flex; gap: .5rem; flex-wrap: wrap; margin: .5rem 0 1rem; }
+.chip-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: 0 1rem; border-radius: 999px;
+             border: 1px solid var(--border); text-decoration: none; color: var(--text); background: var(--surface); }
+.chip-link.selected { border: 2px solid var(--primary); }
+.zone { margin-bottom: 1.5rem; }
+.zone-title { display: flex; align-items: center; gap: .25rem; margin: .5rem 0; }
+
+/* Plano de mesas: botonera compacta (menús desplegables, una o dos filas) para que el lienzo se lleve el alto;
+   el lienzo se escala para caber entero (editor.js, fit) */
+.plan-page { padding-top: .5rem; padding-bottom: .5rem; }
+.plan-head h1 { font-size: 1.15rem; margin: 0; }
+.plan-head .button { min-height: 44px; }
+.plan-toolbar { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: .4rem 0; }
+.plan-toolbar button, .plan-toolbar summary { min-height: 48px; padding: 0 .8rem; }
+.plan-menu { position: relative; }
+.plan-menu summary { list-style: none; display: inline-flex; align-items: center; border-radius: var(--radius);
+                     border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
+.plan-menu summary::-webkit-details-marker { display: none; }
+.plan-menu summary::after { content: "▾"; margin-left: .35rem; font-size: .8rem; }
+.plan-menu summary[aria-disabled=true] { opacity: .45; }
+/* Desplegable común: menús del plano, tema de la barra de arriba y menú de un día del calendario */
+.plan-menu-list, .cal-menu-list { position: absolute; z-index: 20; left: 0; display: grid; gap: .25rem; padding: .5rem;
+                                  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+                                  box-shadow: 0 6px 20px rgb(0 0 0 / .18); }
+.plan-menu-list { top: calc(100% + 4px); min-width: 210px; }
+.plan-menu-list button { text-align: left; }
+/* Barra de color como la de auryapp (bc-plano-colorbar): etiqueta, colores en fila e «Info mesa» */
+.plan-colorbar[hidden] { display: none; }  /* «display: flex» pesaría más que hidden */
+.plan-colorbar { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .5rem .75rem; margin: .25rem 0;
+                 background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.plan-group-label { font-size: .7rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.plan-colorbar .plan-swatches { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
+.plan-colorbar .plan-swatch { width: 36px; min-height: 36px !important; height: 36px; }
+.plan-colorbar .plan-swatch:disabled { opacity: .35; }
+.plan-colorbar #plan-table-data { min-height: 44px; }
+.plan-colorbar-hint { margin-left: auto; font-size: .8rem; }
+.theme-list [aria-pressed=true] { border: 2px solid var(--primary); }
+.plan-sep { width: 1px; align-self: stretch; background: var(--border); margin: 0 .15rem; }
+.plan-toolbar [aria-pressed=true] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.plan-toolbar button:disabled { opacity: .45; cursor: default; }
+.plan-swatch { width: 40px; min-height: 40px !important; padding: 0 !important; border: 2px solid var(--border); border-radius: 50%; }
+.plan-swatch.active { outline: 3px solid var(--primary); outline-offset: 1px; }
+.plan-status { font-size: .9rem; color: var(--muted); max-width: 24ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plan-status.error { color: var(--error); font-weight: 700; }
+.plan-wrap { width: 100%; display: flex; justify-content: center; background: color-mix(in srgb, var(--border) 35%, var(--bg));
+             border-radius: var(--radius); overflow: hidden; touch-action: none; }
+.plan-wrap .canvas-container { box-shadow: 0 1px 6px rgb(0 0 0 / .15); }
+.plan-wrap { position: relative; }
+.plan-table-bar:not([hidden]) { position: absolute; z-index: 5; top: .5rem; left: 50%; transform: translateX(-50%); display: flex;
+                                flex-wrap: wrap; gap: .35rem; align-items: center; padding: .4rem .6rem; background: var(--surface);
+                                border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 4px 14px rgb(0 0 0 / .18); }
+.plan-table-bar button { min-height: 44px; padding: 0 .75rem; }
+.plan-table-bar.at-bottom:not([hidden]) { top: auto; bottom: .5rem; }
+/* Datos de la mesa con el formato y los estilos del panel de auryapp (bc-info-*): etiquetas pequeñas y grises,
+   casillas compactas, secciones «Menú» y «Restricciones» en dos columnas (Nando, 27-oct) */
+.info-panel { display: grid; gap: .65rem; min-width: min(360px, 80vw); }
+.info-section-label { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase;
+                      letter-spacing: .05em; margin-top: .35rem; }
+.info-field { display: flex; flex-direction: column; gap: .2rem; }
+.info-field label { font-size: .8rem; color: var(--muted); }
+.info-field input, .info-field select, .info-field textarea { min-height: 44px; padding: .35rem .6rem; font-size: 1rem;
+                                                               border: 1px solid var(--border); border-radius: 8px;
+                                                               background: var(--bg); color: var(--text); width: 100%; }
+.info-field input:focus, .info-field select:focus, .info-field textarea:focus { outline: none; border-color: var(--primary); }
+.info-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.plan-preview { width: min(1100px, 96vw); }
+.plan-preview img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+.plan-print-img { display: none; }
+/* Casillas dentro de la tabla (Editar mesas), pequeñas como las de auryapp (bc-editar-input), y fila de totales */
+.data-table td input, .data-table td select { min-height: 34px; min-width: 64px; padding: 0 .5rem; font-size: .85rem; }
+.data-table tfoot th, .data-table tfoot td, .data-table tfoot th:first-child { font-weight: 600; color: var(--text); background: var(--surface); border-top: 1px solid var(--border); padding: .6rem 1rem; }
+.data-table tr.has-error td { background: color-mix(in srgb, var(--error) 8%, var(--surface)); }
+/* Filtro «Mostrar» del resumen de mesas, como el de auryapp */
+.show-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: .5rem 0 1rem; }
+.show-filter-label { font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.show-filter label { display: inline-flex; align-items: center; gap: .35rem; }
+.show-filter input[type=checkbox] { width: auto; min-height: 0; margin: 0; }
+.chip-link input[type=checkbox] { width: auto; min-height: 0; margin: 0; }
+
+@media print {
+  .print-only { display: inline; }
+  @page { size: A4 landscape; margin: 10mm; }
+  /* En papel, siempre los colores claros del tema Lino aunque en pantalla haya un tema oscuro (si no, tarjetas oscuras y títulos invisibles) */
+  html:root[data-theme], html:root:not([data-theme]) { --bg: #fff; --surface: #fff; --text: #000; --muted: #5d6470; --border: #ddd8cf; --primary-text: #2f5d8a; color-scheme: light; }
+  body { background: #fff; color: #000; font-size: 10pt; }
+  .topbar, .messages, .no-print, .dialog { display: none !important; }
+  .schedule-scroll { overflow: visible; }
+  .schedule-table { min-width: 0; font-size: 8pt; }
+  .schedule-table td:not(.hours), .schedule-table thead th:not(:first-child):not(:last-child) { min-width: 0; }  /* en papel, sin el ancho mínimo de pantalla: cabe en A4 apaisado */
+  .schedule-table td { height: 34px; }  /* con letra de 8 pt basta: no alarga la hoja */
+  .chip, .swatch-dot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cell-empty { display: none; }
+  /* Plano: al pulsar «Imprimir» en la vista previa solo sale la imagen del plano */
+  body.printing-plan > * { display: none !important; }
+  body.printing-plan > .plan-print-img { display: block !important; width: 100%; height: auto; }
+  .data-table { min-width: 0; font-size: 9pt; }
+}

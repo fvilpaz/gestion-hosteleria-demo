@@ -1,0 +1,30 @@
+# gestion-hosteleria-demo — demo pública (estática)
+
+Escaparate de una app de gestión para hostelería. Sin servidor ni base de datos: pantallas estáticas generadas
+desde la app real (repositorio privado, hecho en Django) con **datos inventados**. Irá en GitHub Pages.
+
+## Decisiones que NO se tocan (1-dic-2026)
+| Tema | Decisión |
+|---|---|
+| Qué funciona | Solo **Eventos** y el **plano**. Lo demás enseña «🔒 No disponible en la demo» al tocarlo, sin entrar. |
+| Dentro de un evento | Activos rangos y camareros, servicios y notas por área. Documentos, con candado. Se puede borrar. |
+| Exportar e imprimir | Se puede entrar (resumen, vista previa); al ejecutar sale el candado. |
+| Datos del visitante | Solo en su navegador, **24 h desde su primer cambio**, con el aviso «Esto es una demo: lo que crees se borrará en 24 h». |
+| Almacenamiento | `fvilpaz.github.io` es un dominio compartido: claves con prefijo **`ghd_`**, nunca `localStorage.clear()`, sin service worker. |
+| Idioma | Solo castellano. |
+| Pie | «Gestión Hostelería © 2026 · Fernando Vilas Paz» + GitHub, LinkedIn y CV. **Sin café.** |
+| Privacidad | Aquí no entra código de servidor, claves ni datos reales. |
+
+## Qué se escribe a mano y qué se genera
+- **A mano:** `tools/` (generador), `assets/` (lo propio de la demo) y estos documentos.
+- **Generado (no editar):** los `*.html` de la raíz y `static/`.
+
+```
+bash tools/generate.sh                      # en Linux/WSL, con Docker en marcha y la app al lado
+python -m http.server 8732 --bind 127.0.0.1 # verla en http://localhost:8732
+```
+El generador usa una instalación desechable propia (contenedores `ghdemo-*`); no toca ninguna otra.
+
+## Forma de trabajar
+Un paso de `PLAN.md` cada vez, verificado en un navegador (tablet y móvil) y con un commit. `git add` selectivo.
+Rama `main`. **Subir a GitHub, solo con confirmación expresa.**

@@ -1,0 +1,453 @@
+<!doctype html>
+
+<html lang="es" data-site-theme="claro" data-theme="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <meta name="theme-color" content="#2f5d8a">
+  
+  <title>Beach Club Marea</title>
+  <link rel="stylesheet" href="static/core/vendor/tabler-icons/tabler-icons.min.css">
+  <link rel="stylesheet" href="static/core/themes.css">
+  <link rel="stylesheet" href="static/core/app.css">
+  <link rel="stylesheet" href="static/theme.css">
+  <script src="static/core/app.js"></script>
+<link rel="stylesheet" href="assets/demo.css">
+</head>
+<body>
+
+
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-avatar" aria-hidden="true">BE</span>
+    <span class="brand-text"><strong>Beach Club Marea</strong><span class="city">Estepona</span></span>
+  </a>
+  <details class="plan-menu user-menu">
+    <summary class="user-button" aria-label="Menú">
+      <span class="user-avatar" aria-hidden="true">D</span>
+    </summary>
+    <div class="plan-menu-list user-menu-list">
+      
+      <div class="user-menu-head">
+        <strong class="user-menu-name"><i class="ti ti-user-circle" aria-hidden="true"></i> Demo</strong>
+      </div>
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-palette" aria-hidden="true"></i> Tema</summary>
+        <div class="theme-list">
+          <button type="button" class="secondary" data-theme-choice="claro">☀️ Claro</button><button type="button" class="secondary" data-theme-choice="mint">🌿 Mint</button><button type="button" class="secondary" data-theme-choice="barbie">💗 Barbie</button><button type="button" class="secondary" data-theme-choice="lino">🌾 Lino</button><button type="button" class="secondary" data-theme-choice="bn">🔳 Blanco y negro</button><button type="button" class="secondary" data-theme-choice="oscuro">🌙 Oscuro</button><button type="button" class="secondary" data-theme-choice="dracula">🧛 Drácula</button><button type="button" class="secondary" data-theme-choice="cyberpunk">⚡ Cyberpunk</button><button type="button" class="secondary" data-theme-choice="carbon">🖤 Carbón</button><button type="button" class="secondary" data-theme-choice="neon">💠 Neón</button>
+        </div>
+      </details>
+      
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-language" aria-hidden="true"></i> Idioma</summary>
+        <form method="post" class="theme-list" data-demo-action="language/"><input type="hidden" name="csrfmiddlewaretoken" value="">
+          <input type="hidden" name="next" value="/">
+          <button type="submit" class="secondary" name="language" value="es" lang="es" aria-pressed="true">Español</button><button type="submit" class="secondary" name="language" value="en" lang="en" aria-pressed="false">Inglés</button>
+        </form>
+      </details>
+      <hr class="user-menu-sep">
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-settings" aria-hidden="true"></i> Gestión</summary>
+        <a href="#" data-locked=""><i class="ti ti-history" aria-hidden="true"></i> Historial de cambios</a>
+        
+        <a href="#" data-locked=""><i class="ti ti-adjustments" aria-hidden="true"></i> Ajustes</a>
+        <a href="#" data-locked=""><i class="ti ti-users" aria-hidden="true"></i> Usuarios</a>
+        <a href="#" data-locked=""><i class="ti ti-download" aria-hidden="true"></i> Copias de seguridad</a>
+        <a href="#" data-locked=""><i class="ti ti-shield" aria-hidden="true"></i> Administración</a>
+        
+      </details>
+      
+      <hr class="user-menu-sep">
+      <form method="post" data-demo-action="logout/"><input type="hidden" name="csrfmiddlewaretoken" value=""><button type="submit" class="user-menu-logout"><i class="ti ti-logout" aria-hidden="true"></i> Cerrar sesión</button></form>
+    </div>
+  </details>
+</header>
+
+
+<main class="dashboard">
+  
+  <section class="hero">
+    <div class="greeting"><span class="muted">Buenos días,</span><strong>Demo</strong></div>
+    
+  </section>
+
+  
+  <section>
+    <div class="page-head">
+      <h2 class="section-title">Módulos</h2>
+      <div class="actions modules-arrows">
+        <button type="button" class="secondary" data-scroll-target="modules" data-scroll-step="-1" aria-label="Anterior"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+        <button type="button" class="secondary" data-scroll-target="modules" data-scroll-step="1" aria-label="Siguiente"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    
+    <div class="modules" id="modules">
+      
+      <a class="module" href="#" data-items="[&quot;Notas del día&quot;, &quot;Actualizar la carta de vinos con las novedades de la semana&quot;, &quot;Pedir más servilletas y pajitas para el Kiosko&quot;, &quot;Revisar las sombrillas de la Terraza antes del sábado&quot;, &quot;Confirmar con Marta y Álvaro el número final de comensales y&quot;, &quot;Llamar al proveedor de hielo: el viernes llegan dos entregas&quot;]" data-locked="">
+        
+        <span class="module-icon" aria-hidden="true"><i class="ti ti-notebook"></i></span>
+        <span class="module-value">5</span>
+        <span class="module-label">Agenda</span>
+        <span class="module-sub">Notas del día</span>
+      </a>
+      
+      <a class="module" href="#" data-items="[&quot;Trabajando hoy&quot;, &quot;Sara · 10:00–14:00&quot;, &quot;Ana · 10:00–14:00&quot;, &quot;Carmen · 10:00–14:00&quot;, &quot;Hugo · 12:00–18:00&quot;, &quot;Elena · 12:00–18:00&quot;, &quot;Adrián · 12:00–20:00&quot;, &quot;Óscar · 12:00–20:00&quot;, &quot;Raúl · 12:00–20:00&quot;]" data-locked="">
+        
+        <span class="module-icon" aria-hidden="true"><i class="ti ti-clock"></i></span>
+        <span class="module-value">9</span>
+        <span class="module-label">Turnos</span>
+        <span class="module-sub">Trabajando hoy</span>
+      </a>
+      
+      <a class="module" href="#" data-items="[&quot;mar 1 Dic&quot;]" data-locked="">
+        
+        <span class="module-icon" aria-hidden="true"><i class="ti ti-calendar-month"></i></span>
+        <span class="module-value">4</span>
+        <span class="module-label">Calendario</span>
+        <span class="module-sub">mar 1 Dic</span>
+      </a>
+      
+      <a class="module" href="events.html" data-items="[&quot;Este mes&quot;, &quot;Cumpleaños de Paula  · 3 Dic&quot;, &quot;Boda de Marta y Álva · 5 Dic&quot;, &quot;Cena de empresa Atlá · 7 Dic&quot;, &quot;Comunión de Lucas · 10 Dic&quot;, &quot;Bautizo de Martina · 12 Dic&quot;, &quot;Aniversario de Pilar · 14 Dic&quot;]">
+        
+        <span class="module-icon" aria-hidden="true"><i class="ti ti-calendar-event"></i></span>
+        <span class="module-value">9</span>
+        <span class="module-label">Eventos</span>
+        <span class="module-sub">Este mes</span>
+      </a>
+      
+      <a class="module" href="#" data-items="[&quot;Plantilla&quot;, &quot;Lucía · Maître&quot;, &quot;Marcos · Jefe de sala&quot;, &quot;Ana · Jefe de sala&quot;, &quot;Diego · Camarero&quot;, &quot;Sara · Camarero&quot;, &quot;Hugo · Camarero&quot;, &quot;Carmen · Camarero&quot;, &quot;Iván · Camarero&quot;, &quot;Noa · Camarero&quot;, &quot;Adrián · Camarero&quot;]" data-locked="">
+        
+        <span class="module-icon" aria-hidden="true"><i class="ti ti-users"></i></span>
+        <span class="module-value">16</span>
+        <span class="module-label">Personal</span>
+        <span class="module-sub">Plantilla</span>
+      </a>
+      
+      <a class="module" href="#" data-items="[&quot;Próximas&quot;, &quot;Lucía · 22 Dic&quot;]" data-locked="">
+        <span class="module-dot" title="Hay solicitudes pendientes"></span>
+        <span class="module-icon" aria-hidden="true"><i class="ti ti-sunset-2"></i></span>
+        <span class="module-value">1</span>
+        <span class="module-label">Vacaciones</span>
+        <span class="module-sub">Próximas</span>
+      </a>
+      
+      <a class="module" href="#" data-items="[&quot;Próximos&quot;, &quot;Marcos · 11 Dic&quot;]" data-locked="">
+        <span class="module-dot" title="Hay solicitudes pendientes"></span>
+        <span class="module-icon" aria-hidden="true"><i class="ti ti-calendar-off"></i></span>
+        <span class="module-value">1</span>
+        <span class="module-label">Días sueltos</span>
+        <span class="module-sub">Próximos</span>
+      </a>
+      
+      <a class="module" href="#" data-items="[&quot;Por espacio&quot;, &quot;Barra Levante&quot;, &quot;Terraza Mareira&quot;, &quot;Kiosko Arena&quot;, &quot;Salón Atlántico&quot;]" data-locked="">
+        
+        <span class="module-icon" aria-hidden="true"><i class="ti ti-clipboard-list"></i></span>
+        <span class="module-value">4</span>
+        <span class="module-label">Pedidos</span>
+        <span class="module-sub">Por espacio</span>
+      </a>
+      
+    </div>
+  </section>
+  
+
+  
+  <section>
+    <div class="page-head">
+      <h2 class="section-title">Puntos de venta</h2>
+      <div class="actions modules-arrows">
+        <button type="button" class="secondary" data-scroll-target="pos-strip" data-scroll-step="-1" aria-label="Anterior"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+        <button type="button" class="secondary" data-scroll-target="pos-strip" data-scroll-step="1" aria-label="Siguiente"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    
+    <div class="pos-grid slides" id="pos-strip">
+      
+
+
+<a class="pos-card" href="#" data-locked="">
+  <span class="pos-name">Barra Levante</span>
+  <span class="avatar-stack">
+    
+    <span class="avatar" data-color="#b03a48" title="Sara Lema" aria-label="Sara Lema">SA</span>
+    
+    
+  </span>
+  <span class="progress" title="Apertura 0/4 · Cierre 0/4">
+    <span class="progress-label"><span>Tareas</span><span>0/8</span></span>
+    <span class="progress-bar"><span class="progress-fill low" data-pct="0"></span></span>
+  </span>
+</a>
+
+
+
+<a class="pos-card" href="#" data-locked="">
+  <span class="pos-name">Terraza Mareira</span>
+  <span class="avatar-stack">
+    
+    <span class="avatar" data-color="#1f7a8c" title="Hugo Rial" aria-label="Hugo Rial">HU</span>
+    
+    <span class="avatar" data-color="#2e7d5b" title="Adrián Mosquera" aria-label="Adrián Mosquera">AD</span>
+    
+    <span class="avatar" data-color="#1f7a8c" title="Óscar Seoane" aria-label="Óscar Seoane">ÓS</span>
+    
+    
+  </span>
+  <span class="progress" title="Apertura 0/4 · Cierre 0/4">
+    <span class="progress-label"><span>Tareas</span><span>0/8</span></span>
+    <span class="progress-bar"><span class="progress-fill low" data-pct="0"></span></span>
+  </span>
+</a>
+
+
+
+<a class="pos-card" href="#" data-locked="">
+  <span class="pos-name">Kiosko Arena</span>
+  <span class="avatar-stack">
+    
+    <span class="avatar" data-color="#5b6b2e" title="Carmen Souto" aria-label="Carmen Souto">CA</span>
+    
+    <span class="avatar" data-color="#a35c16" title="Ana Castro" aria-label="Ana Castro">AN</span>
+    
+    <span class="avatar" data-color="#a35c16" title="Elena Couto" aria-label="Elena Couto">EL</span>
+    
+    
+  </span>
+  <span class="progress" title="Apertura 0/4 · Cierre 0/4">
+    <span class="progress-label"><span>Tareas</span><span>0/8</span></span>
+    <span class="progress-bar"><span class="progress-fill low" data-pct="0"></span></span>
+  </span>
+</a>
+
+
+
+<a class="pos-card" href="#" data-locked="">
+  <span class="pos-name">Salón Atlántico</span>
+  <span class="avatar-stack">
+    
+    <span class="avatar" data-color="#7a3fa0" title="Diego Barreiro" aria-label="Diego Barreiro">DI</span>
+    
+    <span class="avatar" data-color="#7a3fa0" title="Raúl Bouza" aria-label="Raúl Bouza">RA</span>
+    
+    
+  </span>
+  <span class="progress" title="Apertura 0/4 · Cierre 0/4">
+    <span class="progress-label"><span>Tareas</span><span>0/8</span></span>
+    <span class="progress-bar"><span class="progress-fill low" data-pct="0"></span></span>
+  </span>
+</a>
+
+    </div>
+  </section>
+  
+
+  
+  
+  <section id="dias" class="days">
+    <div class="page-head">
+      <h2 class="section-title">Próximos días</h2>
+      <div class="actions days-arrows">
+        <button type="button" class="secondary" data-scroll-target="day-strip" data-scroll-step="-1" aria-label="Días anteriores"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+        <button type="button" class="secondary" data-scroll-target="day-strip" data-scroll-step="1" aria-label="Días siguientes"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="day-strip" id="day-strip">
+      
+      <a class="day-card" href="index-day-2026-12-03.html#dias">
+        <span class="day-colors"><span class="swatch-dot" data-color="#7a3fa0"></span></span>
+        <strong>jue 3 Dic</strong>
+        <span>1 montaje · 30 personas</span>
+        <small class="muted">Salón Atlántico</small>
+      </a>
+      
+      <a class="day-card" href="index-day-2026-12-05.html#dias">
+        <span class="day-colors"><span class="swatch-dot" data-color="#b03a48"></span></span>
+        <strong>sáb 5 Dic</strong>
+        <span>3 montajes · 120 personas</span>
+        <small class="muted">Barra Levante, Salón Atlántico, Terraza Mareira</small>
+      </a>
+      
+      <a class="day-card selected" href="index-day-2026-12-07.html#dias" aria-current="date">
+        <span class="day-colors"><span class="swatch-dot" data-color="#2f5d8a"></span></span>
+        <strong>lun 7 Dic</strong>
+        <span>1 montaje · 45 personas</span>
+        <small class="muted">Terraza Mareira</small>
+      </a>
+      
+      <a class="day-card" href="index-day-2026-12-10.html#dias">
+        <span class="day-colors"><span class="swatch-dot" data-color="#2e7d5b"></span></span>
+        <strong>jue 10 Dic</strong>
+        <span>1 montaje · 70 personas</span>
+        <small class="muted">Salón Atlántico</small>
+      </a>
+      
+      <a class="day-card" href="index-day-2026-12-12.html#dias">
+        <span class="day-colors"><span class="swatch-dot" data-color="#c27a2c"></span></span>
+        <strong>sáb 12 Dic</strong>
+        <span>1 montaje · 50 personas</span>
+        <small class="muted">Salón Atlántico</small>
+      </a>
+      
+      <a class="day-card" href="index-day-2026-12-14.html#dias">
+        <span class="day-colors"><span class="swatch-dot" data-color="#7a3fa0"></span></span>
+        <strong>lun 14 Dic</strong>
+        <span>1 montaje · 36 personas</span>
+        <small class="muted">Terraza Mareira</small>
+      </a>
+      
+      <a class="day-card" href="index-day-2026-12-17.html#dias">
+        <span class="day-colors"><span class="swatch-dot" data-color="#7a3fa0"></span></span>
+        <strong>jue 17 Dic</strong>
+        <span>1 montaje · 25 personas</span>
+        <small class="muted">Terraza Mareira</small>
+      </a>
+      
+      <a class="day-card" href="index-day-2026-12-20.html#dias">
+        <span class="day-colors"><span class="swatch-dot" data-color="#7a3fa0"></span></span>
+        <strong>dom 20 Dic</strong>
+        <span>1 montaje · 18 personas</span>
+        <small class="muted">Salón Atlántico</small>
+      </a>
+      
+      <a class="day-card" href="index-day-2026-12-25.html#dias">
+        <span class="day-colors"><span class="swatch-dot" data-color="#b03a48"></span></span>
+        <strong>vie 25 Dic</strong>
+        <span>2 montajes · 100 personas</span>
+        <small class="muted">Salón Atlántico, Terraza Mareira</small>
+      </a>
+      
+      <a class="day-card" href="index-day-2027-01-01.html#dias">
+        <span class="day-colors"><span class="swatch-dot" data-color="#7a3fa0"></span></span>
+        <strong>vie 1 Ene</strong>
+        <span>1 montaje · 40 personas</span>
+        <small class="muted">Terraza Mareira</small>
+      </a>
+      
+    </div>
+    <div class="day-head">
+      <h3>Lunes 7 diciembre</h3>
+      <span class="muted">1 montaje · 45 PAX</span>
+    </div>
+    
+    
+    <section class="zone">
+      <h4 class="zone-title"><span class="swatch-dot" data-color="#2e7d5b"></span>Terraza Mareira <small class="muted">· Exterior</small></h4>
+      <div class="beo-list">
+
+<article class="beo-card" data-color-border="#2e7d5b">
+  <div class="beo-top">
+    <span class="salon-tag"><span class="swatch-dot" data-color="#2e7d5b"></span>Terraza Mareira <small class="muted">· Exterior</small></span>
+    <span class="time-badge">🕒 20:30–23:30</span>
+  </div>
+  
+  <h3 class="beo-title"><a href="events-8.html">Cena de empresa Atlántica Logística</a> · Cena <small class="muted">(Empresa)</small></h3>
+  <div class="badges-row">
+    <span class="badge setup" title="Mesas altas, de pie">🥂 Cóctel</span>
+    <span class="badge pax">👥 45 PAX</span>
+    <span class="badge fb">🥂 Welcome drink 20:30</span>
+  </div>
+  
+  <div class="dietary-alert" role="note"><strong>⚠️ Alérgenos y dietas</strong><div>1 sin gluten, 1 vegetariano</div></div>
+  
+  
+
+  <details class="ops">
+    <summary>📋 Plan operativo de sala</summary>
+    
+    
+    
+    
+    
+    
+    
+    
+    <p class="timing">⏱️ Montaje: <strong>60 min</strong> · 🧹 Desmontaje: <strong>30 min</strong></p>
+    <p class="op-meta">👤 Catering: <strong>Responsable de sala</strong> 📋 Orden: <strong>OS-2104</strong> </p>
+
+    <h4>👥 Equipo</h4>
+    
+    <div class="station"><strong>Rango 1</strong>
+      
+      <ul class="staff-list">
+<li>Adrián Mosquera · <span class="muted">Camarero</span>
+  
+  
+</li>
+
+<li>Laura Nieto · <span class="muted">Barra</span>
+  
+  
+</li>
+
+<li>Bruno Taboada · <span class="muted">Barra</span>
+  
+  
+</li>
+</ul>
+    </div>
+    
+    
+    
+  </details>
+
+  <div class="beo-actions no-print">
+    
+    <form method="post" class="inline-form" data-demo-action="events/parts/13/ready/"><input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/?day=2026-12-07">
+      <button type="submit" class="secondary" aria-pressed="false">Marcar montaje listo</button>
+    </form>
+    
+    
+    <a class="button secondary" href="plans-parts-13.html"><i class="ti ti-map-2" aria-hidden="true"></i> Plano</a>
+    
+  </div>
+
+  
+</article>
+</div>
+    </section>
+    
+  </section>
+  
+
+  
+  
+  <section>
+    <h2 class="section-title">Avisos</h2>
+    <div class="notices">
+      <div class="alert-card notice-card"><h3><i class="ti ti-cake" aria-hidden="true"></i> Cumpleaños</h3>
+        <ul><li><strong>Lucía</strong> · ¡hoy!</li><li><strong>Sara</strong> · 4 Dic</li></ul></div>
+      
+      <a class="alert-card notice-card" href="#" data-locked=""><h3><i class="ti ti-sunset-2" aria-hidden="true"></i> Vacaciones</h3>
+        <ul><li><strong>Lucía</strong> <span class="muted">22–28 Dic</span> <span class="badge">Pendiente</span></li></ul></a>
+      
+      <a class="alert-card notice-card" href="#" data-locked=""><h3><i class="ti ti-calendar-off" aria-hidden="true"></i> Días sueltos</h3>
+        <ul><li><strong>Marcos</strong> <span class="muted">11–11 Dic</span> <span class="badge">Pendiente</span></li></ul></a>
+      
+      <a class="alert-card notice-card" href="#" data-locked=""><h3><i class="ti ti-file-invoice" aria-hidden="true"></i> Vencimientos</h3>
+        <ul>
+          <li><strong>Sara</strong> <span class="badge">11 Dic</span></li><li><strong>Hugo</strong> <span class="badge">26 Dic</span></li></ul></a>
+    </div>
+  </section>
+  
+
+  
+</main>
+<script src="static/core/dashboard.js"></script>
+
+<footer class="demo-footer no-print">
+  <span>Gestión Hostelería &copy; 2026 · <strong>Fernando Vilas Paz</strong></span>
+  <div class="demo-footer-links">
+    <a href="https://github.com/fvilpaz" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/fernando-vilas-paz-1626901a9" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://fvilpaz.github.io/cv/" target="_blank" rel="noopener">CV</a>
+  </div>
+</footer>
+<script src="assets/demo.js"></script>
+</body>
+</html>

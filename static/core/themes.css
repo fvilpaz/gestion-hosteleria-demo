@@ -1,0 +1,177 @@
+/* Temas con nombre. Se elige en los ajustes de la instalación y, además, cada dispositivo puede elegir el suyo.
+   Los 6 de auryapp con sus nombres (Claro, Mint, Barbie, Oscuro, Drácula, Cyberpunk) y los 3 propios que se
+   mantienen (Lino, Carbón y Neón), D-017. Definen colores; el color principal de la casa llega aparte (theme.css),
+   salvo en los temas que traen el suyo (:root[...] pesa más que el color de la casa).
+   Los de auryapp van con sus colores EXACTOS (Nando, 27-oct), tema a tema y comparados en pantalla con auryapp; los
+   propios (Lino, Carbón, Neón) tienen contraste mínimo 4,5.
+   --primary-text = el color principal cuando se usa como TEXTO (enlaces, números de las baldosas); en los oscuros
+   propios es más claro que el del botón. --on-error = el texto sobre un botón de peligro. */
+
+/* Lino: claro, cálido, como un mantel. Es el de por defecto si el dispositivo está en modo claro. */
+:root, [data-theme="lino"] {
+  --primary: #2f5d8a;
+  --primary-text: var(--primary);
+  --bg: #f5f3ef;
+  --surface: #ffffff;
+  --text: #1f2328;
+  --muted: #5d6470;
+  --border: #ddd8cf;
+  --error: #b42318;
+  --on-primary: #ffffff;
+  --on-error: #ffffff;
+  color-scheme: light;
+}
+
+/* Carbón: oscuro (el que Nando eligió). Por defecto si el dispositivo está en modo oscuro, salvo que se fije Lino.
+   El color de la casa suele ser oscuro: como texto se aclara a medias con blanco para que se lea sobre el fondo. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="lino"]) {
+    --primary-text: color-mix(in srgb, var(--primary) 50%, #ffffff);
+    --bg: #14171c;
+    --surface: #1d2129;
+    --text: #e8eaee;
+    --muted: #a2a9b6;
+    --border: #333a46;
+    --error: #f97066;
+    --on-error: #14171c;
+    color-scheme: dark;
+  }
+}
+[data-theme="carbon"] {
+  --primary-text: color-mix(in srgb, var(--primary) 50%, #ffffff);
+  --bg: #14171c;
+  --surface: #1d2129;
+  --text: #e8eaee;
+  --muted: #a2a9b6;
+  --border: #333a46;
+  --error: #f97066;
+  --on-error: #14171c;
+  color-scheme: dark;
+}
+
+/* Neón: el «cyberpunk» de MasterMind (cian de base, magenta de acento), sin el amarillo del de auryapp. */
+:root[data-theme="neon"] {
+  --primary: #00fff9;
+  --primary-text: #00fff9;
+  --on-primary: #041014;
+  --bg: #0d0f12;
+  --surface: #161920;
+  --text: #e0e0e0;
+  --muted: #8b93a1;
+  --border: rgba(0, 255, 249, 0.18);
+  --error: #ff0a44;
+  --on-error: #0d0f12;
+  --accent: #ff2a6d;
+  color-scheme: dark;
+}
+[data-theme="neon"] .topbar { border-bottom: 2px solid var(--accent); box-shadow: 0 0 14px rgba(255, 42, 109, 0.55); }
+/* El nombre de la casa iba en cian sobre la barra cian (no se veía): usa el texto de la barra. */
+[data-theme="neon"] .topbar .brand strong { color: var(--on-primary); }
+[data-theme="neon"] button:not(.secondary):not(.danger), [data-theme="neon"] a.button:not(.secondary) {
+  box-shadow: 0 0 10px rgba(0, 255, 249, 0.45);
+}
+
+/* 🔳 Blanco y negro: el 5.º claro (Nando, 27-oct). Negro sobre blanco, contraste 17:1 (para el sol de la terraza);
+   solo el rojo de peligro conserva color. */
+:root[data-theme="bn"] {
+  --primary: #111111;
+  --primary-text: #111111;
+  --on-primary: #ffffff;
+  --bg: #f4f4f4;
+  --surface: #ffffff;
+  --text: #111111;
+  --muted: #555555;
+  --border: #d6d6d6;
+  --error: #b42318;
+  --on-error: #ffffff;
+  color-scheme: light;
+}
+
+/* ── Los 6 de auryapp (main.css, :root[data-theme=…]), con su nombre. Solo cambia lo que no se leía. ─────────── */
+/* ☀️ Claro: EXACTO de auryapp (main.css, :root[data-theme="light"]), sin retoques (Nando, 27-oct). */
+:root[data-theme="claro"] {
+  --primary: #2c7be5;
+  --primary-text: #2c7be5;
+  --on-primary: #ffffff;
+  --bg: #f5f5f5;
+  --surface: #ffffff;
+  --text: #333333;
+  --muted: #6b7280;
+  --border: rgba(0, 0, 0, 0.08);
+  --error: #c0392b;
+  --on-error: #ffffff;
+  color-scheme: light;
+}
+/* 🌿 Mint: EXACTO de auryapp (main.css, :root[data-theme="mint"]). */
+:root[data-theme="mint"] {
+  --primary: #1abc9c;
+  --primary-text: #1abc9c;
+  --on-primary: #ffffff;
+  --bg: #f6fdfc;
+  --surface: #ffffff;
+  --text: #2f4f4f;
+  --muted: #7f8c8d;
+  --border: rgba(0, 0, 0, 0.06);
+  --error: #e74c3c;
+  --on-error: #ffffff;
+  color-scheme: light;
+}
+/* 💗 Barbie: EXACTO de auryapp (main.css, :root[data-theme="barbie"]). */
+:root[data-theme="barbie"] {
+  --primary: #ff4081;
+  --primary-text: #ff4081;
+  --on-primary: #ffffff;
+  --bg: #fff0f6;
+  --surface: #ffffff;
+  --text: #5f1027;
+  --muted: #c2748a;
+  --border: rgba(255, 64, 129, 0.12);
+  --error: #ad1457;
+  --on-error: #ffffff;
+  color-scheme: light;
+}
+/* 🌙 Oscuro: EXACTO de auryapp (main.css, :root[data-theme="dark"]). */
+:root[data-theme="oscuro"] {
+  --primary: #3b82f6;
+  --primary-text: #3b82f6;
+  --on-primary: #ffffff;
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: rgba(255, 255, 255, 0.08);
+  --error: #ef4444;
+  --on-error: #ffffff;
+  color-scheme: dark;
+}
+/* 🧛 Drácula: EXACTO de auryapp (main.css, :root[data-theme="dracula"]). */
+:root[data-theme="dracula"] {
+  --primary: #bd93f9;
+  --primary-text: #bd93f9;
+  --on-primary: #ffffff;
+  --bg: #282a36;
+  --surface: #44475a;
+  --text: #f8f8f2;
+  --muted: #6272a4;
+  --border: rgba(255, 255, 255, 0.1);
+  --error: #ff5555;
+  --on-error: #ffffff;
+  color-scheme: dark;
+}
+/* ⚡ Cyberpunk: EXACTO de auryapp (main.css, :root[data-theme="cyberpunk"]). Los blancos escritos a mano que en
+   auryapp quedaban encima del amarillo (círculo del usuario, micrófono, contador) aquí no existen: todo sale de estas
+   variables, así que el texto sobre el amarillo es su negro. */
+:root[data-theme="cyberpunk"] {
+  --primary: #f0e040;
+  --primary-text: #f0e040;
+  --on-primary: #000000;
+  --bg: #0d0f12;
+  --surface: #161920;
+  --text: #e0e0e0;
+  --muted: #6b7280;
+  --border: rgba(240, 224, 64, 0.15);
+  --error: #ff003c;
+  --on-error: #ffffff;
+  --accent: #00fff9;
+  color-scheme: dark;
+}

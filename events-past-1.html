@@ -1,0 +1,146 @@
+<!doctype html>
+
+<html lang="es" data-site-theme="claro" data-theme="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <meta name="theme-color" content="#2f5d8a">
+  
+  <title>Eventos · Beach Club Marea</title>
+  <link rel="stylesheet" href="static/core/vendor/tabler-icons/tabler-icons.min.css">
+  <link rel="stylesheet" href="static/core/themes.css">
+  <link rel="stylesheet" href="static/core/app.css">
+  <link rel="stylesheet" href="static/theme.css">
+  <script src="static/core/app.js"></script>
+<link rel="stylesheet" href="assets/demo.css">
+</head>
+<body>
+
+
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-avatar" aria-hidden="true">BE</span>
+    <span class="brand-text"><strong>Beach Club Marea</strong><span class="city">Estepona</span></span>
+  </a>
+  <details class="plan-menu user-menu">
+    <summary class="user-button" aria-label="Menú">
+      <span class="user-avatar" aria-hidden="true">D</span>
+    </summary>
+    <div class="plan-menu-list user-menu-list">
+      
+      <div class="user-menu-head">
+        <strong class="user-menu-name"><i class="ti ti-user-circle" aria-hidden="true"></i> Demo</strong>
+      </div>
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-palette" aria-hidden="true"></i> Tema</summary>
+        <div class="theme-list">
+          <button type="button" class="secondary" data-theme-choice="claro">☀️ Claro</button><button type="button" class="secondary" data-theme-choice="mint">🌿 Mint</button><button type="button" class="secondary" data-theme-choice="barbie">💗 Barbie</button><button type="button" class="secondary" data-theme-choice="lino">🌾 Lino</button><button type="button" class="secondary" data-theme-choice="bn">🔳 Blanco y negro</button><button type="button" class="secondary" data-theme-choice="oscuro">🌙 Oscuro</button><button type="button" class="secondary" data-theme-choice="dracula">🧛 Drácula</button><button type="button" class="secondary" data-theme-choice="cyberpunk">⚡ Cyberpunk</button><button type="button" class="secondary" data-theme-choice="carbon">🖤 Carbón</button><button type="button" class="secondary" data-theme-choice="neon">💠 Neón</button>
+        </div>
+      </details>
+      
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-language" aria-hidden="true"></i> Idioma</summary>
+        <form method="post" class="theme-list" data-demo-action="language/"><input type="hidden" name="csrfmiddlewaretoken" value="">
+          <input type="hidden" name="next" value="/events/">
+          <button type="submit" class="secondary" name="language" value="es" lang="es" aria-pressed="true">Español</button><button type="submit" class="secondary" name="language" value="en" lang="en" aria-pressed="false">Inglés</button>
+        </form>
+      </details>
+      <hr class="user-menu-sep">
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-settings" aria-hidden="true"></i> Gestión</summary>
+        <a href="#" data-locked=""><i class="ti ti-history" aria-hidden="true"></i> Historial de cambios</a>
+        
+        <a href="#" data-locked=""><i class="ti ti-adjustments" aria-hidden="true"></i> Ajustes</a>
+        <a href="#" data-locked=""><i class="ti ti-users" aria-hidden="true"></i> Usuarios</a>
+        <a href="#" data-locked=""><i class="ti ti-download" aria-hidden="true"></i> Copias de seguridad</a>
+        <a href="#" data-locked=""><i class="ti ti-shield" aria-hidden="true"></i> Administración</a>
+        
+      </details>
+      
+      <hr class="user-menu-sep">
+      <form method="post" data-demo-action="logout/"><input type="hidden" name="csrfmiddlewaretoken" value=""><button type="submit" class="user-menu-logout"><i class="ti ti-logout" aria-hidden="true"></i> Cerrar sesión</button></form>
+    </div>
+  </details>
+</header>
+
+
+<main class="page events-page">
+  <div class="page-head">
+    <h1>Eventos pasados</h1>
+    <div class="actions">
+      
+<details class="plan-menu manage-menu no-print">
+  <summary class="button secondary"><i class="ti ti-settings" aria-hidden="true"></i> Gestión</summary>
+  <div class="plan-menu-list">
+          <a class="button secondary" href="events.html"><i class="ti ti-calendar-event" aria-hidden="true"></i> Ver los próximos</a>
+          <a class="button secondary" href="#" data-locked=""><i class="ti ti-tags" aria-hidden="true"></i> Tipos de evento</a>
+          <a class="button secondary" href="#" data-locked=""><i class="ti ti-list" aria-hidden="true"></i> Tipos de bloque</a>
+          <a class="button secondary" href="#" data-locked=""><i class="ti ti-layout-grid" aria-hidden="true"></i> Tipos de montaje</a>
+          <a class="button secondary" href="#" data-locked=""><i class="ti ti-coffee" aria-hidden="true"></i> Servicios</a>
+          <a class="button secondary" href="#" data-locked=""><i class="ti ti-users-group" aria-hidden="true"></i> Aforos</a>
+    </div>
+</details>
+
+      <a class="button secondary" href="#" data-locked=""><i class="ti ti-trash" aria-hidden="true"></i> Papelera</a>
+      <a class="button" href="#" data-locked=""><i class="ti ti-plus" aria-hidden="true"></i> Nuevo evento</a>
+    </div>
+  </div>
+
+  
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Fecha</th>
+          <th scope="col">Cliente</th>
+          <th scope="col">Tipo</th>
+          <th scope="col">Espacios</th>
+          <th scope="col">Concepto</th>
+          <th scope="col">Personas</th>
+          <th scope="col">Notas</th>
+          <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr data-href="events-15.html">
+          <td>28 Nov 2026</td>
+          <td><a href="events-15.html">Comunión de Daniela</a></td>
+          <td><span class="type-badge" data-tint="#2e7d5b">Comunión</span></td>
+          <td>Salón Atlántico</td>
+          <td>Comida</td>
+          <td>60</td>
+          <td class="wrap notes">—</td>
+          <td class="actions-cell">
+            <a class="icon-button" href="events-15.html" title="Ver ficha" aria-label="Ver ficha · Comunión de Daniela"><i class="ti ti-eye" aria-hidden="true"></i></a>
+            
+            <a class="icon-button" href="#" title="Editar" aria-label="Editar · Comunión de Daniela" data-locked=""><i class="ti ti-pencil" aria-hidden="true"></i></a>
+            <form method="post" class="inline-form" data-demo-action="events/15/trash/"><input type="hidden" name="csrfmiddlewaretoken" value="">
+              <button type="submit" class="icon-button danger-ghost" title="A la papelera (se puede restaurar)" aria-label="A la papelera · Comunión de Daniela"><i class="ti ti-trash" aria-hidden="true"></i></button>
+            </form>
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<footer class="demo-footer no-print">
+  <span>Gestión Hostelería &copy; 2026 · <strong>Fernando Vilas Paz</strong></span>
+  <div class="demo-footer-links">
+    <a href="https://github.com/fvilpaz" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/fernando-vilas-paz-1626901a9" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://fvilpaz.github.io/cv/" target="_blank" rel="noopener">CV</a>
+  </div>
+</footer>
+<script src="assets/demo.js"></script>
+</body>
+</html>

@@ -60,3 +60,28 @@ window.DemoStore = (function () {
 
   return { read: read, write: write };
 })();
+
+// Los formularios que SÍ funcionan en la demo (lo que en la app contesta el servidor). Cada pantalla apunta los suyos
+// por su dirección (data-demo-action, la que tendría en la app) y demo.js les pasa el envío; los demás, candado.
+window.DemoActions = (function () {
+  "use strict";
+  var known = [];
+  function add(pattern, handler) { known.push([pattern, handler]); }
+  // null: no es de los que funcionan. Si no, lo que conteste el manejador: "" si ha ido bien o el texto del fallo.
+  function run(form, submitter) {
+    var action = form.dataset.demoAction || "";
+    var found = known.find(function (entry) { return entry[0].test(action); });
+    return found ? found[1](new FormData(form, submitter), action.match(found[0]), form) || "" : null;
+  }
+  // Antes de salir de una página con plano, que el editor termine de guardar (lo hace ~1 s después de cada cambio)
+  function afterSave(action) {
+    var status = document.getElementById("plan-status"), texts = document.getElementById("plan-texts");
+    if (!status || !texts) { action(); return; }
+    var busy = JSON.parse(texts.textContent), tries = 0;
+    (function wait() {
+      var text = status.textContent;
+      if ((text !== busy.saving && text !== busy.unsaved) || tries++ > 40) { action(); } else { setTimeout(wait, 100); }
+    })();
+  }
+  return { add: add, run: run, afterSave: afterSave };
+})();

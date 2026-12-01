@@ -8,7 +8,7 @@
   
   <meta name="theme-color" content="#2f5d8a">
   
-  <title>Cumpleaños · Cumpleaños de Paula (30 años) · Beach Club Marea</title>
+  <title>Plano · Boda de Marta y Álvaro</title>
   <link rel="stylesheet" href="static/core/vendor/tabler-icons/tabler-icons.min.css">
   <link rel="stylesheet" href="static/core/themes.css">
   <link rel="stylesheet" href="static/core/app.css">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="assets/demo.css">
 <script src="assets/store.js"></script>
 </head>
-<body data-demo-view="event">
+<body data-demo-view="plan">
 
 
 
@@ -47,7 +47,7 @@
       <details class="user-menu-group">
         <summary><i class="ti ti-language" aria-hidden="true"></i> Idioma</summary>
         <form method="post" class="theme-list" data-demo-action="language/"><input type="hidden" name="csrfmiddlewaretoken" value="">
-          <input type="hidden" name="next" value="/events/6/">
+          <input type="hidden" name="next" value="/plans/parts/8/">
           <button type="submit" class="secondary" name="language" value="es" lang="es" aria-pressed="true">Español</button><button type="submit" class="secondary" name="language" value="en" lang="en" aria-pressed="false">Inglés</button>
         </form>
       </details>
@@ -72,145 +72,15 @@
 <p class="demo-notice no-print" role="note">Esto es una demo: lo que crees se borrará en 24 h</p>
 
 
-<main class="page wide event-page">
-  
-  <div class="section-header">
-    <span class="section-header-title">Cumpleaños de Paula (30 años)</span>
+<main class="page wide plan-page">
+  <div class="page-head plan-head">
+    <h1>Plano <span class="muted">· Boda de Marta y Álvaro · Cóctel · Terraza Mareira · 5 Dic</span></h1>
     <div class="actions no-print">
-      <a class="button secondary" href="#" data-locked=""><i class="ti ti-pencil" aria-hidden="true"></i> Editar</a>
-      <a class="button secondary" href="events-6-parts.html"><i class="ti ti-list-details" aria-hidden="true"></i> Escaleta y montaje</a>
-      <form method="post" class="inline-form" data-demo-action="events/6/trash/"><input type="hidden" name="csrfmiddlewaretoken" value=""><button type="submit" class="secondary danger-text"><i class="ti ti-trash" aria-hidden="true"></i> Eliminar</button></form>
-      <a class="button secondary" href="events.html"><i class="ti ti-arrow-left" aria-hidden="true"></i> Volver</a>
+      <a class="button secondary" data-flush href="event.html?id=5&amp;parte=8"><i class="ti ti-arrow-left" aria-hidden="true"></i> Volver</a>
     </div>
   </div>
 
-  <div class="event-grid">
-    <section class="panel-card">
-      <div class="section-label">Datos del evento</div>
-      <dl class="data-rows">
-        <div><dt>Fecha</dt><dd>03 Dic 2026</dd></div>
-        <div><dt>Tipo</dt><dd>Cumpleaños</dd></div>
-        <div><dt>Concepto</dt><dd>Cena</dd></div>
-        <div><dt>Personas</dt><dd>30</dd></div>
-        <div><dt>Espacios</dt><dd>Salón Atlántico</dd></div>
-        
-      </dl>
-    </section>
-    <section class="panel-card">
-      <div class="section-label section-label-row">Documentos
-        
-        <details class="upload-menu no-print">
-          <summary class="button secondary"><i class="ti ti-upload" aria-hidden="true"></i> Subir</summary>
-          <form method="post" enctype="multipart/form-data" class="form" data-demo-action="events/6/documents/new/">
-            <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/6/?parte=11">
-            
 
-<div class="field">
-  <label for="id_doc-file">Archivo *</label>
-  <input type="file" name="doc-file" required id="id_doc-file">
-  
-  
-</div>
-
-<div class="field">
-  <label for="id_doc-name">Nombre</label>
-  <input type="text" name="doc-name" maxlength="150" id="id_doc-name">
-  
-  
-</div>
-
-
-            <div class="form-actions"><button type="submit">Subir documento</button></div>
-          </form>
-        </details>
-        
-      </div>
-      
-      <p class="muted">No hay documentos adjuntos.</p>
-      
-    </section>
-  </div>
-
-  
-
-  
-  <div class="section-header section-gap">
-    <span class="section-header-title">Rangos</span>
-    
-    <button type="button" class="secondary no-print" data-toggle="new-station-form"><i class="ti ti-plus" aria-hidden="true"></i> Añadir rango</button>
-    
-  </div>
-  
-  
-  <form method="post" id="new-station-form" class="inline-create no-print" hidden data-demo-action="events/parts/11/stations/new/">
-    <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/6/?parte=11">
-    <input type="hidden" name="station11-position" value="1">
-    <div class="inline-create-field">
-      <label for="new-station">Nombre del rango</label>
-      <input id="new-station" name="station11-name" maxlength="60" required placeholder="Ej: Rango A, Salón principal…">
-    </div>
-    <button type="submit"><i class="ti ti-device-floppy" aria-hidden="true"></i> Guardar</button>
-    <button type="button" class="secondary" data-toggle="new-station-form">Cancelar</button>
-  </form>
-  
-  <div class="station-grid">
-    
-    <div class="panel-card station-card">
-      <div class="station-head"><strong>Rango 1</strong>
-        <form method="post" class="inline-form no-print" data-demo-action="events/stations/9/delete/"><input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/6/?parte=11"><button type="submit" class="ghost-icon note-del" aria-label="Quitar rango · Rango 1"><i class="ti ti-x" aria-hidden="true"></i></button></form>
-      </div>
-      <ul class="member-list">
-        
-        <li id="member-34"><i class="ti ti-user" aria-hidden="true"></i> Iván Pena <span class="muted">Camarero</span>
-          <span class="member-actions no-print">
-            <button type="button" class="ghost-icon" data-toggle="edit-member-34" aria-label="Editar · Iván Pena"><i class="ti ti-pencil" aria-hidden="true"></i></button>
-            <form method="post" class="inline-form" data-demo-action="events/staff/34/delete/"><input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/6/?parte=11"><button type="submit" class="ghost-icon note-del" aria-label="Quitar · Iván Pena"><i class="ti ti-x" aria-hidden="true"></i></button></form>
-          </span>
-          
-          
-          <form method="post" id="edit-member-34" class="member-form member-edit no-print" hidden data-demo-action="events/staff/34/edit/">
-            <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/6/?parte=11">
-            
-            <input name="edit34-role" maxlength="60" value="Camarero" placeholder="Función (opcional)" aria-label="Función">
-            <button type="button" class="secondary" data-toggle="edit-member-34" aria-label="Cancelar"><i class="ti ti-x" aria-hidden="true"></i></button>
-            <button type="submit" aria-label="Guardar"><i class="ti ti-check" aria-hidden="true"></i></button>
-          </form>
-          
-        </li>
-        
-        <li id="member-35"><i class="ti ti-user" aria-hidden="true"></i> Noa Varela <span class="muted">Camarero</span>
-          <span class="member-actions no-print">
-            <button type="button" class="ghost-icon" data-toggle="edit-member-35" aria-label="Editar · Noa Varela"><i class="ti ti-pencil" aria-hidden="true"></i></button>
-            <form method="post" class="inline-form" data-demo-action="events/staff/35/delete/"><input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/6/?parte=11"><button type="submit" class="ghost-icon note-del" aria-label="Quitar · Noa Varela"><i class="ti ti-x" aria-hidden="true"></i></button></form>
-          </span>
-          
-          
-          <form method="post" id="edit-member-35" class="member-form member-edit no-print" hidden data-demo-action="events/staff/35/edit/">
-            <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/6/?parte=11">
-            
-            <input name="edit35-role" maxlength="60" value="Camarero" placeholder="Función (opcional)" aria-label="Función">
-            <button type="button" class="secondary" data-toggle="edit-member-35" aria-label="Cancelar"><i class="ti ti-x" aria-hidden="true"></i></button>
-            <button type="submit" aria-label="Guardar"><i class="ti ti-check" aria-hidden="true"></i></button>
-          </form>
-          
-        </li>
-        
-      </ul>
-      
-      <form method="post" class="member-form no-print" data-demo-action="events/parts/11/staff/new/">
-        <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/6/?parte=11">
-        <input type="hidden" name="staff11-station" value="9">
-        <input name="staff11-external_name" maxlength="100" placeholder="Nombre" aria-label="Nombre" required>
-        <input name="staff11-role" maxlength="60" placeholder="Función (opcional)" aria-label="Función">
-        <button type="submit" aria-label="Añadir a Rango 1"><i class="ti ti-plus" aria-hidden="true"></i></button>
-      </form>
-      
-    </div>
-    
-  </div>
-
-  
-  <div class="section-gap">
   
   <div class="section-header plan-section-head">
     <span class="section-header-title">Plano del evento</span>
@@ -221,13 +91,13 @@
       <a class="button secondary" data-flush href="#" data-locked=""><i class="ti ti-table" aria-hidden="true"></i> Editar mesas</a>
     </div>
   </div>
-  <div id="plan-editor" data-save-url="demo-api/plans/parts/11/save/?plan=5" data-plan-id="5" data-can-edit="1" data-table-url="demo-api/plans/parts/11/tables/UID/data/" data-file-name="plano-cumpleanos-de-paula-30-anos-cena">
+  <div id="plan-editor" data-save-url="demo-api/plans/parts/8/save/?plan=2" data-plan-id="2" data-can-edit="1" data-table-url="demo-api/plans/parts/8/tables/UID/data/" data-file-name="plano-boda-de-marta-y-alvaro-coctel">
     <input type="hidden" name="csrfmiddlewaretoken" value="">
     
     <nav class="plan-tabs no-print" aria-label="Planos de este bloque">
-      <a class="chip-link selected" data-flush href="events-6-parte-11-plan-5.html" aria-current="page">Plano 1</a>
+      <a class="chip-link selected" data-flush href="plan.html?parte=8&amp;plan=2" aria-current="page">Plano 1</a>
       
-      <form method="post" class="inline-form" data-flush data-demo-action="plans/parts/11/plans/new/"><input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/6/?parte=11"><button type="submit" class="secondary" title="Otro plano para este bloque">＋ Plano</button></form>
+      <form method="post" class="inline-form" data-flush data-demo-action="plans/parts/8/plans/new/"><input type="hidden" name="csrfmiddlewaretoken" value=""><button type="submit" class="secondary" title="Otro plano para este bloque">＋ Plano</button></form>
       <button type="button" class="secondary" data-open="plan-rename-dialog">Renombrar</button>
       
       
@@ -330,7 +200,9 @@
         <div class="info-field"><label for="table-station">Rango</label><select name="station" id="table-station">
   <option value="" selected>— Sin rango —</option>
 
-  <option value="9">Rango 1</option>
+  <option value="3">Rango 1</option>
+
+  <option value="4">Rango 2</option>
 
 </select></div>
         <div class="info-field"><label for="table-guests">Pax totales</label><input type="number" name="guests" value="0" min="0" max="999" inputmode="numeric" placeholder="0" id="table-guests"></div>
@@ -354,16 +226,16 @@
   </dialog>
   
   <dialog id="plan-rename-dialog" class="dialog">
-    <form method="post" class="form" data-flush data-demo-action="plans/5/rename/">
-      <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/6/?parte=11">
+    <form method="post" class="form" data-flush data-demo-action="plans/2/rename/">
+      <input type="hidden" name="csrfmiddlewaretoken" value="">
       <div class="field"><label for="plan-rename-name">Nombre del plano</label>
         <input id="plan-rename-name" name="name" maxlength="40" value="Plano 1" required></div>
       <div class="form-actions"><button type="submit">Guardar</button><button type="submit" formmethod="dialog" class="secondary">Cancelar</button></div>
     </form>
   </dialog>
   <dialog id="plan-delete-dialog" class="dialog">
-    <form method="post" class="form" data-demo-action="plans/5/delete/">
-      <input type="hidden" name="csrfmiddlewaretoken" value=""><input type="hidden" name="next" value="/events/6/?parte=11">
+    <form method="post" class="form" data-demo-action="plans/2/delete/">
+      <input type="hidden" name="csrfmiddlewaretoken" value="">
       <p>¿Borrar este plano con todo lo que tiene? <strong></strong></p>
       <div class="form-actions"><button type="submit" class="danger">Borrar plano</button><button type="submit" formmethod="dialog" class="secondary">Cancelar</button></div>
     </form>
@@ -410,15 +282,14 @@
       <button type="button" class="secondary" id="plan-preview-close">Cerrar</button>
     </div>
   </dialog>
-</div>
-  
-  
+
 </main>
 <script src="static/demo-data.js"></script>
 <script src="assets/events.js"></script>
+<script src="assets/event.js"></script>
 
 <img id="plan-print-img" class="plan-print-img" alt="">
-<script id="plan-data" type="application/json">{"width": 1200, "height": 750, "items": [{"uid": "demo-0", "kind": "rect_table", "name": "Mesa 1", "x": 330.0, "y": 370.0, "angle": 0.0, "scale_x": 1.5, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-1", "kind": "rect_table", "name": "Mesa 2", "x": 465.0, "y": 370.0, "angle": 0.0, "scale_x": 1.5, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-2", "kind": "rect_table", "name": "Mesa 3", "x": 600.0, "y": 370.0, "angle": 0.0, "scale_x": 1.5, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-3", "kind": "rect_table", "name": "Mesa 4", "x": 735.0, "y": 370.0, "angle": 0.0, "scale_x": 1.5, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-4", "kind": "rect_table", "name": "Mesa 5", "x": 870.0, "y": 370.0, "angle": 0.0, "scale_x": 1.5, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-5", "kind": "entrance", "name": "Entrada", "x": 90.0, "y": 680.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#10b981", "shape": []}, {"uid": "demo-6", "kind": "bar", "name": "Barra", "x": 1060.0, "y": 120.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#f59e0b", "shape": []}], "info": {"demo-0": {"guests": 6, "meat": 2, "fish": 3, "vegetarian": 1, "children": 0, "coeliac": 1, "allergic": 0, "notes": "", "station": 9}, "demo-1": {"guests": 6, "meat": 3, "fish": 3, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": 9}, "demo-2": {"guests": 6, "meat": 3, "fish": 3, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": 9}, "demo-3": {"guests": 6, "meat": 3, "fish": 3, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": 9}, "demo-4": {"guests": 6, "meat": 3, "fish": 3, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": 9}}}</script>
+<script id="plan-data" type="application/json">{"width": 1200, "height": 750, "items": [{"uid": "demo-0", "kind": "bar", "name": "Barra", "x": 1060.0, "y": 120.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#f59e0b", "shape": []}, {"uid": "demo-1", "kind": "entrance", "name": "Entrada", "x": 90.0, "y": 680.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#10b981", "shape": []}, {"uid": "demo-2", "kind": "staff_entrance", "name": "Entrada camareros", "x": 1110.0, "y": 680.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#10b981", "shape": []}, {"uid": "demo-3", "kind": "dj", "name": "", "x": 600.0, "y": 80.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#f97316", "shape": []}, {"uid": "demo-4", "kind": "cocktail_table", "name": "Alta 1", "x": 200.0, "y": 220.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-5", "kind": "cocktail_table", "name": "Alta 2", "x": 350.0, "y": 220.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-6", "kind": "cocktail_table", "name": "Alta 3", "x": 500.0, "y": 220.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-7", "kind": "cocktail_table", "name": "Alta 4", "x": 650.0, "y": 220.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-8", "kind": "cocktail_table", "name": "Alta 5", "x": 800.0, "y": 220.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-9", "kind": "cocktail_table", "name": "Alta 6", "x": 950.0, "y": 220.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-10", "kind": "cocktail_table", "name": "Alta 7", "x": 200.0, "y": 350.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-11", "kind": "cocktail_table", "name": "Alta 8", "x": 350.0, "y": 350.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-12", "kind": "cocktail_table", "name": "Alta 9", "x": 500.0, "y": 350.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-13", "kind": "cocktail_table", "name": "Alta 10", "x": 650.0, "y": 350.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-14", "kind": "cocktail_table", "name": "Alta 11", "x": 800.0, "y": 350.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-15", "kind": "cocktail_table", "name": "Alta 12", "x": 950.0, "y": 350.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-16", "kind": "cocktail_table", "name": "Alta 13", "x": 200.0, "y": 480.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-17", "kind": "cocktail_table", "name": "Alta 14", "x": 350.0, "y": 480.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-18", "kind": "cocktail_table", "name": "Alta 15", "x": 500.0, "y": 480.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-19", "kind": "cocktail_table", "name": "Alta 16", "x": 650.0, "y": 480.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-20", "kind": "cocktail_table", "name": "Alta 17", "x": 800.0, "y": 480.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-21", "kind": "cocktail_table", "name": "Alta 18", "x": 950.0, "y": 480.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-22", "kind": "cocktail_table", "name": "Alta 19", "x": 200.0, "y": 610.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}, {"uid": "demo-23", "kind": "cocktail_table", "name": "Alta 20", "x": 350.0, "y": 610.0, "angle": 0.0, "scale_x": 1.0, "scale_y": 1.0, "color": "#3b82f6", "shape": []}], "info": {"demo-4": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-5": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-6": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-7": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-8": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-9": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-10": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-11": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-12": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-13": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-14": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-15": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-16": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-17": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-18": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-19": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-20": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-21": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-22": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}, "demo-23": {"guests": 0, "meat": 0, "fish": 0, "vegetarian": 0, "children": 0, "coeliac": 0, "allergic": 0, "notes": "", "station": null}}}</script>
 <script id="plan-texts" type="application/json">{"base": {"round_table": "Mesa", "rect_table": "Mesa", "cocktail_table": "C\u00f3ctel", "stage": "Escenario", "bar": "Barra", "zone": "\u00c1rea", "dj": "DJ", "tv": "T.V", "text": "Texto", "entrance": "Entrada", "exit": "Salida", "staff_entrance": "Entrada camareros", "staff_exit": "Salida camareros"}, "saving": "Guardando\u2026", "saved": "\u2713 Guardado", "unsaved": "\u25cf Sin guardar", "error": "\u2717 No se ha guardado", "place": "Toca el plano donde quieras colocarlo", "leave": "Hay cambios sin guardar.", "cell_pick_table": "Primero toca una tabla para seleccionarla", "copied": "Copiado (%(n)s)", "copy_first": "Primero copia algo", "paste_where": "Toca el plano donde quieras pegar", "cell_pick_two": "Toca 2 o m\u00e1s celdas de la tabla (se marcan en rojo) y vuelve a pulsar", "cell_pick_one": "Toca una celda de la tabla (se marca en rojo) y vuelve a pulsar"}</script>
 <script src="static/floorplans/vendor/fabric.min.js"></script>
 <script src="static/floorplans/vendor/jspdf.umd.min.js"></script>

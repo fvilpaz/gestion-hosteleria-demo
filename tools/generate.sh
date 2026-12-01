@@ -41,6 +41,9 @@ docker start -a "$WEB"
 docker cp "$WEB:/tmp/site/." "$TMP/site"
 test -s "$TMP/site/index.html"
 
+# Las fichas tal como las pinta Django: solo para las pruebas (tools/ref no se sube, ver .gitignore)
+rm -rf "${HERE:?}/tools/ref"
+mv "$TMP/site/_ref" "$HERE/tools/ref"
 # Sustituye SOLO lo generado: las páginas de la raíz y static/ (lo escrito a mano vive en assets/ y tools/)
 rm -rf "${HERE:?}/static"
 rm -f "$HERE"/*.html

@@ -1,5 +1,16 @@
 # SESSIONS — gestion-hosteleria-demo (lo último arriba)
 
+## 1-dic-2026 — 5b: la ficha y el plano de cualquier bloque (Opus)
+**Publicada** la demo (con el «súbelo» de Nando, estado 1–4 + 5a): repo público y GitHub Pages; la portada ya sirve
+para freeCodeCamp.
+**Hecho:** las 67 fichas y planos fijos pasan a dos plantillas, `event.html?id=…&parte=…&plan=…` y `plan.html?parte=…`,
+que `assets/event.js` rellena desde los datos (fechas cerca de hoy). Rangos y gente funcionan como en la app (añadir,
+editar, quitar; al quitar un rango, su gente y sus mesas quedan sin rango). `plan.js` toma el dibujo de cualquier
+bloque desde los datos; los formularios que funcionan se apuntan en `DemoActions` (`store.js`) y, si hay plano, esperan
+a que termine de guardar. Control: las 67 páginas de Django (`tools/ref`) iguales a las de la demo el día de generar;
+sin `event.js`, distinta. 50/50; pasos 1–4, salto y 5a repetidos sin fallos.
+**Siguiente:** 5c, nuevo evento, editar y papelera.
+
 ## 1-dic-2026 — 5a: Eventos desde datos (Opus)
 **Decidido (Nando, «me quedo con todos tus consejos»):** Eventos se pinta en el navegador desde datos, con fechas
 relativas a hoy; papelera como la app; el panel incluye lo creado. Paso 5 en 5a–5e (~1.000 líneas, el doble de lo

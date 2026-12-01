@@ -43,8 +43,12 @@
     if (method === "dialog") { return; }
     event.preventDefault();
     event.stopImmediatePropagation();
-    if (window.DemoPlan && window.DemoPlan.submit(event.target)) { return; }  // los del plano sí funcionan
-    showLocked(submitter || event.target);
+    var answer = window.DemoActions.run(event.target, submitter);  // los del plano y los de la ficha sí funcionan
+    if (answer === null) { showLocked(submitter || event.target); return; }
+    if (answer) {  // no se ha guardado: el motivo, sobre el botón
+      var box = (submitter || event.target).getBoundingClientRect();
+      showBubble(answer, box.left + box.width / 2, box.top, event.target.closest("dialog"), 4000);
+    }
   }, true);
 
   document.addEventListener("click", function (event) {
@@ -58,7 +62,7 @@
     // Filas que abren su ficha: app.js solo navega a rutas que empiezan por «/» y aquí son relativas
     var row = event.target.closest("tr[data-href]");
     if (row && !event.target.closest("a, button, form, input, select, textarea, summary, label")) {
-      if (/^[\w-]+\.html$/.test(row.dataset.href)) { window.location.href = row.dataset.href; }
+      if (/^[\w-]+\.html(\?[\w=&%.-]*)?$/.test(row.dataset.href)) { window.location.href = row.dataset.href; }
     }
   }, true);
 

@@ -19,6 +19,10 @@ window.DemoEvents = (function () {
     var p = value.split("-");
     return p[2] + " " + MONTHS[Number(p[1]) - 1] + " " + p[0];
   }
+  function dayMonth(value) {  // date:"j M": «3 Dic»
+    var p = value.split("-");
+    return Number(p[2]) + " " + MONTHS[Number(p[1]) - 1];
+  }
 
   // ── Catálogos ──
   function byId(list) { var map = {}; list.forEach(function (item) { map[item.id] = item; }); return map; }
@@ -41,11 +45,42 @@ window.DemoEvents = (function () {
     return Array.isArray(saved) ? saved : samples();
   }
   function active() { return all().filter(function (event) { return !event.deleted; }); }
+  function find(id) { return active().find(function (event) { return String(event.id) === String(id); }) || null; }
+  function isSample(event) { return D.events.some(function (sample) { return sample.id === event.id; }); }
+
+  // ── Cambiar: el primer cambio guarda la lista entera (con las fechas de ese día) y desde ahí se trabaja sobre ella ──
+  // `edit` recibe la lista y el almacén; devuelve el texto del fallo si no se puede (entonces no se guarda nada).
+  function change(edit) {
+    var store = window.DemoStore.read();
+    var events = Array.isArray(store.events) ? store.events : samples();
+    var error = edit(events, store);
+    if (error) { return error; }
+    store.events = events;
+    return window.DemoStore.write(store) ? "" : "No se ha guardado: el navegador no deja guardar más datos.";
+  }
+  // Números nuevos que no chocan con los de los ejemplos (rangos, gente, bloques...: el plano los guarda como números)
+  function newId(store) { return 100000 + store.next++; }
+  function partById(events, id) {
+    for (var i = 0; i < events.length; i++) {
+      var part = events[i].parts.find(function (p) { return String(p.id) === String(id); });
+      if (part && !events[i].deleted) { return part; }
+    }
+    return null;
+  }
+
+  // Los planos de ejemplo de un bloque (el dibujo con el que se generó la demo), por orden
+  function samplePlans(partId) {
+    for (var i = 0; i < D.events.length; i++) {
+      var part = D.events[i].parts.find(function (p) { return String(p.id) === String(partId); });
+      if (part) { return part.plans.slice().sort(function (a, b) { return a.position - b.position || a.id - b.id; }); }
+    }
+    return [];
+  }
 
   // Lo que la app calcula para la lista (EventListView)
   function partsInOrder(event) {
     return event.parts.slice().sort(function (a, b) {
-      return a.date < b.date ? -1 : a.date > b.date ? 1 : a.start < b.start ? -1 : a.start > b.start ? 1 : 0;
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : a.start < b.start ? -1 : a.start > b.start ? 1 : a.id - b.id;
     });
   }
   function unique(values) { return values.filter(function (v, i) { return values.indexOf(v) === i; }); }
@@ -90,7 +125,7 @@ window.DemoEvents = (function () {
   function truncate(text, size) {  // como truncatechars de Django
     return text.length > size ? text.slice(0, size - 1) + "…" : text;
   }
-  function detailUrl(event) { return "events-" + event.id + ".html"; }
+  function detailUrl(event) { return "event.html?id=" + event.id; }
 
   function listRow(row) {
     var event = row.event, type = types[event.event_type], name = event.client_name, url = detailUrl(event);
@@ -130,5 +165,11 @@ window.DemoEvents = (function () {
   var view = document.body.dataset.demoView;
   if (view === "events") { renderList(document.body.dataset.demoPast === "1"); }
 
-  return { all: all, active: active, listing: listing, today: today, inDays: inDays };
+  return {
+    all: all, active: active, find: find, isSample: isSample, listing: listing, today: today, inDays: inDays,
+    partsInOrder: partsInOrder, summary: summary, unique: unique, samplePlans: samplePlans,
+    change: change, newId: newId, partById: partById,
+    h: h, icon: icon, shortDate: shortDate, dayMonth: dayMonth, detailUrl: detailUrl, STATUS: STATUS,
+    types: types, partTypes: partTypes, spaces: spaces, employees: byId(D.employees),
+  };
 })();

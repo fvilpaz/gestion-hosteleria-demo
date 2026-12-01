@@ -75,17 +75,37 @@ def page_name(path, query):
     return slug + "".join(f"-{key}-{value}" for key, value in query) + ".html"
 
 
+# La ficha de un evento y el plano de un bloque son UNA página cada una (event.html y plan.html): el navegador las pinta
+# desde los datos (assets/event.js). Qué evento, bloque y plano va en la dirección, siempre en este orden.
+TEMPLATES = {r"/events/(\d+)/": ("event.html", "id"), r"/plans/parts/(\d+)/": ("plan.html", "parte")}
+template_source = {}  # página de la app con la que se hace cada plantilla (la elige main())
+
+
+def template_link(path, query, current):
+    for pattern, (page, key) in TEMPLATES.items():
+        found = re.fullmatch(pattern, path)
+        if found:
+            values = dict(query)
+            keys = [(key, found[1]), ("parte", values.get("parte")), ("plan", values.get("plan"))]
+            back = link(values["next"], current) if values.get("next") else None
+            unique = list(dict(k for k in keys if k[1]).items())  # en plan.html, «parte» ya es la del camino
+            return page + "?" + urlencode(unique + ([("next", back)] if back and back != "#" else []))
+    return None
+
+
 def link(url, current):
     """El archivo estático de un enlace interno, o None si esa pantalla no está en la demo."""
     parts = urlsplit(urljoin(BASE + current, url))
     if not any(re.fullmatch(pattern, parts.path) for pattern in ALLOWED):
         return None
-    query = sorted((k, v) for k, v in parse_qsl(parts.query) if k != "next")
+    full = parse_qsl(parts.query)
+    query = sorted((k, v) for k, v in full if k != "next")
     path = parts.path + (f"?{urlencode(query)}" if query else "")
-    if path not in seen:
+    if path not in seen:  # las fichas y los planos también se piden: de ellos salen enlaces y las referencias
         seen.add(path)
         pending.append((path, page_name(parts.path, query)))
-    return page_name(parts.path, query) + (f"#{parts.fragment}" if parts.fragment else "")
+    target = template_link(parts.path, full, current) or page_name(parts.path, query)
+    return target + (f"#{parts.fragment}" if parts.fragment else "")
 
 
 class Rewriter(HTMLParser):
@@ -146,7 +166,8 @@ class Rewriter(HTMLParser):
             self.out.append(FOOTER)
         self.out.append(f"</{tag}>")
         if tag == "main":  # con la página ya leída y ANTES que el plano (plan.js y editor.js van después)
-            self.out.append('\n<script src="static/demo-data.js"></script>\n<script src="assets/events.js"></script>')
+            self.out.append('\n<script src="static/demo-data.js"></script>\n<script src="assets/events.js"></script>'
+                            '\n<script src="assets/event.js"></script>')
         if tag == "header" and self.topbar:  # el aviso de las 24 h, justo debajo de la barra de arriba
             self.out.append(NOTICE)
             self.topbar = False
@@ -254,7 +275,16 @@ def main():
     client = Client()
     client.force_login(user, backend="django.contrib.auth.backends.ModelBackend")
     (OUT / "static").mkdir(parents=True)
+    (OUT / "_ref").mkdir()
+    # Las plantillas salen del primer bloque con rangos y plano (así traen todas las piezas que hay que rellenar)
+    from events.models import EventPart
+    part = (EventPart.objects.filter(event__deleted_at__isnull=True, floor_plans__isnull=False, stations__isnull=False)
+            .order_by("event_id", "date", "start_time", "pk").first())
+    template_source.update({f"/events/{part.event_id}/?parte={part.pk}": "event.html",
+                            f"/plans/parts/{part.pk}/": "plan.html"})
     link("/", "/")
+    for path in template_source:
+        link(path, "/")
     pages = 0
     while pending:
         path, name = pending.popleft()
@@ -272,6 +302,12 @@ def main():
             raise SystemExit(f"{name}: tiene plano pero no se ha puesto assets/plan.js")
         if html.count('class="demo-notice') != 1 or "assets/store.js" not in html or "assets/events.js" not in html:
             raise SystemExit(f"{name}: le falta el aviso de las 24 h o assets/store.js")
+        if any(re.fullmatch(pattern, path.partition("?")[0]) for pattern in TEMPLATES):
+            # Ficha o plano: tal como lo pinta Django, solo para comparar (tools/ref, fuera de git). Uno es la plantilla.
+            (OUT / "_ref" / name).write_text(html, encoding="utf-8")
+            if path not in template_source:
+                continue
+            name = template_source[path]
         (OUT / name).write_text(html, encoding="utf-8")
         pages += 1
     (OUT / "static" / "theme.css").write_bytes(client.get("/theme.css").content)

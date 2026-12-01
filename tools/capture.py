@@ -84,7 +84,8 @@ def page_name(path, query):
 TEMPLATES = {r"/events/(\d+)/": ("event.html", "id"), r"/plans/parts/(\d+)/": ("plan.html", "parte"),
              r"/events/(\d+)/edit/": ("event-edit.html", "id"), r"/events/(\d+)/purge/": ("event-purge.html", "id"),
              r"/events/(\d+)/parts/": ("event-parts.html", "id"), r"/events/(\d+)/parts/new/": ("part-new.html", "id"),
-             r"/events/parts/(\d+)/edit/": ("part-edit.html", "parte")}
+             r"/events/parts/(\d+)/edit/": ("part-edit.html", "parte"), r"/": ("index.html", None)}
+QUERY_KEYS = {"index.html": ["day", "zone"]}  # las del panel; las demás, «parte» y «plan»
 template_source = {}  # página de la app con la que se hace cada plantilla (la elige main())
 
 
@@ -93,10 +94,11 @@ def template_link(path, query, current):
         found = re.fullmatch(pattern, path)
         if found:
             values = dict(query)
-            keys = [(key, found[1]), ("parte", values.get("parte")), ("plan", values.get("plan"))]
+            keys = ([(key, found[1])] if key else []) + [(k, values.get(k)) for k in QUERY_KEYS.get(page, ["parte", "plan"])]
             back = link(values["next"], current) if values.get("next") else None
             unique = list(dict(k for k in keys if k[1]).items())  # en plan.html, «parte» ya es la del camino
-            return page + "?" + urlencode(unique + ([("next", back)] if back and back != "#" else []))
+            query_text = urlencode(unique + ([("next", back)] if back and back != "#" else []))
+            return page + ("?" + query_text if query_text else "")
     return None
 
 
@@ -175,7 +177,7 @@ class Rewriter(HTMLParser):
         if tag == "main":  # con la página ya leída y ANTES que el plano (plan.js y editor.js van después)
             self.out.append('\n<script src="static/demo-data.js"></script>\n<script src="assets/events.js"></script>'
                             '\n<script src="assets/event.js"></script>\n<script src="assets/manage.js"></script>'
-                            '\n<script src="assets/parts.js"></script>')
+                            '\n<script src="assets/parts.js"></script>\n<script src="assets/dashboard.js"></script>')
         if tag == "header" and self.topbar:  # el aviso de las 24 h, justo debajo de la barra de arriba
             self.out.append(NOTICE)
             self.topbar = False
@@ -374,7 +376,7 @@ def main():
                             f"/plans/parts/{part.pk}/": "plan.html", f"/events/{part.event_id}/edit/": "event-edit.html",
                             f"/events/{part.event_id}/parts/": "event-parts.html",
                             f"/events/{part.event_id}/parts/new/": "part-new.html",
-                            f"/events/parts/{part.pk}/edit/": "part-edit.html"})
+                            f"/events/parts/{part.pk}/edit/": "part-edit.html", "/": "index.html"})
     link("/", "/")
     for path in template_source:
         link(path, "/")

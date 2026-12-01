@@ -6,12 +6,12 @@
 | 2 | El candado en lo que no está disponible y el aviso del plano cerrado | Sonnet | ✅ |
 | 3 | El plano funcionando: dibujar, datos de mesa y guardar | Sonnet | ✅ |
 | 4 | Las 24 horas y el aviso | Sonnet | ✅ |
-| 5 | Crear y editar eventos y sus partes, con su plano (Eventos se pinta desde datos, fechas relativas a hoy) | **Opus** | 🔲 |
+| 5 | Crear y editar eventos y sus partes, con su plano (Eventos se pinta desde datos, fechas relativas a hoy) | **Opus** | ✅ |
 | 5a | Datos de ejemplo exportados y la lista de eventos pintada desde ellos | Opus | ✅ |
 | 5b | Ficha del evento: bloques, rangos y camareros, plano de cualquier bloque | Opus | ✅ |
 | 5c | Nuevo evento, editar y papelera (enviar, restaurar, borrar del todo) | Opus | ✅ |
 | 5d | Escaleta y montaje: bloques, servicios, equipo, montaje listo y avisos | Opus | ✅ |
-| 5e | Panel: próximos días, zonas y contadores con lo creado | Opus | 🔲 |
+| 5e | Panel: próximos días, zonas y contadores con lo creado | Opus | ✅ |
 | 6 | Resumen y exportación: se entra, y al ejecutar sale el candado | Sonnet | 🔲 |
 | 7 | Revisión final (tablet y móvil), portada 1200×800 y publicación | **Opus** | 🔲 |
 
@@ -21,11 +21,14 @@
 - **Con el dedo, el doble toque no abre «Nombre»** (con ratón sí). Pasaba igual antes del arreglo. Visto solo con táctil
   simulado; el botón «Nombre» sí está. Anotado en la app para probarlo en una tablet de verdad.
 - ✅ (1-dic) Un **bloque sin plano** se porta como en la app: «Plano 1» sin «Renombrar» hasta que se dibuja algo.
-- **Candado provisional:** hasta sus pasos, también lo enseñan
+- **Candado provisional:** hasta el paso 6, también lo enseñan
   y resumen y «Editar mesas» (6).
 - **Exportar aún funciona:** en «Vista previa», imagen, PDF e imprimir ejecutan de verdad; el candado llega en el paso 6.
-- **Fechas de los ejemplos:** la lista, las fichas, los planos y la escaleta ya salen cerca de hoy. Sigue fijo al día
-  de generar el panel (5e).
+- ✅ (1-dic) **Fechas de los ejemplos:** todo lo de Eventos y «Próximos días» del panel sale cerca de hoy.
+- **Lo demás del panel es la foto del día en que se generó** (y tiene candado): el saludo ya se calcula, pero agenda,
+  turnos, personal, vacaciones, puntos de venta y los avisos de cumpleaños o contratos llevan las fechas de ese día.
+  Si molesta, regenerar la demo (`bash tools/generate.sh`) o pintarlos también desde datos.
+- Si el visitante manda todos los eventos a la papelera, la app enseñaría «Primeros pasos»; la demo no (es un caso raro).
 - ✅ (1-dic) **Comentarios del CSS y JavaScript** copiados de la app, que mencionan apps de referencia y decisiones
   internas: a Nando no le importa que se publiquen. Se quedan.
 - El tiempo del panel no sale (en la app lo pide el servidor).

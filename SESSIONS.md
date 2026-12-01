@@ -1,5 +1,14 @@
 # SESSIONS — gestion-hosteleria-demo (lo último arriba)
 
+## 1-dic-2026 — 5e: el panel (Opus). Paso 5 terminado
+**Hecho:** el panel pasa a una plantilla (`index.html?day=…&zone=…`) que `assets/dashboard.js` rellena desde los datos:
+la tira de próximos días (60 días, personas sin repetir por evento), el día elegido por zonas con las tarjetas de
+montaje del 5d (que vuelven a ese día) y los módulos «Calendario» (esta semana) y «Eventos» (este mes y los próximos),
+con lo creado por el visitante y sin cancelados ni papelera. Control: las 16 versiones del panel de Django iguales;
+sin `dashboard.js`, distinta. 13/13; las anteriores repetidas sin fallos.
+**Queda (anotado en PLAN):** lo demás del panel es la foto del día de generar.
+**Siguiente:** paso 6 (Sonnet): resumen de mesas y exportar/imprimir con candado al ejecutar.
+
 ## 1-dic-2026 — 5d: escaleta y montaje (Opus)
 **Hecho:** «Escaleta y montaje» (`event-parts.html?id=`), añadir y cambiar bloque (`part-new.html?id=`,
 `part-edit.html?parte=`) desde datos, con `assets/parts.js`: la tarjeta de montaje de la app con sus avisos (choque de

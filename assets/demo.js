@@ -43,6 +43,7 @@
     if (method === "dialog") { return; }
     event.preventDefault();
     event.stopImmediatePropagation();
+    if (window.DemoPlan && window.DemoPlan.submit(event.target)) { return; }  // los del plano sí funcionan
     showLocked(submitter || event.target);
   }, true);
 

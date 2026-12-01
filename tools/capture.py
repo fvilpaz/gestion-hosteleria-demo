@@ -90,6 +90,8 @@ class Rewriter(HTMLParser):
 
     def tag(self, tag, attrs, end):
         new = dict(attrs)
+        if tag == "script" and new.get("src", "").endswith("/floorplans/editor.js"):
+            self.out.append('<script src="assets/plan.js"></script>\n')  # tiene que ir ANTES que el editor
         if tag == "link" and new.get("rel") in ("manifest", "apple-touch-icon"):
             return  # la demo no es instalable
         if tag == "input" and new.get("name") == "csrfmiddlewaretoken":
@@ -184,6 +186,8 @@ def main():
         leftover = re.search(r'\s(?:href|src|action|data-href|data-[a-z-]*url)="/[^"]*"', html)
         if leftover:
             raise SystemExit(f"{name}: queda una ruta absoluta: {leftover.group()}")
+        if 'id="plan-editor"' in html and "assets/plan.js" not in html:
+            raise SystemExit(f"{name}: tiene plano pero no se ha puesto assets/plan.js")
         (OUT / name).write_text(html, encoding="utf-8")
         pages += 1
     (OUT / "static" / "theme.css").write_bytes(client.get("/theme.css").content)

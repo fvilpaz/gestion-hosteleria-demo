@@ -1,5 +1,16 @@
 # SESSIONS — gestion-hosteleria-demo (lo último arriba)
 
+## 1-dic-2026 — paso 3: el plano guarda en el navegador (Sonnet)
+**Hecho:** `assets/plan.js` contesta a las dos peticiones del editor con las reglas del servidor (casilla vacía = 0,
+enteros de 0 a 999, datos que se pierden al borrar y vuelven con «deshacer») y hace plano nuevo, renombrar y borrar. El
+generador lo pone delante de `editor.js` en las 67 páginas con plano (única diferencia en lo generado). 40/40 en navegador
+sin red; pasos 1 y 2 repetidos (39/39 en el 2).
+**Corregido en las pruebas:** creaba una ventana «Borrar plano» que la página ya traía (solo faltaba el botón).
+**Encontrado, sin arreglar:** la mesa salta al arrastrarla sin tocarla antes (ver PLAN). No lo detectaban las pruebas con
+ratón porque recalculaban las coordenadas **después** de pulsar.
+**Aprendido:** una prueba tiene que apuntar como una persona: las coordenadas se fijan antes de tocar.
+**Siguiente:** decidir lo del salto; paso 4, las 24 horas y el aviso.
+
 ## 1-dic-2026 — paso 2: candado y aviso del plano cerrado (Sonnet)
 **Hecho:** `assets/demo.js` y `demo.css`: un globo común para «🔒 No disponible en la demo» (enlaces cerrados,
 formularios y «Subir» documentos) y para el plano cerrado. 38/38 en navegador sin red, con ratón y con dedo simulado

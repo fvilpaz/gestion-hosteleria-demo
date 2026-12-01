@@ -1,5 +1,16 @@
 # SESSIONS — gestion-hosteleria-demo (lo último arriba)
 
+## 1-dic-2026 — 5d: escaleta y montaje (Opus)
+**Hecho:** «Escaleta y montaje» (`event-parts.html?id=`), añadir y cambiar bloque (`part-new.html?id=`,
+`part-edit.html?parte=`) desde datos, con `assets/parts.js`: la tarjeta de montaje de la app con sus avisos (choque de
+espacio, aforo, «Día X de N», quién libra ese día), servicios, rangos, gente (del personal o extra, uno de los dos),
+«montaje listo» y quitar bloque (con sus planos), con las comprobaciones y mensajes de la app. Las acciones de rangos y
+gente de la ficha pasan a `parts.js` (vuelven a donde dice «next», como la app). Los días libres se cuentan desde el día
+en que se fijaron las fechas guardadas (`base`). El generador saca también una variante (montaje listo, gente sin rango,
+un extra, alguien que libra, un servicio con detalles y todas las notas) en una transacción que se deshace.
+Control: las 36 pantallas de Django y la variante, iguales. 33/33; las anteriores repetidas sin fallos.
+**Siguiente:** 5e, el panel.
+
 ## 1-dic-2026 — 5c: nuevo evento, editar y papelera (Opus)
 **Decidido (Nando, al irse a comer):** hacer 5c, 5d y 5e con Opus y subir cada uno al terminarlo.
 **Hecho:** `assets/manage.js`: nuevo evento y editar con las comprobaciones y los mensajes de la app (obligatorio,

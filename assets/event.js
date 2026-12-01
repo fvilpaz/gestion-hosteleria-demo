@@ -8,11 +8,9 @@
   if (!E || (view !== "event" && view !== "plan")) { return; }
   var h = E.h, icon = E.icon;
   var params = new URLSearchParams(window.location.search);
-  var next = /^[\w-]+\.html(\?[\w=&%.-]*)?$/.test(params.get("next") || "") ? params.get("next") : "";  // solo de aquí
+  var next = E.safeNext(params.get("next"));  // solo pantallas de la demo
   var main = document.querySelector("main");
-  var ADD_ERROR = "No se ha añadido: revisa los datos marcados.";
-  var EDIT_ERROR = "No se ha guardado: el nombre no puede quedar vacío.";
-  var GONE = "Ya no existe: recarga la página.";
+  var returnUrl = "";  // a dónde vuelven los formularios de la ficha (el «next» de la app); lo fija renderEvent
 
   // ── Piezas ──
   function url(page, keys) {  // en el mismo orden que tools/capture.py
@@ -20,16 +18,12 @@
       return k[0] + "=" + encodeURIComponent(k[1]);
     }).join("&");
   }
-  function hidden(name) { return h("input", { type: "hidden", name: name, value: "" }); }
-  function postForm(attrs, children, noNext) {  // como los de la app: con sus campos ocultos (aquí vacíos)
+  function hidden(name, value) { return h("input", { type: "hidden", name: name, value: value || "" }); }
+  function postForm(attrs, children, noNext) {  // como los de la app: con sus campos ocultos
     attrs.method = "post";
-    return h("form", attrs, [hidden("csrfmiddlewaretoken"), noNext ? null : hidden("next")].concat(children));
+    return h("form", attrs, [hidden("csrfmiddlewaretoken"), noNext ? null : hidden("next", returnUrl)].concat(children));
   }
-  function lines(text) {  // como linebreaksbr
-    var out = [];
-    text.split(/\r\n|\r|\n/).forEach(function (line, i) { if (i) { out.push(h("br")); } out.push(line); });
-    return out;
-  }
+  var lines = E.lines;
   function slugify(text) {  // como slugify de Django
     return text.normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^\w\s-]/g, "")
       .replace(/[-\s]+/g, "-").replace(/^[-_]+|[-_]+$/g, "");
@@ -138,6 +132,8 @@
     if (!event) { notFound("Este evento no existe o está en la papelera."); return null; }
     var parts = E.partsInOrder(event), info = E.summary(event), type = E.types[event.event_type];
     var part = parts.find(function (p) { return String(p.id) === params.get("parte"); }) || parts[0] || null;
+    // Como el return_url de la app: la ficha con ese bloque (y sin plano: vuelve al principal)
+    returnUrl = part ? url("event.html", [["id", event.id], ["parte", part.id], ["next", next]]) : "";
     var site = document.title.split(" · ").pop();
     document.title = type.name + " · " + event.client_name + " · " + site;
 
@@ -145,9 +141,7 @@
     if (event.status !== "confirmed") {
       title.push(" ", h("span", { "class": "status-badge " + event.status }, [E.STATUS[event.status]]));
     }
-    // «Escaleta y montaje»: la de los ejemplos ya está; la de un evento nuevo llega en el paso 5d
-    var partsLink = E.isSample(event) ? { href: "events-" + event.id + "-parts.html" } : { href: "#", "data-locked": "" };
-    partsLink["class"] = "button secondary";
+    var partsLink = { "class": "button secondary", href: "event-parts.html?id=" + event.id };
     main.querySelector(":scope > .section-header").replaceWith(h("div", { "class": "section-header" }, [
       h("span", { "class": "section-header-title" }, title),
       h("div", { "class": "actions no-print" }, [
@@ -212,97 +206,6 @@
     return found;
   }
 
-  var shown = view === "event" ? renderEvent() : renderPlan();
-  if (!shown || view !== "event") { return; }
-
-  // ── Rangos y gente de la ficha: lo que en la app contesta el servidor ──
-  var here = url("event.html", [["id", shown.event.id], ["parte", shown.part.id], ["next", next]]);
-  function done(error) {  // como la app: guardado, vuelve a la ficha (con el plano principal, como su return_url)
-    if (error) { return error; }
-    window.DemoActions.afterSave(function () { window.location.assign(here); });
-    return "";
-  }
-  function text(form, name) { return String(form.get(name) || "").trim(); }  // Django quita los espacios
-  function findMember(events, id) {
-    for (var i = 0; i < events.length; i++) {
-      if (events[i].deleted) { continue; }
-      for (var j = 0; j < events[i].parts.length; j++) {
-        var part = events[i].parts[j];
-        var member = part.staff.find(function (m) { return String(m.id) === id; });
-        if (member) { return { part: part, member: member }; }
-      }
-    }
-    return null;
-  }
-  // Un rango que se quita deja sus mesas «sin rango», también en los planos (en la app, SET_NULL)
-  function clearStation(store, partId, stationId) {
-    E.samplePlans(partId).forEach(function (plan) {
-      var key = partId + ":" + plan.id;
-      var uses = Object.keys(plan.info).some(function (uid) { return plan.info[uid].station === stationId; });
-      if (!store.plans[key] && uses) { store.plans[key] = JSON.parse(JSON.stringify({ items: plan.items, info: plan.info })); }
-    });
-    Object.keys(store.plans).forEach(function (key) {
-      if (key.split(":")[0] !== String(partId)) { return; }
-      var info = store.plans[key].info;
-      Object.keys(info).forEach(function (uid) { if (info[uid].station === stationId) { info[uid].station = null; } });
-    });
-  }
-
-  var add = window.DemoActions.add;
-  add(/^events\/parts\/(\d+)\/stations\/new\/$/, function (form, m) {
-    var name = text(form, "station" + m[1] + "-name"), position = Number(text(form, "station" + m[1] + "-position"));
-    if (!name || name.length > 60 || !Number.isInteger(position) || position < 0 || position > 32767) { return ADD_ERROR; }
-    return done(E.change(function (events, store) {
-      var part = E.partById(events, m[1]);
-      if (!part) { return GONE; }
-      part.stations.push({ id: E.newId(store), name: name, position: position });
-    }));
-  });
-  add(/^events\/stations\/(\d+)\/delete\/$/, function (form, m) {
-    var id = Number(m[1]);
-    return done(E.change(function (events, store) {
-      var part = null;
-      events.forEach(function (event) {
-        event.parts.forEach(function (p) { if (!event.deleted && p.stations.some(function (s) { return s.id === id; })) { part = p; } });
-      });
-      if (!part) { return GONE; }
-      part.stations = part.stations.filter(function (s) { return s.id !== id; });
-      part.staff.forEach(function (member) { if (member.station === id) { member.station = null; } });
-      clearStation(store, part.id, id);
-    }));
-  });
-  add(/^events\/parts\/(\d+)\/staff\/new\/$/, function (form, m) {
-    var prefix = "staff" + m[1] + "-", name = text(form, prefix + "external_name"), role = text(form, prefix + "role");
-    var station = text(form, prefix + "station");
-    if (!name || name.length > 100 || role.length > 60) { return ADD_ERROR; }
-    return done(E.change(function (events, store) {
-      var part = E.partById(events, m[1]);
-      if (!part) { return GONE; }
-      var chosen = station ? part.stations.find(function (s) { return String(s.id) === station; }) : null;
-      if (station && !chosen) { return ADD_ERROR; }  // un rango de otro bloque: la app tampoco lo acepta
-      part.staff.push({ id: E.newId(store), employee: null, external_name: name, role: role, station: chosen ? chosen.id : null });
-    }));
-  });
-  add(/^events\/staff\/(\d+)\/edit\/$/, function (form, m) {
-    var prefix = "edit" + m[1] + "-";
-    return done(E.change(function (events) {
-      var found = findMember(events, m[1]);
-      if (!found) { return GONE; }
-      var role = text(form, prefix + "role");
-      if (!found.member.employee) {  // el nombre solo se cambia a un extra de fuera
-        var name = text(form, prefix + "external_name");
-        if (!name || name.length > 100) { return EDIT_ERROR; }
-        found.member.external_name = name;
-      }
-      if (role.length > 60) { return EDIT_ERROR; }
-      found.member.role = role;
-    }));
-  });
-  add(/^events\/staff\/(\d+)\/delete\/$/, function (form, m) {
-    return done(E.change(function (events) {
-      var found = findMember(events, m[1]);
-      if (!found) { return GONE; }
-      found.part.staff = found.part.staff.filter(function (member) { return member !== found.member; });
-    }));
-  });
+  // Los formularios de rangos y gente los contesta assets/parts.js (los mismos que en «Escaleta y montaje»)
+  if (view === "event") { renderEvent(); } else { renderPlan(); }
 })();

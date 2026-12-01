@@ -25,7 +25,8 @@ APP_STATIC = Path("/app/staticfiles")
 BASE = "http://demo.invalid"
 # Solo estas pantallas se generan; cualquier otro enlace interno queda marcado como cerrado (data-locked)
 ALLOWED = [r"/", r"/events/", r"/events/\d+/", r"/events/\d+/parts/", r"/plans/parts/\d+/", r"/events/new/",
-           r"/events/trash/", r"/events/\d+/edit/", r"/events/\d+/purge/"]
+           r"/events/trash/", r"/events/\d+/edit/", r"/events/\d+/purge/", r"/events/\d+/parts/new/",
+           r"/events/parts/\d+/edit/"]
 # Cambios en las COPIAS del JavaScript. En fvilpaz.github.io todas las apps comparten almacenamiento: prefijo ghd_.
 # Cada texto tiene que existir: si la app cambia, la generación falla en vez de publicar algo a medias.
 JS_CHANGES = {
@@ -53,7 +54,8 @@ FOOTER = """<footer class="demo-footer no-print">
 """
 
 VIEWS = [(r"/events/new/", "new"), (r"/events/trash/", "trash"), (r"/events/\d+/edit/", "edit"),
-         (r"/events/\d+/purge/", "purge"), (r"/", "index"), (r"/events/", "events"), (r"/events/\d+/", "event"), (r"/events/\d+/parts/", "parts"),
+         (r"/events/\d+/purge/", "purge"), (r"/events/\d+/parts/new/", "part-new"),
+         (r"/events/parts/\d+/edit/", "part-edit"), (r"/", "index"), (r"/events/", "events"), (r"/events/\d+/", "event"), (r"/events/\d+/parts/", "parts"),
          (r"/plans/parts/\d+/", "plan")]
 NOTICE = """
 <p class="demo-notice no-print" role="note">Esto es una demo: lo que crees se borrará en 24 h</p>"""
@@ -80,7 +82,9 @@ def page_name(path, query):
 # La ficha de un evento y el plano de un bloque son UNA página cada una (event.html y plan.html): el navegador las pinta
 # desde los datos (assets/event.js). Qué evento, bloque y plano va en la dirección, siempre en este orden.
 TEMPLATES = {r"/events/(\d+)/": ("event.html", "id"), r"/plans/parts/(\d+)/": ("plan.html", "parte"),
-             r"/events/(\d+)/edit/": ("event-edit.html", "id"), r"/events/(\d+)/purge/": ("event-purge.html", "id")}
+             r"/events/(\d+)/edit/": ("event-edit.html", "id"), r"/events/(\d+)/purge/": ("event-purge.html", "id"),
+             r"/events/(\d+)/parts/": ("event-parts.html", "id"), r"/events/(\d+)/parts/new/": ("part-new.html", "id"),
+             r"/events/parts/(\d+)/edit/": ("part-edit.html", "parte")}
 template_source = {}  # página de la app con la que se hace cada plantilla (la elige main())
 
 
@@ -170,7 +174,8 @@ class Rewriter(HTMLParser):
         self.out.append(f"</{tag}>")
         if tag == "main":  # con la página ya leída y ANTES que el plano (plan.js y editor.js van después)
             self.out.append('\n<script src="static/demo-data.js"></script>\n<script src="assets/events.js"></script>'
-                            '\n<script src="assets/event.js"></script>\n<script src="assets/manage.js"></script>')
+                            '\n<script src="assets/event.js"></script>\n<script src="assets/manage.js"></script>'
+                            '\n<script src="assets/parts.js"></script>')
         if tag == "header" and self.topbar:  # el aviso de las 24 h, justo debajo de la barra de arriba
             self.out.append(NOTICE)
             self.topbar = False
@@ -313,6 +318,48 @@ def capture_trashed(client, event_id):
     return 1
 
 
+def capture_variant(client, user, part_id):
+    """Lo que los ejemplos no traen, para comparar «Escaleta y montaje»: montaje listo, un rango quitado (su gente
+    queda suelta), un extra de fuera, un servicio con detalles y todas las notas. Dentro de una transacción que se
+    deshace: los datos de la demo no cambian. Lo hecho se apunta en un JSON para repetirlo en el navegador."""
+    import json
+
+    from django.db import transaction
+    from django.utils import timezone
+
+    from events.models import EventPart, EventStaff, PartService, ServiceType
+
+    with transaction.atomic():
+        part = EventPart.objects.get(pk=part_id)
+        notes = {"furniture_notes": "Mesas altas y sofás", "setup": "Barra a la izquierda\nDJ al fondo",
+                 "av_notes": "Micro inalámbrico", "fb_notes": "Cava de bienvenida", "housekeeping_notes": "Limpiar a las 18:00",
+                 "breakdown_minutes": 45}
+        for name, value in notes.items():
+            setattr(part, name, value)
+        part.setup_ready, part.setup_ready_by, part.setup_ready_at = True, user, timezone.now()
+        part.save()
+        removed = part.stations.order_by("position", "pk").first()
+        removed_pk = removed.pk  # después de borrarlo ya no lo tiene
+        removed.delete()
+        kept = part.stations.order_by("position", "pk").first()
+        extra = EventStaff.objects.create(part=part, external_name="Extra de prueba", role="", station=kept)
+        from scheduling.models import Shift  # alguien del personal que ese día libra: sale «ese día: …»
+        free = (Shift.objects.filter(date=part.date, status__counts_as_work=False)
+                .exclude(employee__in=part.staff.exclude(employee=None).values("employee")).order_by("employee_id").first())
+        resting = EventStaff.objects.create(part=part, employee=free.employee, role="Apoyo", station=kept)
+        service = PartService.objects.create(part=part, service_type=ServiceType.objects.order_by("pk").last(),
+                                             details="Dos pantallas")
+        (OUT / "_ref" / "variante.json").write_text(json.dumps({
+            "part": part.pk, "event": part.event_id, "notes": notes, "ready_at": part.setup_ready_at.isoformat(),
+            "removed_station": removed_pk, "extra": {"id": extra.pk, "station": kept.pk},
+            "resting": {"id": resting.pk, "employee": free.employee_id, "station": kept.pk},
+            "service": {"id": service.pk, "service_type": service.service_type_id, "details": service.details},
+        }), encoding="utf-8")
+        page = capture(client, f"/events/{part.event_id}/parts/", "events-parts-variante.html")
+        (OUT / "_ref" / "events-parts-variante.html").write_text(page, encoding="utf-8")
+        transaction.set_rollback(True)
+
+
 def main():
     user = get_user_model().objects.create_superuser("demo", password=None, first_name="Demo")
     client = Client()
@@ -324,7 +371,10 @@ def main():
     part = (EventPart.objects.filter(event__deleted_at__isnull=True, floor_plans__isnull=False, stations__isnull=False)
             .order_by("event_id", "date", "start_time", "pk").first())
     template_source.update({f"/events/{part.event_id}/?parte={part.pk}": "event.html",
-                            f"/plans/parts/{part.pk}/": "plan.html", f"/events/{part.event_id}/edit/": "event-edit.html"})
+                            f"/plans/parts/{part.pk}/": "plan.html", f"/events/{part.event_id}/edit/": "event-edit.html",
+                            f"/events/{part.event_id}/parts/": "event-parts.html",
+                            f"/events/{part.event_id}/parts/new/": "part-new.html",
+                            f"/events/parts/{part.pk}/edit/": "part-edit.html"})
     link("/", "/")
     for path in template_source:
         link(path, "/")
@@ -342,6 +392,7 @@ def main():
         (OUT / name).write_text(html, encoding="utf-8")
         pages += 1
     pages += capture_trashed(client, part.event_id)
+    capture_variant(client, user, part.pk)
     (OUT / "static" / "theme.css").write_bytes(client.get("/theme.css").content)
     copy_static()
     exported = export_data()

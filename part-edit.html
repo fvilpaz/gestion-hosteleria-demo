@@ -1,0 +1,276 @@
+<!doctype html>
+
+<html lang="es" data-site-theme="claro" data-theme="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <meta name="theme-color" content="#2f5d8a">
+  
+  <title>Beach Club Marea</title>
+  <link rel="stylesheet" href="static/core/vendor/tabler-icons/tabler-icons.min.css">
+  <link rel="stylesheet" href="static/core/themes.css">
+  <link rel="stylesheet" href="static/core/app.css">
+  <link rel="stylesheet" href="static/theme.css">
+  <script src="static/core/app.js"></script>
+<link rel="stylesheet" href="assets/demo.css">
+<script src="assets/store.js"></script>
+</head>
+<body data-demo-view="part-edit">
+
+
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-avatar" aria-hidden="true">BE</span>
+    <span class="brand-text"><strong>Beach Club Marea</strong><span class="city">Estepona</span></span>
+  </a>
+  <details class="plan-menu user-menu">
+    <summary class="user-button" aria-label="Menú">
+      <span class="user-avatar" aria-hidden="true">D</span>
+    </summary>
+    <div class="plan-menu-list user-menu-list">
+      
+      <div class="user-menu-head">
+        <strong class="user-menu-name"><i class="ti ti-user-circle" aria-hidden="true"></i> Demo</strong>
+      </div>
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-palette" aria-hidden="true"></i> Tema</summary>
+        <div class="theme-list">
+          <button type="button" class="secondary" data-theme-choice="claro">☀️ Claro</button><button type="button" class="secondary" data-theme-choice="mint">🌿 Mint</button><button type="button" class="secondary" data-theme-choice="barbie">💗 Barbie</button><button type="button" class="secondary" data-theme-choice="lino">🌾 Lino</button><button type="button" class="secondary" data-theme-choice="bn">🔳 Blanco y negro</button><button type="button" class="secondary" data-theme-choice="oscuro">🌙 Oscuro</button><button type="button" class="secondary" data-theme-choice="dracula">🧛 Drácula</button><button type="button" class="secondary" data-theme-choice="cyberpunk">⚡ Cyberpunk</button><button type="button" class="secondary" data-theme-choice="carbon">🖤 Carbón</button><button type="button" class="secondary" data-theme-choice="neon">💠 Neón</button>
+        </div>
+      </details>
+      
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-language" aria-hidden="true"></i> Idioma</summary>
+        <form method="post" class="theme-list" data-demo-action="language/"><input type="hidden" name="csrfmiddlewaretoken" value="">
+          <input type="hidden" name="next" value="/events/parts/8/edit/">
+          <button type="submit" class="secondary" name="language" value="es" lang="es" aria-pressed="true">Español</button><button type="submit" class="secondary" name="language" value="en" lang="en" aria-pressed="false">Inglés</button>
+        </form>
+      </details>
+      <hr class="user-menu-sep">
+      
+      <details class="user-menu-group">
+        <summary><i class="ti ti-settings" aria-hidden="true"></i> Gestión</summary>
+        <a href="#" data-locked=""><i class="ti ti-history" aria-hidden="true"></i> Historial de cambios</a>
+        
+        <a href="#" data-locked=""><i class="ti ti-adjustments" aria-hidden="true"></i> Ajustes</a>
+        <a href="#" data-locked=""><i class="ti ti-users" aria-hidden="true"></i> Usuarios</a>
+        <a href="#" data-locked=""><i class="ti ti-download" aria-hidden="true"></i> Copias de seguridad</a>
+        <a href="#" data-locked=""><i class="ti ti-shield" aria-hidden="true"></i> Administración</a>
+        
+      </details>
+      
+      <hr class="user-menu-sep">
+      <form method="post" data-demo-action="logout/"><input type="hidden" name="csrfmiddlewaretoken" value=""><button type="submit" class="user-menu-logout"><i class="ti ti-logout" aria-hidden="true"></i> Cerrar sesión</button></form>
+    </div>
+  </details>
+</header>
+<p class="demo-notice no-print" role="note">Esto es una demo: lo que crees se borrará en 24 h</p>
+
+
+<main class="page narrow">
+  <h1>Cambiar bloque <span class="muted">· Boda de Marta y Álvaro</span></h1>
+  <form method="post" class="form" data-demo-action="events/parts/8/edit/"><input type="hidden" name="csrfmiddlewaretoken" value="">
+    
+    
+    <fieldset class="field-group">
+      <legend>Cuándo y dónde</legend>
+      
+      <div class="field">
+        <label for="id_part_type">Bloque *</label>
+        <select name="part_type" required id="id_part_type">
+  <option value="">---------</option>
+
+  <option value="1" selected>Cóctel</option>
+
+  <option value="2">Finger</option>
+
+  <option value="3">Comida</option>
+
+  <option value="4">Cena</option>
+
+  <option value="5">Barra libre</option>
+
+</select>
+        
+        
+      </div>
+      
+      <div class="field">
+        <label for="id_date">Día *</label>
+        <input type="date" name="date" value="2026-12-05" required id="id_date">
+        
+        
+      </div>
+      
+      <div class="field">
+        <label for="id_start_time">Inicio *</label>
+        <input type="time" name="start_time" value="13:00" required id="id_start_time">
+        
+        
+      </div>
+      
+      <div class="field">
+        <label for="id_end_time">Fin *</label>
+        <input type="time" name="end_time" value="14:30" required aria-describedby="id_end_time_helptext" id="id_end_time">
+        <small class="help">Si es anterior al inicio, termina al día siguiente.</small>
+        
+      </div>
+      
+      <div class="field">
+        <label for="id_space">Espacio *</label>
+        <select name="space" required id="id_space">
+  <option value="">---------</option>
+
+  <option value="1">Barra Levante</option>
+
+  <option value="2" selected>Terraza Mareira</option>
+
+  <option value="3">Kiosko Arena</option>
+
+  <option value="4">Salón Atlántico</option>
+
+</select>
+        
+        
+      </div>
+      
+      <div class="field">
+        <label for="id_setup_type">Tipo de montaje</label>
+        <select name="setup_type" id="id_setup_type">
+  <option value="">---------</option>
+
+  <option value="1">🎭 Teatro</option>
+
+  <option value="2">🏫 Escuela</option>
+
+  <option value="3">🏛️ Forma U</option>
+
+  <option value="4">🍽️ Banquete</option>
+
+  <option value="5" selected>🥂 Cóctel</option>
+
+  <option value="6">👑 Imperial</option>
+
+  <option value="7">🧩 Workshop</option>
+
+</select>
+        
+        
+      </div>
+      
+      <div class="field">
+        <label for="id_guests">Personas *</label>
+        <input type="number" name="guests" value="120" min="0" required id="id_guests">
+        
+        
+      </div>
+      
+    </fieldset>
+    
+    <fieldset class="field-group">
+      <legend>Plan operativo de sala</legend>
+      
+      <div class="field">
+        <label for="id_furniture_notes">Mobiliario (resumen)</label>
+        <input type="text" name="furniture_notes" maxlength="200" id="id_furniture_notes">
+        
+        
+      </div>
+      
+      <div class="field">
+        <label for="id_setup">Montaje y distribución</label>
+        <textarea name="setup" cols="40" rows="2" id="id_setup">
+</textarea>
+        
+        
+      </div>
+      
+      <div class="field">
+        <label for="id_av_notes">SSTT y audiovisuales</label>
+        <textarea name="av_notes" cols="40" rows="2" id="id_av_notes">
+</textarea>
+        
+        
+      </div>
+      
+      <div class="field">
+        <label for="id_fb_notes">Comida y bebida</label>
+        <textarea name="fb_notes" cols="40" rows="2" id="id_fb_notes">
+</textarea>
+        
+        
+      </div>
+      
+      <div class="field">
+        <label for="id_menu_notes">Menú completo</label>
+        <textarea name="menu_notes" cols="40" rows="4" id="id_menu_notes">
+</textarea>
+        
+        
+      </div>
+      
+      <div class="field">
+        <label for="id_dietary_notes">Alérgenos y dietas</label>
+        <textarea name="dietary_notes" cols="40" rows="2" aria-describedby="id_dietary_notes_helptext" id="id_dietary_notes">
+3 sin gluten, 2 vegetariano</textarea>
+        <small class="help">Solo lo necesario (datos de salud), p. ej. «2 sin gluten».</small>
+        
+      </div>
+      
+      <div class="field">
+        <label for="id_housekeeping_notes">Pisos, AURA y timing</label>
+        <textarea name="housekeeping_notes" cols="40" rows="2" id="id_housekeeping_notes">
+</textarea>
+        
+        
+      </div>
+      
+    </fieldset>
+    
+    <fieldset class="field-group">
+      <legend>Tiempos de montaje</legend>
+      
+      <div class="field">
+        <label for="id_setup_minutes">Minutos de montaje</label>
+        <input type="number" name="setup_minutes" value="60" min="0" id="id_setup_minutes">
+        
+        
+      </div>
+      
+      <div class="field">
+        <label for="id_breakdown_minutes">Minutos de desmontaje</label>
+        <input type="number" name="breakdown_minutes" value="30" min="0" id="id_breakdown_minutes">
+        
+        
+      </div>
+      
+    </fieldset>
+    
+    <div class="form-actions">
+      <button type="submit">Guardar</button>
+      <a class="button secondary" href="event.html?id=5">Cancelar</a>
+    </div>
+  </form>
+</main>
+<script src="static/demo-data.js"></script>
+<script src="assets/events.js"></script>
+<script src="assets/event.js"></script>
+<script src="assets/manage.js"></script>
+<script src="assets/parts.js"></script>
+
+<footer class="demo-footer no-print">
+  <span>Gestión Hostelería &copy; 2026 · <strong>Fernando Vilas Paz</strong></span>
+  <div class="demo-footer-links">
+    <a href="https://github.com/fvilpaz" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/fernando-vilas-paz-1626901a9" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://fvilpaz.github.io/cv/" target="_blank" rel="noopener">CV</a>
+  </div>
+</footer>
+<script src="assets/demo.js"></script>
+</body>
+</html>

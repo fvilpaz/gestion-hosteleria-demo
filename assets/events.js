@@ -19,6 +19,20 @@ window.DemoEvents = (function () {
     var p = value.split("-");
     return p[2] + " " + MONTHS[Number(p[1]) - 1] + " " + p[0];
   }
+  function addDays(value, n) {
+    var p = value.split("-");
+    return iso(new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + n));
+  }
+  // Quién no trabaja cada día ({fecha: {persona: «Libre»}}), contado desde el mismo día que las fechas de los eventos
+  function daysOff() {
+    var store = window.DemoStore.read();
+    var base = Array.isArray(store.events) && store.base ? store.base : today(), map = {};
+    D.days_off.forEach(function (o) {
+      var day = addDays(base, o.day);
+      (map[day] = map[day] || {})[o.employee] = o.status;
+    });
+    return map;
+  }
   function dayMonth(value) {  // date:"j M": «3 Dic»
     var p = value.split("-");
     return Number(p[2]) + " " + MONTHS[Number(p[1]) - 1];
@@ -52,7 +66,9 @@ window.DemoEvents = (function () {
   // `edit` recibe la lista y el almacén; devuelve el texto del fallo si no se puede (entonces no se guarda nada).
   function change(edit) {
     var store = window.DemoStore.read();
-    var events = Array.isArray(store.events) ? store.events : samples();
+    var copying = !Array.isArray(store.events);
+    var events = copying ? samples() : store.events;
+    if (copying) { store.base = today(); }  // el día al que se fijaron las fechas (los días libres van con ellas)
     var error = edit(events, store);
     if (error) { return error; }
     store.events = events;
@@ -165,11 +181,98 @@ window.DemoEvents = (function () {
   var view = document.body.dataset.demoView;
   if (view === "events") { renderList(document.body.dataset.demoPast === "1"); }
 
+  // ── Lo común de los formularios que funcionan (manage.js, parts.js, event.js) ──
+  var FLASH = "ghd_flash";  // los «messages» de Django: en sessionStorage (de esta pestaña; no es «lo que crea» nadie)
+  function flash(text, tag) {
+    try { window.sessionStorage.setItem(FLASH, JSON.stringify({ text: text, tag: tag || "success" })); } catch (err) { /* sin aviso */ }
+  }
+  function message(text, tag) {  // como la lista de mensajes de core/_topbar.html (bajo el aviso de las 24 h)
+    var old = document.querySelector("ul.messages");
+    if (old) { old.remove(); }
+    var anchor = document.querySelector(".demo-notice") || document.querySelector("header.topbar");
+    if (anchor && text) {
+      anchor.after(h("ul", { "class": "messages" }, [h("li", { "class": "message " + (tag || "success"), role: "status" }, [text])]));
+    }
+  }
+  (function showFlash() {  // el que dejó la pantalla anterior, una sola vez
+    var saved = null;
+    try {
+      saved = JSON.parse(window.sessionStorage.getItem(FLASH));
+      window.sessionStorage.removeItem(FLASH);
+    } catch (err) { /* nada que enseñar */ }
+    if (saved && typeof saved.text === "string") {
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () { message(saved.text, saved.tag); });
+      } else { message(saved.text, saved.tag); }
+    }
+  })();
+  function go(url, text) {  // como el redirect de la app; si hay un plano en la página, que termine de guardar
+    if (text) { flash(text); }
+    window.DemoActions.afterSave(function () { window.location.assign(url); });
+    return "";
+  }
+  var PAGE = /^[\w-]+\.html(\?[\w=&%.-]*)?$/;
+  function safeNext(value) { return PAGE.test(value || "") ? value : ""; }  // «next»: solo pantallas de la demo
+  // Los fallos junto a cada campo, como core/_form_fields.html (y los de todo el formulario arriba, en <p class="error">)
+  function showErrors(formEl, errors) {
+    formEl.querySelectorAll(":scope > p.error").forEach(function (old) { old.remove(); });
+    formEl.querySelectorAll(".field").forEach(function (field) {
+      field.classList.remove("has-error");
+      field.querySelectorAll("small.error").forEach(function (old) { old.remove(); });
+      var input = field.querySelector("[name]"), name = input && input.name.replace(/^[a-z]+\d+-/, "");
+      if (input && errors[name]) {
+        field.classList.add("has-error");
+        field.appendChild(h("small", { "class": "error" }, [errors[name]]));
+      }
+    });
+    if (errors.__all__) {
+      var first = formEl.querySelector(".field, fieldset");
+      formEl.insertBefore(h("p", { "class": "error", role: "alert" }, [errors.__all__]), first);
+    }
+    var wrong = formEl.querySelector(".has-error [name]");
+    if (wrong) { wrong.focus(); }
+  }
+  function lines(text) {  // como linebreaksbr
+    var out = [];
+    String(text).split(/\r\n|\r|\n/).forEach(function (line, i) { if (i) { out.push(h("br")); } out.push(line); });
+    return out;
+  }
+  // Comprobaciones de los campos de Django, con sus mensajes en castellano
+  var MSG = {
+    required: "Este campo es obligatorio.", choice: "Escoja una opción válida. Esa opción no está entre las disponibles.",
+    integer: "Introduzca un número entero.", date: "Introduzca una fecha válida.", time: "Introduzca una hora válida.",
+    min: function (n) { return "Asegúrese de que este valor es mayor o igual a " + n + "."; },
+    max: function (n) { return "Asegúrese de que este valor es menor o igual a " + n + "."; },
+    length: function (n, has) { return "Asegúrese de que este valor tenga como máximo " + n + " caracteres (tiene " + has + ")."; },
+  };
+  function validDate(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    if (!m) { return false; }
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return d.getFullYear() === Number(m[1]) && d.getMonth() === Number(m[2]) - 1 && d.getDate() === Number(m[3]);
+  }
+  function validTime(value) {  // «HH:MM» (o con segundos); se guarda como «HH:MM»
+    var m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(value);
+    return m && Number(m[1]) < 24 && Number(m[2]) < 60 && (!m[3] || Number(m[3]) < 60)
+      ? (m[1].length === 1 ? "0" : "") + m[1] + ":" + m[2] : null;
+  }
+  function number(value, min, max) {  // {value} o {error}; "" es «vacío»
+    if (value === "") { return { value: null }; }
+    if (!/^[-+]?\d+$/.test(value)) { return { error: MSG.integer }; }
+    var n = Number(value);
+    if (n < min) { return { error: MSG.min(min) }; }
+    if (max !== undefined && n > max) { return { error: MSG.max(max) }; }
+    return { value: n };
+  }
+
   return {
     all: all, active: active, find: find, isSample: isSample, listing: listing, today: today, inDays: inDays,
     partsInOrder: partsInOrder, summary: summary, unique: unique, samplePlans: samplePlans,
     change: change, newId: newId, partById: partById,
     h: h, icon: icon, shortDate: shortDate, dayMonth: dayMonth, detailUrl: detailUrl, STATUS: STATUS,
-    types: types, partTypes: partTypes, spaces: spaces, employees: byId(D.employees),
+    types: types, partTypes: partTypes, spaces: spaces, employees: byId(D.employees), setupTypes: byId(D.setup_types),
+    serviceTypes: byId(D.service_types), data: D,
+    daysOff: daysOff, addDays: addDays, flash: flash, message: message, go: go, safeNext: safeNext, showErrors: showErrors, lines: lines,
+    MSG: MSG, validDate: validDate, validTime: validTime, number: number,
   };
 })();

@@ -10,27 +10,7 @@
   var params = new URLSearchParams(window.location.search);
   var GONE = "Ya no existe: recarga la página.";
 
-  // ── Avisos (los «messages» de Django): se apuntan al hacer algo y salen en la pantalla siguiente, una vez ──
-  var FLASH = "ghd_flash";  // en sessionStorage: es de esta pestaña y no es «lo que crea» el visitante
-  function flash(text) {
-    try { window.sessionStorage.setItem(FLASH, JSON.stringify(text)); } catch (err) { /* sin aviso */ }
-  }
-  (function showFlash() {
-    var text = null;
-    try {
-      text = JSON.parse(window.sessionStorage.getItem(FLASH));
-      window.sessionStorage.removeItem(FLASH);
-    } catch (err) { /* nada que enseñar */ }
-    var anchor = document.querySelector(".demo-notice") || document.querySelector("header.topbar");
-    if (typeof text === "string" && text && anchor) {
-      anchor.after(h("ul", { "class": "messages" }, [h("li", { "class": "message success", role: "status" }, [text])]));
-    }
-  })();
-  function go(url, text) {  // como el redirect de la app; si hay un plano en la página, que termine de guardar
-    if (text) { flash(text); }
-    window.DemoActions.afterSave(function () { window.location.assign(url); });
-    return "";
-  }
+  var go = E.go;  // los avisos de la app («Evento restaurado.») y volver: events.js
   function notFound(text, back, label) {
     main.replaceChildren(h("h1", {}, [text]),
       h("p", {}, [h("a", { "class": "button secondary", href: back }, [icon("arrow-left"), " " + label])]));
@@ -73,17 +53,7 @@
     return Object.keys(errors).length ? { errors: errors } : { values: values };
   }
   function showErrors(formEl, errors) {  // como core/_form_fields.html al volver con fallos
-    formEl.querySelectorAll(".field").forEach(function (field) {
-      field.classList.remove("has-error");
-      field.querySelectorAll("small.error").forEach(function (old) { old.remove(); });
-      var input = field.querySelector("[name]"), error = input && errors[input.name];
-      if (error) {
-        field.classList.add("has-error");
-        field.appendChild(h("small", { "class": "error" }, [error]));
-      }
-    });
-    var first = formEl.querySelector(".has-error [name]");
-    if (first) { first.focus(); }
+    E.showErrors(formEl, errors);
     return "";
   }
 

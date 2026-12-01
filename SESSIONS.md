@@ -1,5 +1,14 @@
 # SESSIONS — gestion-hosteleria-demo (lo último arriba)
 
+## 1-dic-2026 — arreglado el salto de la mesa (Sonnet)
+**Hecho:** la franja de colores se queda como está mientras dura el toque en el plano (`demo.js`, `demo.css`). Control
+sin el arreglo: 0/10; con él, 10/10 (ordenador, tablet, móvil y una pantalla tan alta que no se desplaza) y 36/36 en
+total. Pasos 1, 2 (39/39, ya sin tocar la mesa antes de arrastrar) y 3 (40/40) repetidos.
+**Decidido (Nando):** se arregla en la demo; en la app se anota para analizarlo, junto con el aviso del candado.
+**Aprendido:** compensar solo con desplazamiento no vale si la página no se puede desplazar; no mover nada mientras el
+dedo está puesto vale siempre.
+**Siguiente:** paso 4, las 24 horas y el aviso.
+
 ## 1-dic-2026 — paso 3: el plano guarda en el navegador (Sonnet)
 **Hecho:** `assets/plan.js` contesta a las dos peticiones del editor con las reglas del servidor (casilla vacía = 0,
 enteros de 0 a 999, datos que se pierden al borrar y vuelven con «deshacer») y hace plano nuevo, renombrar y borrar. El

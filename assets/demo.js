@@ -80,7 +80,37 @@
     var covers = box.top < button.bottom && box.bottom > button.top && box.left < button.right && box.right > button.left;
     if (hidden || covers) { place(button.left + button.width / 2, button.bottom - move, true); }
   }
-  var wrap = document.getElementById("plan-wrap");
+  var wrap = document.getElementById("plan-wrap"), hinted = false;
+
+  // ── El plano no se mueve bajo el dedo ──────────────────────────────────────────────────────────────────────
+  // Al tocar un objeto, editor.js enseña la franja de colores ENCIMA del plano: el plano bajaba con el dedo puesto y
+  // el objeto saltaba. Mientras dura el toque la franja se queda como estaba; al soltar se pone al día y la página se
+  // desplaza lo mismo, para que el plano siga en su sitio (también entre los dos toques de «doble toque = renombrar»).
+  var colorBar = document.getElementById("plan-colorbar");
+  if (wrap && colorBar) {
+    var pending = null;
+    var release = function () {
+      clearTimeout(pending);
+      var before = wrap.getBoundingClientRect().top;
+      colorBar.classList.remove("demo-hold-hidden", "demo-hold-shown");
+      var move = wrap.getBoundingClientRect().top - before;
+      // Si ha salido el aviso del candado, la página ya está yendo hacia él: no se toca
+      if (move && !hinted) { window.scrollBy({ top: move, behavior: "instant" }); }
+      hinted = false;
+    };
+    wrap.addEventListener("pointerdown", function (event) {
+      if (!event.isPrimary || !event.target.closest(".canvas-container")) { return; }
+      release();  // por si quedaba el toque anterior a medio soltar
+      colorBar.classList.add(colorBar.hidden ? "demo-hold-hidden" : "demo-hold-shown");
+    }, true);
+    ["pointerup", "pointercancel"].forEach(function (name) {
+      window.addEventListener(name, function (event) {
+        // Un poco después: editor.js todavía puede cambiar la selección al soltar
+        if (event.isPrimary && /demo-hold/.test(colorBar.className)) { pending = setTimeout(release, 60); }
+      }, true);
+    });
+  }
+
   if (lock && wrap) {
     var start = null;
     wrap.addEventListener("pointerdown", function (event) {
@@ -93,6 +123,7 @@
       if (!start || event.pointerId !== start.id) { return; }
       if (Math.hypot(event.clientX - start.x, event.clientY - start.y) < 12) { return; }  // un toque no es arrastrar
       start = null;
+      hinted = true;
       showPlanHint(event.clientX, event.clientY);
     }, true);
     ["pointerup", "pointercancel"].forEach(function (name) {

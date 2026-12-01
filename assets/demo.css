@@ -10,4 +10,9 @@
 .demo-pulse { outline: 4px solid var(--primary); outline-offset: 2px; animation: demo-pulse .6s ease-in-out infinite alternate; }
 @keyframes demo-pulse { to { outline-offset: 7px; box-shadow: 0 0 0 12px color-mix(in srgb, var(--primary) 25%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .demo-pulse { animation: none; } }
+/* El plano no se mueve bajo el dedo (demo.js): la franja de colores se queda como estaba mientras dura el toque, y
+   el navegador no corrige el desplazamiento por su cuenta (lo haría dos veces) */
+.plan-colorbar.demo-hold-hidden { display: none; }
+.plan-colorbar.demo-hold-shown[hidden] { display: flex; }
+html:has(#plan-editor) { overflow-anchor: none; }
 @media print { .demo-footer, .demo-bubble { display: none; } }

@@ -11,10 +11,10 @@
 | 7 | Revisión final (tablet y móvil), portada 1200×800 y publicación | **Opus** | 🔲 |
 
 ## Pendiente de resolver
-- 🔴 **La mesa salta al arrastrarla sin haberla tocado antes.** Al tocar un objeto aparece la franja de colores **encima**
-  del plano, el plano baja (173 px en horizontal, 214 en tablet vertical, 364 en móvil) con el dedo ya puesto y el objeto
-  salta. Pasa igual sin lo propio de la demo: viene del editor y los estilos de la app. Tocando primero y arrastrando
-  después va bien. Falta decidir cómo y dónde se arregla.
+- ✅ (1-dic) **La mesa saltaba** al arrastrarla sin tocarla antes (la franja de colores empujaba el plano). Arreglado solo
+  en la demo (`assets/demo.js`); en la app queda anotado para analizarlo. Si se arregla allí, quitar el parche de aquí.
+- **Con el dedo, el doble toque no abre «Nombre»** (con ratón sí). Pasaba igual antes del arreglo. Visto solo con táctil
+  simulado; el botón «Nombre» sí está. Anotado en la app para probarlo en una tablet de verdad.
 - Con un plano de un **bloque nuevo** (sin plano todavía) no hay ventana de renombrar: tenerlo en cuenta en el paso 5.
 - **Candado provisional:** hasta sus pasos, también lo enseñan nuevo, editar y papelera de eventos, rangos y «montaje listo» (5),
   y resumen y «Editar mesas» (6).

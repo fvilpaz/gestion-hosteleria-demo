@@ -1,5 +1,16 @@
 # SESSIONS — gestion-hosteleria-demo (lo último arriba)
 
+## 1-dic-2026 — paso 7: revisión en tablet y móvil (Opus)
+**Hecho:** las 15 pantallas en tablet (horizontal y vertical) y móvil (390 y 360) con dedo: nada se sale por la derecha,
+el aviso de 24 h en todas, sin errores ni peticiones fuera. Con el dedo en el móvil: candados (módulo, «Cerrar sesión»,
+«Gestión», «Guardar PDF») enteros en pantalla; crear evento y recargar; vista previa e «Info mesa» caben; «Editar mesas»
+guarda. Privacidad: sin claves, rutas ni datos; 326 enlaces sin rotos; `tools/ref` nunca en git. `audit`: git y Python
+limpios; los avisos de JavaScript son falsos positivos (probado: `__proto__` en la URL no contamina nada). 28/28.
+**Encontrado y arreglado en la app** (y la demo regenerada): el desplegable «Espacio» del plano se cortaba en el móvil.
+**Aprendido:** lo de dentro de un `<details>` cerrado sigue midiendo en `getBoundingClientRect`; para saber si se ve,
+`checkVisibility()`.
+**Siguiente:** subir (con el «súbelo» de Nando) y actualizar la ficha de freeCodeCamp.
+
 ## 1-dic-2026 — paso 6: resumen, «Editar mesas» y exportar con candado (Sonnet)
 **Hecho:** `plan-summary.html` y `plan-tables.html` desde datos (`assets/tables.js`): resumen con rangos, filtro
 «Mostrar» y totales; «Editar mesas» guarda como la app (todas o ninguna, «Mesas guardadas.», casilla vacía = 0).

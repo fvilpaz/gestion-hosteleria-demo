@@ -13,7 +13,7 @@
 | 5d | Escaleta y montaje: bloques, servicios, equipo, montaje listo y avisos | Opus | ✅ |
 | 5e | Panel: próximos días, zonas y contadores con lo creado | Opus | ✅ |
 | 6 | Resumen y exportación: se entra, y al ejecutar sale el candado | Sonnet | ✅ |
-| 7 | Revisión final (tablet y móvil), portada 1200×800 y publicación | **Opus** | 🔲 |
+| 7 | Revisión final (tablet y móvil), portada 1200×800 y publicación | **Opus** | ✅ |
 
 ## Pendiente de resolver
 - ✅ (1-dic) **La mesa saltaba** al arrastrarla sin tocarla antes (la franja de colores empujaba el plano). Arreglado solo
@@ -31,5 +31,7 @@
 - ✅ (1-dic) **Comentarios del CSS y JavaScript** copiados de la app, que mencionan apps de referencia y decisiones
   internas: a Nando no le importa que se publiquen. Se quedan.
 - El tiempo del panel no sale (en la app lo pide el servidor).
+- ✅ (1-dic) En el móvil, el desplegable **«Espacio»** del plano se cortaba por la derecha: arreglado en la app (`app.js`
+  y `app.css`) y la demo regenerada.
 
 ## 💡 Aparcado

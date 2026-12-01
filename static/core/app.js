@@ -184,6 +184,16 @@ window.App = (function () {
     if (event.key === "Escape") { document.querySelectorAll(AUTO_CLOSE).forEach(function (menu) { menu.open = false; }); }
   });
 
+  // Un desplegable cuyo botón queda a la derecha de una pantalla estrecha (móvil) se saldría: se abre hacia la izquierda
+  // («toggle» no sube por el documento: se escucha en la fase de captura)
+  document.addEventListener("toggle", function (event) {
+    var list = event.target.open && event.target.querySelector(".plan-menu-list, .cal-menu-list");
+    if (!list) { return; }
+    list.classList.remove("menu-end");
+    var width = document.documentElement.clientWidth, box = list.getBoundingClientRect();
+    if (box.right > width && event.target.getBoundingClientRect().right >= box.width) { list.classList.add("menu-end"); }
+  }, true);
+
   // App instalable (spec 13): el service worker (core/pwa.py) solo guarda estáticos y avisa sin conexión
   if (false) {  // demo: sin service worker
     window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });

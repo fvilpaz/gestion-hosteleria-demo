@@ -611,6 +611,7 @@ textarea { font: inherit; width: 100%; padding: .5rem 1rem; border: 1px solid va
                                   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
                                   box-shadow: 0 6px 20px rgb(0 0 0 / .18); }
 .plan-menu-list { top: calc(100% + 4px); min-width: 210px; }
+.plan-menu-list.menu-end, .cal-menu-list.menu-end { left: auto; right: 0; }  /* app.js: si se saldría por la derecha */
 .plan-menu-list button { text-align: left; }
 /* Barra de color como la de auryapp (bc-plano-colorbar): etiqueta, colores en fila e «Info mesa» */
 .plan-colorbar[hidden] { display: none; }  /* «display: flex» pesaría más que hidden */

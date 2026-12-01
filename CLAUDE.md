@@ -18,7 +18,7 @@ desde la app real (repositorio privado, hecho en Django) con **datos inventados*
 | Privacidad | Aquí no entra código de servidor, claves ni datos reales. |
 
 ## Qué se escribe a mano y qué se genera
-- **A mano:** `tools/` (generador), `assets/` (lo propio de la demo: `demo.js`, `plan.js` —el «servidor» del plano, que
+- **A mano:** `tools/` (generador), `assets/` (lo propio de la demo: `demo.js`, `store.js` —todo lo que crea el visitante pasa por él: es quien lo caduca a las 24 h—, `plan.js` —el «servidor» del plano, que
   copia las reglas de la app y tiene que cargarse antes que `editor.js`— y `demo.css`) y estos documentos.
 - **Generado (no editar):** los `*.html` de la raíz y `static/`.
 

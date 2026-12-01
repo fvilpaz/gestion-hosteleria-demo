@@ -5,7 +5,7 @@
 | 1 | Panel y pantallas de Eventos y plano, generados desde la app | Sonnet | ✅ |
 | 2 | El candado en lo que no está disponible y el aviso del plano cerrado | Sonnet | ✅ |
 | 3 | El plano funcionando: dibujar, datos de mesa y guardar | Sonnet | ✅ |
-| 4 | Las 24 horas y el aviso | Sonnet | 🔲 |
+| 4 | Las 24 horas y el aviso | Sonnet | ✅ |
 | 5 | Crear y editar eventos y sus partes, con su plano | **Opus** | 🔲 |
 | 6 | Resumen y exportación: se entra, y al ejecutar sale el candado | Sonnet | 🔲 |
 | 7 | Revisión final (tablet y móvil), portada 1200×800 y publicación | **Opus** | 🔲 |
@@ -20,9 +20,9 @@
   y resumen y «Editar mesas» (6).
 - **Exportar aún funciona:** en «Vista previa», imagen, PDF e imprimir ejecutan de verdad; el candado llega en el paso 6.
 - **Fechas de los ejemplos:** quedan fijas al día en que se genera. Tienen que salir cercanas a hoy (resolver en el
-  paso 4 o 5).
-- **Antes de publicar (paso 7):** los comentarios del CSS y JavaScript copiados de la app mencionan apps de referencia y
-  decisiones internas; decidir si se quitan al generar.
+  paso 5, que pintará los eventos desde datos).
+- ✅ (1-dic) **Comentarios del CSS y JavaScript** copiados de la app, que mencionan apps de referencia y decisiones
+  internas: a Nando no le importa que se publiquen. Se quedan.
 - El tiempo del panel no sale (en la app lo pide el servidor).
 
 ## 💡 Aparcado

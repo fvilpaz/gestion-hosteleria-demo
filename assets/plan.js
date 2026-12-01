@@ -2,7 +2,6 @@
 // reglas. Se carga JUSTO ANTES de editor.js (lo pone tools/capture.py) para darle lo que el visitante tenga guardado.
 (function () {
   "use strict";
-  var KEY = "ghd_plans";
   var TABLES = ["round_table", "rect_table", "cocktail_table"];  // las que llevan datos de mesa
   var NUMBERS = { guests: "Pax", meat: "Carne", fish: "Pescado", vegetarian: "Vegetariano", children: "Infantil",
                   coeliac: "Celíacos", allergic: "Alérgicos" };  // con su nombre en los mensajes de error
@@ -10,16 +9,7 @@
   var root = document.getElementById("plan-editor"), dataEl = document.getElementById("plan-data");
   if (!root || !dataEl) { return; }
 
-  function read() {
-    try {
-      var saved = JSON.parse(window.localStorage.getItem(KEY));
-      if (saved && saved.v === 1) { return saved; }
-    } catch (err) { /* sin almacenamiento o dato estropeado: como la primera visita */ }
-    return { v: 1, next: 1, plans: {}, parts: {} };
-  }
-  function write(store) {
-    try { window.localStorage.setItem(KEY, JSON.stringify(store)); return true; } catch (err) { return false; }
-  }
+  var read = window.DemoStore.read, write = window.DemoStore.write;  // assets/store.js: caduca a las 24 h
   function partOf(store, id) {  // nombres cambiados y planos añadidos de un bloque
     if (!store.parts[id]) { store.parts[id] = { names: {}, extra: [] }; }
     return store.parts[id];

@@ -1,5 +1,7 @@
 /* Lo propio de la demo, con los colores del tema de la app */
 .demo-footer { text-align: center; padding: 16px 20px; font-size: .75rem; color: var(--muted); }
+.demo-notice { margin: 0; padding: 8px 16px; text-align: center; font-size: .85rem; font-weight: 600; color: var(--text);
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface)); border-bottom: 1px solid var(--border); }
 .demo-footer strong { color: var(--text); }
 .demo-footer-links { display: flex; justify-content: center; gap: 16px; margin-top: 2px; }
 .demo-footer-links a { font-weight: 600; color: var(--primary-text); }
@@ -15,4 +17,4 @@
 .plan-colorbar.demo-hold-hidden { display: none; }
 .plan-colorbar.demo-hold-shown[hidden] { display: flex; }
 html:has(#plan-editor) { overflow-anchor: none; }
-@media print { .demo-footer, .demo-bubble { display: none; } }
+@media print { .demo-footer, .demo-bubble, .demo-notice { display: none; } }

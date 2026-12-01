@@ -51,6 +51,9 @@ FOOTER = """<footer class="demo-footer no-print">
 <script src="assets/demo.js"></script>
 """
 
+NOTICE = """
+<p class="demo-notice no-print" role="note">Esto es una demo: lo que crees se borrará en 24 h</p>"""
+
 pending, seen, assets = deque(), set(), set()
 
 
@@ -86,10 +89,12 @@ def link(url, current):
 class Rewriter(HTMLParser):
     def __init__(self, current):
         super().__init__(convert_charrefs=False)
-        self.current, self.out = current, []
+        self.current, self.out, self.topbar = current, [], False
 
     def tag(self, tag, attrs, end):
         new = dict(attrs)
+        if tag == "header" and new.get("class") == "topbar":
+            self.topbar = True
         if tag == "script" and new.get("src", "").endswith("/floorplans/editor.js"):
             self.out.append('<script src="assets/plan.js"></script>\n')  # tiene que ir ANTES que el editor
         if tag == "link" and new.get("rel") in ("manifest", "apple-touch-icon"):
@@ -129,9 +134,13 @@ class Rewriter(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "head":
             self.out.append('<link rel="stylesheet" href="assets/demo.css">\n')
+            self.out.append('<script src="assets/store.js"></script>\n')  # antes que plan.js, que lo usa
         if tag == "body":
             self.out.append(FOOTER)
         self.out.append(f"</{tag}>")
+        if tag == "header" and self.topbar:  # el aviso de las 24 h, justo debajo de la barra de arriba
+            self.out.append(NOTICE)
+            self.topbar = False
 
     def handle_data(self, data):
         self.out.append(data)
@@ -188,6 +197,8 @@ def main():
             raise SystemExit(f"{name}: queda una ruta absoluta: {leftover.group()}")
         if 'id="plan-editor"' in html and "assets/plan.js" not in html:
             raise SystemExit(f"{name}: tiene plano pero no se ha puesto assets/plan.js")
+        if html.count('class="demo-notice') != 1 or "assets/store.js" not in html:
+            raise SystemExit(f"{name}: le falta el aviso de las 24 h o assets/store.js")
         (OUT / name).write_text(html, encoding="utf-8")
         pages += 1
     (OUT / "static" / "theme.css").write_bytes(client.get("/theme.css").content)

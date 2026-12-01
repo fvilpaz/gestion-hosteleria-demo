@@ -1,5 +1,14 @@
 # SESSIONS — gestion-hosteleria-demo (lo último arriba)
 
+## 1-dic-2026 — paso 4: las 24 horas y el aviso (Sonnet)
+**Hecho:** `assets/store.js`, almacén común con plazo de 24 h desde el primer cambio; el generador pone él y el aviso
+«Esto es una demo: lo que crees se borrará en 24 h» en las 96 pantallas (única diferencia en lo generado). 31/31
+adelantando el reloj; con un almacén ingenuo (control) fallan 8. Repetidas las anteriores: pasos 1, 2 (39/39),
+3 (40/40) y salto (36/36).
+**Decidido:** el tema no caduca (es una preferencia). A Nando no le importa publicar los comentarios del código.
+**Aprendido:** caducar solo al cargar no basta: una pestaña abierta vuelve a guardar lo vencido con otro plazo.
+**Siguiente:** paso 5 (con Opus), crear y editar eventos y sus partes.
+
 ## 1-dic-2026 — arreglado el salto de la mesa (Sonnet)
 **Hecho:** la franja de colores se queda como está mientras dura el toque en el plano (`demo.js`, `demo.css`). Control
 sin el arreglo: 0/10; con él, 10/10 (ordenador, tablet, móvil y una pantalla tan alta que no se desplaza) y 36/36 en

@@ -1,5 +1,15 @@
 # SESSIONS — gestion-hosteleria-demo (lo último arriba)
 
+## 1-dic-2026 — paso 2: candado y aviso del plano cerrado (Sonnet)
+**Hecho:** `assets/demo.js` y `demo.css`: un globo común para «🔒 No disponible en la demo» (enlaces cerrados,
+formularios y «Subir» documentos) y para el plano cerrado. 38/38 en navegador sin red, con ratón y con dedo simulado
+(toque y zoom con dos dedos no avisan), ventanas «En lote», «Celdas» y «Borrar todo» funcionando; pruebas del paso 1
+repetidas sin problemas. Probado también por Nando: le gusta.
+**Decidido (idea de Nando):** quien arrastra no intuye que hay un candado: se le avisa y se le señala, sin alertas que
+corten y sin abrirlo por él.
+**Aprendido:** dentro de una ventana `showModal()` el aviso tiene que colgar de la propia ventana o queda tapado.
+**Siguiente:** paso 3, guardar el plano en el navegador (dibujo, datos de mesa y planos).
+
 ## 1-dic-2026 — paso 1: pantallas generadas desde la app (Sonnet)
 **Hecho:** `tools/generate.sh` + `tools/capture.py` (instalación desechable, `demo_refresh`, 96 pantallas); pie, saludo
 según la hora y filas que abren su ficha (`assets/`). Verificado en un navegador sin red, sirviendo desde una

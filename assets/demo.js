@@ -1,6 +1,40 @@
 // Lo propio de la demo: aquí no hay servidor.
 (function () {
   "use strict";
+  var LOCKED_TEXT = "🔒 No disponible en la demo";
+  var PLAN_TEXT = "🔒 El plano está cerrado. Toca el botón «Cerrado» para mover las mesas";
+  var lock = document.getElementById("plan-move");  // el candado del plano (solo donde hay plano)
+  var bubble = null, timer = null;
+
+  // ── Globo de aviso (el del candado de la demo y el del plano) ───────────────────────────────────────────────
+  function hideBubble() {
+    clearTimeout(timer);
+    if (bubble) { bubble.remove(); bubble = null; }
+    if (lock) { lock.classList.remove("demo-pulse"); }
+  }
+  function place(x, y, below) {  // centrado en x, encima del punto (debajo si no cabe o si se pide), sin salirse
+    var w = bubble.offsetWidth, h = bubble.offsetHeight, gap = 20;
+    var top = below || y - h - gap < 8 ? y + gap : y - h - gap;
+    bubble.style.left = Math.max(8, Math.min(x - w / 2, document.documentElement.clientWidth - w - 8)) + "px";
+    bubble.style.top = Math.max(8, Math.min(top, window.innerHeight - h - 8)) + "px";
+  }
+  function showBubble(text, x, y, host, ms) {
+    hideBubble();
+    bubble = document.createElement("div");
+    bubble.className = "demo-bubble no-print";
+    bubble.setAttribute("role", "status");
+    bubble.textContent = text;
+    (host || document.body).appendChild(bubble);  // dentro de la ventana abierta, o quedaría tapado por ella
+    place(x, y);
+    timer = setTimeout(hideBubble, ms);
+  }
+  function showLocked(element, event) {
+    var box = element.getBoundingClientRect();
+    var pointer = event && (event.clientX || event.clientY);  // con el teclado no hay puntero: sale sobre el botón
+    showBubble(LOCKED_TEXT, pointer ? event.clientX : box.left + box.width / 2, pointer ? event.clientY : box.top,
+               element.closest("dialog"), 3000);
+  }
+  document.addEventListener("pointerdown", hideBubble, true);  // tocar en cualquier sitio lo quita
 
   // Ningún formulario se envía. Los que solo cierran una ventana (method="dialog") siguen funcionando.
   document.addEventListener("submit", function (event) {
@@ -9,16 +43,62 @@
     if (method === "dialog") { return; }
     event.preventDefault();
     event.stopImmediatePropagation();
+    showLocked(submitter || event.target);
   }, true);
 
   document.addEventListener("click", function (event) {
-    if (event.target.closest("[data-locked]")) { event.preventDefault(); return; }
+    // Enlaces a pantallas que no están y «Subir» documentos (candado nada más tocar, sin abrir el desplegable)
+    var closed = event.target.closest("[data-locked], .upload-menu > summary");
+    if (closed) {
+      event.preventDefault();
+      showLocked(closed, event);
+      return;
+    }
     // Filas que abren su ficha: app.js solo navega a rutas que empiezan por «/» y aquí son relativas
     var row = event.target.closest("tr[data-href]");
     if (row && !event.target.closest("a, button, form, input, select, textarea, summary, label")) {
       if (/^[\w-]+\.html$/.test(row.dataset.href)) { window.location.href = row.dataset.href; }
     }
-  });
+  }, true);
+
+  // ── Plano cerrado: quien intenta arrastrar no sabe que hay un candado; se le dice y se le señala ────────────
+  function showPlanHint(x, y) {
+    showBubble(PLAN_TEXT, x, y, null, 5000);
+    lock.classList.add("demo-pulse");
+    var button = lock.getBoundingClientRect(), page = document.documentElement;
+    var header = document.querySelector(".topbar");  // la barra fija de arriba tapa lo que quede debajo
+    var top = header ? header.getBoundingClientRect().bottom : 0;
+    var hidden = button.top < top || button.bottom > window.innerHeight;
+    var move = 0;
+    if (hidden) {  // la página baja o sube hasta el candado, y el globo se pone justo debajo de donde quedará
+      move = button.top + button.height / 2 - window.innerHeight / 2;
+      move = Math.max(-window.scrollY, Math.min(move, page.scrollHeight - window.innerHeight - window.scrollY));
+      window.scrollBy({ top: move, behavior: "smooth" });
+    }
+    var box = bubble.getBoundingClientRect();
+    var covers = box.top < button.bottom && box.bottom > button.top && box.left < button.right && box.right > button.left;
+    if (hidden || covers) { place(button.left + button.width / 2, button.bottom - move, true); }
+  }
+  var wrap = document.getElementById("plan-wrap");
+  if (lock && wrap) {
+    var start = null;
+    wrap.addEventListener("pointerdown", function (event) {
+      // Un segundo dedo es el pellizco del zoom, no un intento de mover
+      var closed = lock.getAttribute("aria-pressed") === "false";
+      start = closed && event.isPrimary && event.target.closest(".canvas-container")
+        ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
+    }, true);
+    wrap.addEventListener("pointermove", function (event) {
+      if (!start || event.pointerId !== start.id) { return; }
+      if (Math.hypot(event.clientX - start.x, event.clientY - start.y) < 12) { return; }  // un toque no es arrastrar
+      start = null;
+      showPlanHint(event.clientX, event.clientY);
+    }, true);
+    ["pointerup", "pointercancel"].forEach(function (name) {
+      window.addEventListener(name, function () { start = null; }, true);
+    });
+    lock.addEventListener("click", hideBubble);
+  }
 
   // El saludo salió de la app a la hora de generar: se calcula con la hora de quien mira (mismas franjas)
   var greeting = document.querySelector(".greeting .muted");

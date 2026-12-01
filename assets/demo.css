@@ -3,4 +3,11 @@
 .demo-footer strong { color: var(--text); }
 .demo-footer-links { display: flex; justify-content: center; gap: 16px; margin-top: 2px; }
 .demo-footer-links a { font-weight: 600; color: var(--primary-text); }
-@media print { .demo-footer { display: none; } }
+.demo-bubble { position: fixed; top: 0; left: 0; z-index: 100; width: max-content; max-width: min(300px, calc(100vw - 16px));
+  margin: 0; padding: 12px 16px; border: 2px solid var(--primary); border-radius: 12px; background: var(--surface);
+  color: var(--text); box-shadow: 0 8px 24px rgb(0 0 0 / .25); font-size: .95rem; font-weight: 600; text-align: center;
+  pointer-events: none; }
+.demo-pulse { outline: 4px solid var(--primary); outline-offset: 2px; animation: demo-pulse .6s ease-in-out infinite alternate; }
+@keyframes demo-pulse { to { outline-offset: 7px; box-shadow: 0 0 0 12px color-mix(in srgb, var(--primary) 25%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .demo-pulse { animation: none; } }
+@media print { .demo-footer, .demo-bubble { display: none; } }
